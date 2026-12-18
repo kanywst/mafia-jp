@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import Stamp from '../components/Stamp.astro';
+import StatusPill from '../components/StatusPill.astro';
 import { href, t, coName, personOf, type Lang } from '../i18n';
-import { families, members, chartLetter, companyId, outcomeOf, logoOf, fileNo, familyById, type Member, type Company, shortName } from '../lib/data';
+import { families, members, companyId, outcomeOf, logoOf, familyById, type Member, type Company, shortName, colorOf } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const START = Math.min(1985, ...events.map((e) => e.year));
 const END = Math.max(...events.map((e) => e.year), 2026);
 const COL = 30; // px per year
 const LABEL = 170;
-const ICON = 22;
+const ICON = 24;
 const chartW = LABEL + (END - START + 1) * COL + 20;
 const xOf = (y: number) => LABEL + (y - START) * COL + COL / 2;
 
@@ -37,7 +37,7 @@ const lanes = families.map((f) => {
 let y = 40;
 const laneY = lanes.map((l) => {
   const top = y;
-  y += l.depth * (ICON + 4) + 18;
+  y += l.depth * (ICON + 4) + 20;
   return top;
 });
 const chartH = y + 10;
@@ -61,8 +61,8 @@ const base = import.meta.env.BASE_URL;
         {
           decades.map((d) => (
             <g>
-              <line x1={xOf(d) - COL / 2} x2={xOf(d) - COL / 2} y1="22" y2={chartH} class:list={['grid', d % 10 === 0 && 'grid-strong']} />
-              <text x={xOf(d) - COL / 2 + 3} y="16" class="yr">
+              <line x1={xOf(d) - COL / 2} x2={xOf(d) - COL / 2} y1="24" y2={chartH} class:list={['grid', d % 10 === 0 && 'grid-strong']} />
+              <text x={xOf(d) - COL / 2 + 4} y="16" class="yr">
                 {d}
               </text>
             </g>
@@ -73,36 +73,38 @@ const base = import.meta.env.BASE_URL;
             const top = laneY[i];
             const mid = top + (l.depth * (ICON + 4)) / 2;
             const born = Math.max(l.f.founded, START);
+            const c = colorOf(l.f.id);
             return (
               <g>
-                <line x1="0" x2={chartW} y1={top + l.depth * (ICON + 4) + 8} y2={top + l.depth * (ICON + 4) + 8} class="lane-rule" />
-                <a href={href(lang, `families/${l.f.id}/`)}>
-                  <text x="0" y={mid + 5} class="lane-name">
-                    {chartLetter.get(l.f.id)} {shortName(lang, l.f)}
+                {i % 2 === 1 && <rect x="0" y={top - 8} width={chartW} height={l.depth * (ICON + 4) + 20} class="band" />}
+                <a href={href(lang, `families/${l.f.id}/`)} class="lane-link">
+                  <circle cx="8" cy={mid} r="5" fill={c} />
+                  <text x="20" y={mid + 5} class="lane-name">
+                    {shortName(lang, l.f)}
                   </text>
                 </a>
-                <line x1={xOf(born) - COL / 2} x2={chartW - 20} y1={mid} y2={mid} class="life" />
+                <line x1={xOf(born) - COL / 2} x2={chartW - 20} y1={mid} y2={mid} stroke={c} class="life" />
                 {l.f.founded >= START ? (
-                  <rect x={xOf(l.f.founded) - 5} y={mid - 5} width="10" height="10" class="born">
+                  <circle cx={xOf(l.f.founded)} cy={mid} r="6" fill={c} class="born">
                     <title>{`${shortName(lang, l.f)}: ${t(lang, 'family_born')} ${l.f.founded}`}</title>
-                  </rect>
+                  </circle>
                 ) : (
-                  <text x={xOf(START) - COL / 2 + 2} y={mid - 6} class="since">
-                    {lang === 'ja' ? `${l.f.founded}年〜` : `since ${l.f.founded}`}
+                  <text x={xOf(START) - COL / 2 + 4} y={mid - 7} class="since">
+                    {lang === 'ja' ? `${l.f.founded}年から` : `since ${l.f.founded}`}
                   </text>
                 )}
                 {l.placed.map((e) => {
                   const file = logoOf(companyId(e.c));
-                  const ix = xOf(e.year) - ICON / 2;
-                  const iy = top + e.k * (ICON + 4);
-                  const label = `${e.year} ${coName(lang, e.c)} / ${personOf(lang, e.m)}`;
+                  const cx = xOf(e.year);
+                  const cy = top + e.k * (ICON + 4) + ICON / 2;
+                  const label = `${e.year} ${coName(lang, e.c)}, ${personOf(lang, e.m)}`;
                   return (
-                    <a href={href(lang, `people/${e.m.id}/`)} aria-label={label}>
-                      <rect x={ix - 1} y={iy - 1} width={ICON + 2} height={ICON + 2} class:list={['chip', outcomeOf(e.c.status)]} />
+                    <a href={href(lang, `people/${e.m.id}/`)} aria-label={label} class="chip-link">
+                      <circle cx={cx} cy={cy} r={ICON / 2} class:list={['chip', outcomeOf(e.c.status)]} />
                       {file ? (
-                        <image href={`${base}logos/${file}`} x={ix + 2} y={iy + 2} width={ICON - 4} height={ICON - 4} preserveAspectRatio="xMidYMid meet" />
+                        <image href={`${base}logos/${file}`} x={cx - 8} y={cy - 8} width="16" height="16" preserveAspectRatio="xMidYMid meet" />
                       ) : (
-                        <text x={ix + ICON / 2} y={iy + ICON / 2 + 4} text-anchor="middle" class="chip-mono">
+                        <text x={cx} y={cy + 4} text-anchor="middle" class="chip-mono">
                           {[...e.c.name_en][0]}
                         </text>
                       )}
@@ -116,18 +118,17 @@ const base = import.meta.env.BASE_URL;
         }
       </svg>
     </div>
-    <p class="legend pencil">
-      {lang === 'ja' ? '札の枠の色: ' : 'Plate border: '}
-      <span class="sw listed"></span>{t(lang, 'listed')}
-      <span class="sw acquired"></span>{t(lang, 'acquired')}
-      <span class="sw private"></span>{t(lang, 'private')}
-      <span class="sw closed"></span>{t(lang, 'closed')}
-      <span class="sw born-sw"></span>{t(lang, 'family_born')}
+    <p class="legend">
+      <span><i class="sw listed"></i>{t(lang, 'listed')}</span>
+      <span><i class="sw acquired"></i>{t(lang, 'acquired')}</span>
+      <span><i class="sw private"></i>{t(lang, 'private')}</span>
+      <span><i class="sw closed"></i>{t(lang, 'closed')}</span>
+      <span><i class="sw born-sw"></i>{t(lang, 'family_born')}</span>
     </p>
   </section>
 
-  <section class="wrap" aria-labelledby="yy-h">
-    <div class="exhibit"><h2 id="yy-h">{t(lang, 'timeline_by_year')}</h2></div>
+  <section class="wrap section" aria-labelledby="yy-h">
+    <h2 id="yy-h">{lang === 'ja' ? '年ごと' : 'Year by year'}</h2>
     <ol class="years">
       {
         byYear.map((yr) => {
@@ -137,11 +138,13 @@ const base = import.meta.env.BASE_URL;
               <h3 class="num">{yr}</h3>
               <ul>
                 {born.map((f) => (
-                  <li class="ev born-ev">
-                    <Logo id={f.id} name={f.name_en} size={32} />
-                    <span>
-                      <a href={href(lang, `families/${f.id}/`)}>{shortName(lang, f)}</a>
-                      <span class="pencil"> {t(lang, 'family_born')}</span>
+                  <li class="ev born-ev" style={`--c:${colorOf(f.id)}`}>
+                    <Logo id={f.id} name={f.name_en} size={36} />
+                    <span class="ev-body">
+                      <a class="ev-co" href={href(lang, `families/${f.id}/`)}>
+                        {shortName(lang, f)}
+                      </a>
+                      <span class="muted">{t(lang, 'family_born')}</span>
                     </span>
                   </li>
                 ))}
@@ -149,23 +152,23 @@ const base = import.meta.env.BASE_URL;
                   .filter((e) => e.year === yr)
                   .map((e) => (
                     <li class="ev">
-                      <Logo id={companyId(e.c)} name={e.c.name_en} size={32} />
+                      <Logo id={companyId(e.c)} name={e.c.name_en} size={36} />
                       <span class="ev-body">
                         <span class="ev-co">{coName(lang, e.c)}</span>
                         <span>
                           <a href={href(lang, `people/${e.m.id}/`)}>{personOf(lang, e.m)}</a>
-                          <span class="pencil">
+                          <span class="muted">
                             {' '}
                             {lang === 'ja' ? '(' : '(from '}
                             {e.m.origins
                               .filter((o) => familyById.has(o.id))
                               .map((o) => shortName(lang, familyById.get(o.id)!))
-                              .join(lang === 'ja' ? '・' : ', ')}
+                              .join(lang === 'ja' ? '、' : ', ')}
                             {lang === 'ja' ? '出身)' : ')'}
                           </span>
                         </span>
                       </span>
-                      <Stamp lang={lang} outcome={outcomeOf(e.c.status)} seed={fileNo(e.m) + e.c.name_en} size="s" />
+                      <StatusPill lang={lang} status={e.c.status} detail={false} />
                     </li>
                   ))}
               </ul>
@@ -179,121 +182,128 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   .head {
-    padding-top: 3rem;
+    padding-top: 2.5rem;
   }
   h1 {
-    font-size: clamp(2.4rem, 6vw, 4.4rem);
-    margin-bottom: 1rem;
+    font-size: clamp(2.2rem, 5.6vw, 3.6rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+  }
+  .deck {
+    max-width: 62ch;
+    color: var(--muted);
   }
   .lane-scroll {
     overflow-x: auto;
-    border: 1px solid var(--rule-strong);
-    background: var(--sheet);
-    margin-top: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-top: 1.5rem;
   }
   .lanes {
     display: block;
   }
-  .grid {
-    stroke: var(--rule);
-    stroke-width: 0.5;
+  .band {
+    fill: var(--panel);
+    opacity: 0.6;
   }
-  .grid-strong {
+  .grid {
+    stroke: var(--line);
     stroke-width: 1;
   }
-  .yr {
-    font-family: var(--typed);
-    font-size: 11px;
-    fill: var(--pencil);
+  .grid-strong {
+    stroke: var(--line-strong);
   }
-  .lane-rule {
-    stroke: var(--rule);
-    stroke-dasharray: 2 3;
+  .yr {
+    font-size: 11px;
+    fill: var(--muted);
   }
   .lane-name {
-    font-family: var(--plate);
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14px;
     fill: var(--ink);
   }
-  a:hover .lane-name {
-    fill: var(--blue);
+  .lane-link:hover .lane-name {
     text-decoration: underline;
   }
   .life {
-    stroke: var(--rule-strong);
-    stroke-width: 1;
-  }
-  .born {
-    fill: var(--ink);
+    stroke-width: 2;
+    opacity: 0.35;
   }
   .since {
-    font-family: var(--typed);
     font-size: 10px;
-    fill: var(--pencil);
+    fill: var(--muted);
   }
   .chip {
     fill: #fff;
+    stroke: var(--line-strong);
     stroke-width: 1.5;
   }
   .chip.listed {
-    stroke: var(--red);
-    stroke-width: 2.2;
+    stroke: var(--listed);
+    stroke-width: 2.5;
   }
   .chip.acquired {
-    stroke: var(--blue);
-  }
-  .chip.private {
-    stroke: var(--green);
+    stroke: var(--acquired);
+    stroke-width: 2.5;
   }
   .chip.closed {
-    stroke: var(--pencil);
+    stroke: var(--closed);
     stroke-dasharray: 2 2;
   }
   .chip-mono {
-    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 12px;
-    fill: #57544c;
+    font-size: 11px;
+    fill: #5d6879;
   }
-  a:hover .chip,
-  a:focus .chip {
-    stroke: var(--ink);
+  .chip-link:hover .chip,
+  .chip-link:focus-visible .chip {
+    stroke: var(--link);
     stroke-width: 3;
+  }
+  .chip-link:focus {
+    outline: none;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.85rem;
   }
   .sw {
     width: 14px;
     height: 14px;
+    border-radius: 50%;
     display: inline-block;
-    border: 2px solid;
-    background: #fff;
-    margin-left: 10px;
+    border: 2.5px solid var(--line-strong);
   }
   .sw.listed {
-    border-color: var(--red);
+    border-color: var(--listed);
   }
   .sw.acquired {
-    border-color: var(--blue);
+    border-color: var(--acquired);
   }
   .sw.private {
-    border-color: var(--green);
+    border-width: 1.5px;
   }
   .sw.closed {
-    border-color: var(--pencil);
+    border-color: var(--closed);
     border-style: dashed;
   }
   .sw.born-sw {
-    background: var(--ink);
-    border-color: var(--ink);
-    width: 10px;
-    height: 10px;
+    background: var(--muted);
+    border: 0;
+    width: 12px;
+    height: 12px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
   }
   .years {
     list-style: none;
@@ -302,14 +312,17 @@ const base = import.meta.env.BASE_URL;
   }
   .year {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 0 18px;
-    border-top: 1px solid var(--rule);
-    padding: 14px 0;
+    grid-template-columns: 5rem 1fr;
+    gap: 0 20px;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
   }
   .year h3 {
-    font-size: 1.8rem;
-    color: var(--red);
+    font-size: 1.5rem;
+    color: var(--muted);
+    position: sticky;
+    top: 72px;
+    align-self: start;
   }
   .year ul {
     list-style: none;
@@ -324,18 +337,30 @@ const base = import.meta.env.BASE_URL;
     gap: 12px;
     align-items: center;
   }
+  .born-ev :global(.logo) {
+    border: 2px solid var(--c);
+  }
   .ev-body {
     display: grid;
+    line-height: 1.4;
   }
   .ev-co {
-    font-family: var(--plate);
     font-weight: 700;
-    font-size: 1.15rem;
-    line-height: 1.15;
+    color: var(--ink);
   }
   @media (max-width: 600px) {
     .year {
       grid-template-columns: 1fr;
+    }
+    .year h3 {
+      position: static;
+    }
+    .ev {
+      grid-template-columns: auto 1fr;
+    }
+    .ev :global(.pill) {
+      grid-column: 2;
+      justify-self: start;
     }
   }
 </style>

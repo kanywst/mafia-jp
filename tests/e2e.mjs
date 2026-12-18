@@ -14,47 +14,65 @@ const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(`${page.url()}: ${m.text()}`));
 page.on('pageerror', (e) => errors.push(`${page.url()}: ${e.message}`));
 
-// home: ledger and sorting
+// home: family list and sorting
 await page.goto(`${B}/`);
 ok((await page.getAttribute('html', 'lang')) === 'en', 'home is English by default');
-const rows = page.locator('.ledger tbody tr');
-const n = await rows.count();
-ok(n >= 1, `ledger has ${n} rows`);
-const nums = async (col) => page.$$eval('.ledger tbody tr', (rs, c) => rs.map((r) => Number(r.dataset[c])), col);
+const n = await page.locator('#families > li').count();
+ok(n >= 1, `family list has ${n} rows`);
+const nums = async (col) => page.$$eval('#families > li', (rs, c) => rs.map((r) => Number(r.dataset[c])), col);
 const founders = await nums('founders');
-ok(founders.every((v, i) => i === 0 || founders[i - 1] >= v), 'ledger sorted by founders');
-await page.click('.sorter button[data-sort="listed"]');
+ok(founders.every((v, i) => i === 0 || founders[i - 1] >= v), 'families sorted by founders');
+await page.click('[data-sort="listed"]');
 const listed = await nums('listed');
 ok(listed.every((v, i) => i === 0 || listed[i - 1] >= v), 'toggle sorts by listed');
-ok((await page.getAttribute('.sorter button[data-sort="listed"]', 'aria-pressed')) === 'true', 'toggle state exposed');
-ok((await page.locator('.ledger tbody tr .rank').first().innerText()) === '1', 'ranks renumbered');
+ok((await page.getAttribute('[data-sort="listed"]', 'aria-pressed')) === 'true', 'toggle state exposed');
+await page.click('[data-sort="founded"]');
+const since = await nums('founded');
+ok(since.every((v, i) => i === 0 || since[i - 1] <= v), 'toggle sorts by founding year');
 
-// language switch keeps the page
-const fam = await page.locator('.ledger .fam').first().getAttribute('href');
+// hero search lands on the people page with the query applied
+await page.fill('#hero-q', 'zzzz-nobody');
+await page.press('#hero-q', 'Enter');
+await page.waitForURL(/\/roster\/\?q=/);
+ok(await page.locator('#empty').isVisible(), 'hero search filters the people page');
+
+// family page: orbit and list views, language switch keeps the page
+await page.goto(`${B}/`);
+const fam = await page.locator('#families .fam-id').first().getAttribute('href');
 await page.goto(`${B.replace(/\/mafia-jp$/, '')}${fam}`);
-ok((await page.locator('.plate').count()) >= 1, `family chart has plates (${fam})`);
-await page.click('.lang-tab');
+ok((await page.locator('svg.orbit .node').count()) >= 1, `family orbit has nodes (${fam})`);
+await page.click('#tab-list');
+ok((await page.locator('#p-list').isVisible()) && !(await page.locator('#p-orbit').isVisible()), 'list tab swaps the panel');
+ok((await page.locator('.people tbody tr').count()) >= 1, 'list has founders');
+await page.click('.lang');
 ok(page.url().includes('/ja/families/'), 'language switch keeps the family page');
 ok((await page.getAttribute('html', 'lang')) === 'ja', 'Japanese page has lang=ja');
 
-// person page: card and exhibits with quotes
-await page.locator('.plate-link').first().click();
-ok(/\/ja\/people\//.test(page.url()), 'plate opens the person file');
-ok((await page.locator('.exhibits li').count()) >= 1, 'person page lists exhibits');
-ok((await page.locator('.exhibits blockquote').count()) >= 1, 'an exhibit quotes the source');
-ok((await page.locator('.card .stamp').count()) >= 1, 'outcome stamp shown');
+// person page: companies and sources with quotes
+await page.click('#tab-list');
+await page.locator('.people tbody th a').first().click();
+ok(/\/ja\/people\//.test(page.url()), 'list opens the person page');
+ok((await page.locator('.srcs li').count()) >= 1, 'person page lists sources');
+ok((await page.locator('.srcs blockquote').count()) >= 1, 'a source is quoted');
+ok((await page.locator('.card .pill').count()) >= 1, 'outcome pill shown');
 
-// roster filter
+// people filter: text, facets, clear
 await page.goto(`${B}/roster/`);
 const total = await page.locator('.roster tbody tr').count();
 await page.fill('#q', 'zzzz-nobody');
-ok((await page.locator('#empty').isVisible()) && (await page.locator('.roster tbody tr:not([hidden])').count()) === 0, 'roster: no match message');
+ok((await page.locator('#empty').isVisible()) && (await page.locator('.roster tbody tr:not([hidden])').count()) === 0, 'people: no match message');
 await page.fill('#q', '');
-ok((await page.locator('.roster tbody tr:not([hidden])').count()) === total, 'roster: clearing shows all');
+ok((await page.locator('.roster tbody tr:not([hidden])').count()) === total, 'people: clearing shows all');
+await page.click('.chip[data-out="listed"]');
+const shown = await page.locator('.roster tbody tr:not([hidden])').count();
+const allListed = await page.$$eval('.roster tbody tr:not([hidden])', (rs) => rs.every((r) => r.dataset.out.split(' ').includes('listed')));
+ok(shown > 0 && shown < total && allListed, `people: outcome facet (${shown})`);
+await page.click('#clear');
+ok((await page.locator('.roster tbody tr:not([hidden])').count()) === total, 'people: clear filters');
 
 // timeline and lineage render
 await page.goto(`${B}/timeline/`);
-ok((await page.locator('svg.lanes a').count()) >= 1, 'timeline has plates');
+ok((await page.locator('svg.lanes .chip-link').count()) >= 1, 'timeline has companies');
 await page.goto(`${B}/lineage/`);
 ok((await page.locator('svg.tree .node').count()) >= 2, 'lineage tree has nodes');
 

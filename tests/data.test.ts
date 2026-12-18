@@ -53,13 +53,13 @@ test('chart letters follow founding order', () => {
   sorted.forEach((f, i) => assert.equal(chartLetter.get(f.id), String.fromCharCode(65 + i)));
 });
 
-test('lineage draws every family once and every member at least once', () => {
+test('lineage draws every family once and every founded company at least once', () => {
   const famSeen: string[] = [];
   const memSeen = new Set<string>();
   const walk = (n: LNode) => {
     if (n.kind === 'family') famSeen.push(n.family.id);
     if (n.kind === 'company') {
-      memSeen.add(n.member.id);
+      memSeen.add(slug(n.company.name_en));
       if (n.family && !n.ref) famSeen.push(n.family.id);
     }
     n.children.forEach(walk);
@@ -67,7 +67,7 @@ test('lineage draws every family once and every member at least once', () => {
   walk(lineage);
   assert.equal(new Set(famSeen).size, famSeen.length, 'a family is expanded twice');
   assert.deepEqual(new Set(famSeen), new Set(families.map((f) => f.id)));
-  for (const m of members) assert.ok(memSeen.has(m.id), m.id);
+  for (const m of members) for (const c of m.companies) assert.ok(memSeen.has(slug(c.name_en)), `${m.id}: ${c.name_en}`);
 });
 
 test('shortName drops parentheticals and honours overrides', async () => {
@@ -75,4 +75,15 @@ test('shortName drops parentheticals and honours overrides', async () => {
   const line = fs.find((f) => f.id === 'line');
   if (line) assert.equal(shortName('en', line), 'LINE');
   for (const f of fs) assert.ok(!/[(（]/.test(shortName('en', f)), `${f.id}: ${shortName('en', f)}`);
+});
+
+test('longest chain links each family to the next through a member who founded it', async () => {
+  const { longestChain, familyOfCompany } = await import('../src/lib/data.ts');
+  for (let i = 0; i < longestChain.length; i++) {
+    const h = longestChain[i];
+    if (i > 0) assert.equal(h.from.id, longestChain[i - 1].to.id);
+    assert.ok(h.member.origins.some((o) => o.id === h.from.id));
+    assert.ok(h.member.companies.some((c) => familyOfCompany(c)?.id === h.to.id));
+  }
+  assert.equal(new Set([longestChain[0]?.from.id, ...longestChain.map((h) => h.to.id)]).size, longestChain.length + 1, 'no family twice');
 });

@@ -1,314 +1,267 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import Stamp from '../components/Stamp.astro';
-import { href, t, coName, personOf, AS_OF, REPO, type Lang } from '../i18n';
-import {
-  type Member,
-  familyById,
-  chartLetter,
-  fileNo,
-  outcomeOf,
-  companyId,
-  membersOf,
-  statusDetail,
-  companyAsFamily,
-  shortName,
-} from '../lib/data';
+import StatusPill from '../components/StatusPill.astro';
+import { href, t, coName, personOf, REPO, type Lang } from '../i18n';
+import { type Member, familyById, companyId, membersOf, companyAsFamily, shortName, colorOf } from '../lib/data';
 
 interface Props {
   lang: Lang;
   m: Member;
 }
 const { lang, m } = Astro.props;
+const ja = lang === 'ja';
 const fams = m.origins.filter((o) => familyById.has(o.id));
-const home = fams[0];
+const home = fams[0] ? familyById.get(fams[0].id)! : null;
 const neighbours = home ? membersOf(home.id).filter((x) => x.id !== m.id) : [];
-const idx = neighbours.findIndex((x) => x.id > m.id);
-const near = neighbours.slice(Math.max(0, idx - 3), Math.max(0, idx - 3) + 6);
 const name = personOf(lang, m);
-const altName = lang === 'ja' ? m.person_en : m.person_ja;
+const altName = ja ? m.person_en : m.person_ja;
+const color = home ? colorOf(home.id) : 'var(--line-strong)';
+const companies = m.companies.slice().sort((a, b) => (a.founded ?? 9999) - (b.founded ?? 9999));
 ---
 
 <Base
   lang={lang}
   path={`people/${m.id}/`}
   title={name}
-  description={lang === 'ja'
-    ? `${m.person_ja}: ${fams.map((o) => familyById.get(o.id)!.name_ja).join('・')}出身。${m.companies.map((c) => c.name_ja).join('、')}を創業。`
-    : `${m.person_en}: came from ${fams.map((o) => familyById.get(o.id)!.name_en).join(' and ')}; founded ${m.companies.map((c) => c.name_en).join(', ')}.`}
+  description={ja
+    ? `${name}: ${fams.map((o) => shortName(lang, familyById.get(o.id)!)).join('・')}出身、${companies.map((c) => coName(lang, c)).join('、')}を創業。`
+    : `${name}: from ${fams.map((o) => shortName(lang, familyById.get(o.id)!)).join(' and ')}, founded ${companies.map((c) => coName(lang, c)).join(', ')}.`}
 >
-  <section class="wrap page">
-    <article class="card" aria-labelledby="name-h">
-      <header class="card-head">
-        <span class="fileno num">{t(lang, 'file_no')} {fileNo(m)}</span>
-        <span class="recv num">{t(lang, 'verified')} {AS_OF}</span>
-      </header>
-      <dl class="fields">
-        <div class="field name">
-          <dt>{t(lang, 'name')}</dt>
-          <dd>
-            <h1 id="name-h">{name}</h1>
-            <span class="alt" lang={lang === 'ja' ? 'en' : 'ja'}>{altName}</span>
-          </dd>
-        </div>
-        <div class="field">
-          <dt>{t(lang, 'origins')}</dt>
-          <dd>
-            <ul class="plain">
-              {
-                fams.map((o) => {
-                  const f = familyById.get(o.id)!;
-                  return (
-                    <li class="origin">
-                      <Logo id={f.id} name={f.name_en} size={28} />
-                      <span>
-                        <a href={href(lang, `families/${f.id}/`)}>{shortName(lang, f)}</a>
-                        <span class="pencil">
-                          {' '}
-                          ({t(lang, 'chart_of')} {chartLetter.get(f.id)})
-                        </span>
-                        {(o.period || o.role) && (
-                          <span class="sub">{[o.period, o.role].filter(Boolean).join(lang === 'ja' ? '、' : ', ')}</span>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })
-              }
-            </ul>
-          </dd>
-        </div>
-        <div class="field">
-          <dt>{t(lang, 'companies')}</dt>
-          <dd>
-            <ul class="plain cos">
-              {
-                m.companies.map((c) => {
-                  const fam2 = companyAsFamily(c);
-                  return (
-                    <li class="co">
-                      <Logo id={companyId(c)} name={c.name_en} size={48} />
-                      <span class="co-body">
-                        <span class="co-name">
-                          {c.url ? <a href={c.url}>{coName(lang, c)}</a> : coName(lang, c)}
-                        </span>
-                        <span class="sub num">
-                          {[c.founded, c.role, c.category].filter(Boolean).join(' / ')}
-                        </span>
-                        {fam2 && (
-                          <a class="gen2" href={href(lang, `families/${fam2.id}/`)}>
-                            {t(lang, 'second_gen')}: {t(lang, 'chart_of')} {chartLetter.get(fam2.id)}
-                          </a>
-                        )}
-                      </span>
-                      <Stamp lang={lang} outcome={outcomeOf(c.status)} seed={fileNo(m) + c.name_en} detail={statusDetail(lang, c.status) || null} />
-                    </li>
-                  );
-                })
-              }
-            </ul>
-          </dd>
-        </div>
-      </dl>
-    </article>
+  <article class="wrap person" style={`--c:${color}`}>
+    <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+      <a href={href(lang, 'roster/')}>{t(lang, 'nav_people')}</a>
+    </nav>
 
-    <section class="exhibits" aria-labelledby="ex-h">
-      <div class="exhibit">
-        <h2 id="ex-h">{t(lang, 'exhibits')}</h2>
-        <p class="deck">{t(lang, 'exhibits_deck')}</p>
-      </div>
+    <!-- the path this person took: families on the left, what they built on the right -->
+    <ol class="path" aria-label={ja ? '経歴' : 'Path'}>
+      {
+        fams.map((o) => {
+          const f = familyById.get(o.id)!;
+          return (
+            <li class="step fam" style={`--c:${colorOf(f.id)}`}>
+              <a href={href(lang, `families/${f.id}/`)}>
+                <Logo id={f.id} name={f.name_en} size={44} />
+                <span>
+                  <b>{shortName(lang, f)}</b>
+                  {(o.role || o.period) && <span class="muted small">{[o.role, o.period].filter(Boolean).join(ja ? '、' : ', ')}</span>}
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+      <li class="step me">
+        <h1>
+          {name}
+          {altName && altName !== name && <span class="alt">{altName}</span>}
+        </h1>
+      </li>
+    </ol>
+
+    <section aria-labelledby="co-h">
+      <h2 id="co-h">{t(lang, 'companies')}</h2>
+      <ul class="cards">
+        {
+          companies.map((c) => {
+            const next = companyAsFamily(c);
+            return (
+              <li class="card">
+                <Logo id={companyId(c)} name={c.name_en} size={56} />
+                <div class="body">
+                  <h3>{coName(lang, c)}</h3>
+                  <p class="muted small">
+                    {[c.founded && (ja ? `${c.founded}年設立` : `Founded ${c.founded}`), c.role, c.category].filter(Boolean).join(ja ? '、' : ', ')}
+                  </p>
+                  <p class="row">
+                    <StatusPill lang={lang} status={c.status} />
+                    {c.url && (
+                      <a href={c.url} rel="noopener" class="small">
+                        {new URL(c.url).hostname.replace(/^www\./, '')}
+                      </a>
+                    )}
+                  </p>
+                  {next && (
+                    <p class="small">
+                      <a href={href(lang, `families/${next.id}/`)}>{ja ? `${shortName(lang, next)}出身の起業家を見る` : `See founders from ${shortName(lang, next)}`}</a>
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="src-h" class="srcs">
+      <h2 id="src-h">{t(lang, 'sources')}</h2>
+      <p class="muted small">
+        {t(lang, 'sources_deck')}
+        {' '}
+        {m.confidence === 'high' ? t(lang, 'confidence_high') : t(lang, 'confidence_medium')}.
+      </p>
       <ol>
         {
           m.sources.map((s) => (
             <li>
-              <a href={s.url}>{s.title}</a>
-              {s.publisher && <span class="pencil"> ({s.publisher})</span>}
-              {s.quote && <blockquote lang="ja">{s.quote}</blockquote>}
+              {s.quote && <blockquote>{s.quote}</blockquote>}
+              <p class="small">
+                <a href={s.url} rel="noopener">
+                  {s.title}
+                </a>
+                {s.publisher && <span class="muted"> {s.publisher}</span>}
+              </p>
             </li>
           ))
         }
       </ol>
-      <p class="pencil small">
-        {m.confidence === 'high' ? t(lang, 'confidence_high') : t(lang, 'confidence_medium')}.
+      <p class="small">
         <a href={`${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${m.person_en}`)}`}>{t(lang, 'correction')}</a>
       </p>
     </section>
 
     {
-      near.length > 0 && home && (
-        <section aria-labelledby="rel-h">
-          <div class="exhibit">
-            <h2 id="rel-h">
-              {t(lang, 'related')}: {shortName(lang, familyById.get(home.id)!)}
-            </h2>
-          </div>
-          <ul class="related">
-            {near.map((x) => (
+      home && neighbours.length > 0 && (
+        <section aria-labelledby="nb-h">
+          <h2 id="nb-h">
+            {ja ? `ほかの${shortName(lang, home)}出身者` : `${t(lang, 'same_family')} ${shortName(lang, home)}`}
+          </h2>
+          <ul class="nb">
+            {neighbours.slice(0, 24).map((x) => (
               <li>
-                <a href={href(lang, `people/${x.id}/`)}>
-                  <span class="fileno-s num">{fileNo(x)}</span>
-                  <span class="r-name">{personOf(lang, x)}</span>
-                  <span class="pencil r-co">{x.companies.map((c) => coName(lang, c)).join(', ')}</span>
-                </a>
+                <a href={href(lang, `people/${x.id}/`)}>{personOf(lang, x)}</a>
+                <span class="muted small"> {x.companies.map((c) => coName(lang, c)).join(ja ? '、' : ', ')}</span>
               </li>
             ))}
           </ul>
+          {neighbours.length > 24 && (
+            <p class="small">
+              <a href={href(lang, `families/${home.id}/`)}>{ja ? `全${neighbours.length + 1}人を見る` : `All ${neighbours.length + 1}`}</a>
+            </p>
+          )}
         </section>
       )
     }
-  </section>
+  </article>
 </Base>
 
 <style>
-  .page {
-    padding-top: 3rem;
-    max-width: 980px;
+  .person {
+    padding-top: 1.25rem;
+    max-width: 960px;
   }
-  /* a 5x3 index card, typed */
-  .card {
-    background: var(--manila);
-    border: 1px solid var(--rule-strong);
-    padding: 0 clamp(14px, 3vw, 32px) 18px;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 31px,
-      color-mix(in srgb, var(--blue) 22%, transparent) 31px,
-      color-mix(in srgb, var(--blue) 22%, transparent) 32px
-    );
-    background-position: 0 56px;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    border-bottom: 2px solid var(--red);
-    padding: 14px 0 10px;
-    margin-bottom: 8px;
+  .crumbs {
     font-size: 0.9rem;
-  }
-  .fileno {
-    font-weight: 700;
-  }
-  .recv {
-    color: var(--red);
-  }
-  .fields {
-    margin: 0;
-  }
-  .field {
-    display: grid;
-    grid-template-columns: 9.5em 1fr;
-    gap: 4px 16px;
-    padding: 10px 0;
-  }
-  .field dt {
-    color: var(--pencil);
-    font-size: 0.9rem;
-    padding-top: 4px;
-  }
-  .field dd {
-    margin: 0;
-  }
-  @media (max-width: 600px) {
-    .field {
-      grid-template-columns: 1fr;
-    }
-  }
-  h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-  }
-  .alt {
-    color: var(--pencil);
-  }
-  .plain {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .origin {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-  .sub {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--pencil);
-  }
-  .co {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 14px;
-    align-items: center;
-    padding: 8px 0;
-  }
-  .co-body {
-    display: grid;
-  }
-  .co-name {
-    font-family: var(--plate);
-    font-weight: 700;
-    font-size: 1.4rem;
-    line-height: 1.15;
-  }
-  .gen2 {
-    color: var(--red);
-    font-size: 0.85rem;
-  }
-  @media (max-width: 600px) {
-    .co {
-      grid-template-columns: auto 1fr;
-    }
-    .co :global(.stamp) {
-      grid-column: 2;
-      justify-self: start;
-    }
-  }
-  .exhibits ol {
-    padding-left: 1.6em;
-    display: grid;
-    gap: 14px;
-    overflow-wrap: anywhere;
-  }
-  blockquote {
-    margin: 6px 0 0;
-    padding-left: 12px;
-    border-left: 2px solid var(--red);
-    font-size: 0.92rem;
   }
   .small {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
-  .related {
+  .path {
     list-style: none;
+    margin: 1.5rem 0 2.5rem;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
   }
-  .related a {
-    display: grid;
-    padding: 10px 0;
-    border-top: 1px solid var(--rule);
-    text-decoration: none;
+  .step.fam a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    border: 2px solid var(--c);
     color: var(--ink);
   }
-  .fileno-s {
-    font-size: 0.78rem;
-    color: var(--red);
+  .step.fam a:hover {
+    text-decoration: none;
+    background: var(--panel);
   }
-  .r-name {
-    font-weight: 700;
+  .step.fam :global(.logo) {
+    border-radius: 50%;
   }
-  .related a:hover .r-name {
-    text-decoration: underline;
+  .step.fam a > span {
+    display: grid;
+    line-height: 1.3;
   }
-  .r-co {
-    font-size: 0.85rem;
+  .step.fam {
+    display: flex;
+    align-items: center;
+  }
+  .step.me {
+    flex-basis: 100%;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.6vw, 3.6rem);
+    letter-spacing: -0.025em;
+    margin-top: 0.75rem;
+  }
+  .alt {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.5rem 0 1rem;
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    display: flex;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .card h3 {
+    font-size: 1.15rem;
+  }
+  .card p {
+    margin: 4px 0 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 10px !important;
+  }
+  .srcs ol {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+  blockquote {
+    margin: 0 0 4px;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--c);
+    font-size: 1.05rem;
+  }
+  .srcs li p {
+    margin: 0;
+  }
+  .nb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 300px;
+    column-gap: 32px;
+  }
+  .nb li {
+    padding: 6px 0;
+    break-inside: avoid;
   }
 </style>

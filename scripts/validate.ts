@@ -43,7 +43,7 @@ for (const f of families) {
   checkSources(w, f.sources, false);
 }
 // codes come from families-meta.json or are derived from the id; either way they must not collide
-const codeOf = (id: string) => (meta as Record<string, { code: string }>)[id]?.code ?? id.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
+const codeOf = (id: string) => (meta as Record<string, { code?: string; color?: string }>)[id]?.code ?? id.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
 const codes = families.map((f) => codeOf(f.id));
 for (const c of new Set(codes)) if (codes.filter((x) => x === c).length > 1) fail('families', `code ${c} is used by ${families.filter((f) => codeOf(f.id) === c).map((f) => f.id).join(', ')}`);
 

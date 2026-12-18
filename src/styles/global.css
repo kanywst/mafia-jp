@@ -1,52 +1,43 @@
-@import '@fontsource/courier-prime/400.css';
-@import '@fontsource/courier-prime/700.css';
-@import '@fontsource/barlow-condensed/500.css';
-@import '@fontsource/barlow-condensed/700.css';
-@import '@fontsource/biz-udgothic/400.css';
-@import '@fontsource/biz-udgothic/700.css';
-@import '@fontsource/biz-udpgothic/400.css';
-@import '@fontsource/biz-udpgothic/700.css';
+@import '@fontsource/ibm-plex-sans-jp/400.css';
+@import '@fontsource/ibm-plex-sans-jp/500.css';
+@import '@fontsource/ibm-plex-sans-jp/700.css';
 
-/* Photostat paper, typewriter ribbon (black + red), carbon copy blue. */
+/* White page, navy ink. Colour is reserved for data: each family has its own
+   brand colour, and outcomes have theirs. Nothing else is coloured. */
 :root {
-  --paper: #ecebe5;
-  --sheet: #f7f6f1;
-  --manila: #e3d8ba;
-  --ink: #1a1a17;
-  --pencil: #57544c;
-  --red: #a31f1a;
-  --blue: #233a6a;
-  --green: #2f5a3a;
-  --rule: #b9b5a8;
-  --rule-strong: #1a1a17;
-
-  --plate: 'Barlow Condensed', 'BIZ UDPGothic', 'Arial Narrow', sans-serif;
-  --typed: 'Courier Prime', 'BIZ UDGothic', 'Courier New', monospace;
-
-  --gutter: clamp(16px, 4vw, 48px);
-  --measure: 68ch;
+  --bg: #ffffff;
+  --panel: #f4f6f9;
+  --ink: #142033;
+  --muted: #5d6879;
+  --faint: #8a94a5;
+  --line: #e2e6ec;
+  --line-strong: #c9d0da;
+  --link: #1f4fd1;
+  --listed: #c62f2f;
+  --acquired: #2f5bd3;
+  --private: #5d6879;
+  --closed: #9aa3b2;
+  --radius: 10px;
+  --font: 'IBM Plex Sans JP', system-ui, sans-serif;
+  --wrap: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
   color-scheme: light;
 }
 
-:root:lang(ja) {
-  --plate: 'BIZ UDPGothic', 'Barlow Condensed', sans-serif;
-  --typed: 'BIZ UDGothic', 'Courier Prime', monospace;
-  --measure: 40em;
-}
-
 @media (prefers-color-scheme: dark) {
-  /* microfilm reader */
   :root {
-    --paper: #171612;
-    --sheet: #1f1e19;
-    --manila: #2a271e;
-    --ink: #e8e2d1;
-    --pencil: #a29c8c;
-    --red: #e3725f;
-    --blue: #93a9d8;
-    --green: #8fbf98;
-    --rule: #4a473e;
-    --rule-strong: #e8e2d1;
+    --bg: #0f1520;
+    --panel: #172131;
+    --ink: #e8edf5;
+    --muted: #a3aec0;
+    --faint: #7d889b;
+    --line: #253246;
+    --line-strong: #34445c;
+    --link: #8fb0ff;
+    --listed: #ff7b7b;
+    --acquired: #8fb0ff;
+    --private: #a3aec0;
+    --closed: #7d889b;
     color-scheme: dark;
   }
 }
@@ -58,73 +49,62 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: var(--typed);
+  font-family: var(--font);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
+  font-feature-settings: 'palt' 0;
 }
 
 html:lang(ja) {
-  font-size: 15px;
-  line-height: 1.85;
-  letter-spacing: 0.02em;
+  line-height: 1.8;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  /* faint paper grain, kept off when the reader asks for more contrast */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@media (prefers-contrast: more) {
-  body {
-    background-image: none;
-  }
 }
 
 a {
-  color: var(--blue);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--link);
+  text-decoration: none;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--plate);
-  font-weight: 700;
-  line-height: 1.05;
   margin: 0;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 :lang(ja) :is(h1, h2, h3) {
-  /* break between phrases, never inside a katakana word */
   word-break: auto-phrase;
+  letter-spacing: 0;
   line-height: 1.35;
-  font-feature-settings: 'palt';
-  letter-spacing: 0.02em;
 }
 
 p {
   margin: 0 0 1em;
-  max-width: var(--measure);
 }
 
 .wrap {
-  width: min(100%, 1240px);
+  width: min(100%, var(--wrap));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -138,33 +118,65 @@ p {
   white-space: nowrap;
 }
 
-.pencil {
-  color: var(--pencil);
-}
-
 .num {
   font-variant-numeric: tabular-nums;
 }
 
-/* Exhibit heading: the typed caption the hearing charts carry above each figure. */
-.exhibit {
+.muted {
+  color: var(--muted);
+}
+
+.section {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25em 1em;
-  border-top: 2px solid var(--rule-strong);
-  padding-top: 0.5rem;
-  margin: 4rem 0 1.25rem;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 1.25rem;
 }
 
-.exhibit h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+.section-head h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
 }
 
-.exhibit .deck {
-  flex-basis: 100%;
-  color: var(--pencil);
-  margin: 0;
+.section-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* segmented control: Orbit / Era / List, Founders / Listed ... */
+.seg {
+  display: inline-flex;
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.seg button,
+.seg a {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.seg [aria-pressed='true'],
+.seg [aria-selected='true'] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(20 32 51 / 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

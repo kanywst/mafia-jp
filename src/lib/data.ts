@@ -55,7 +55,7 @@ export const slug = (s: string) =>
 
 export const companyId = (c: Pick<Company, 'name_en'>) => slug(c.name_en);
 
-const meta = metaJson as Record<string, { code: string; short_en?: string; short_ja?: string }>;
+const meta = metaJson as Record<string, { code?: string; short_en?: string; short_ja?: string; color?: string }>;
 const logos = logosJson as Record<string, string>;
 export const logoOf = (id: string): string | null => logos[id] ?? null;
 
@@ -74,6 +74,8 @@ const trim = (s: string) =>
     .trim();
 export const shortName = (lang: 'en' | 'ja', f: Family) =>
   (lang === 'ja' ? meta[f.id]?.short_ja : meta[f.id]?.short_en) ?? trim(lang === 'ja' ? f.name_ja : f.name_en);
+/** The family's brand colour, used to tell lineages apart in charts. */
+export const colorOf = (familyId: string) => meta[familyId]?.color ?? '#7a8494';
 const autoCode = (id: string) => id.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
 export const codeOf = (familyId: string) => meta[familyId]?.code ?? autoCode(familyId);
 
@@ -129,7 +131,7 @@ export const crossovers = (() => {
 })();
 
 /** A member's company that is itself a family in this project (second generation). */
-export const companyAsFamily = (c: Company) => families.find((f) => slug(f.name_en) === slug(c.name_en)) ?? null;
+export const companyAsFamily = (c: Company): Family | null => familyOfCompany(c);
 
 export const years = (() => {
   const ys = members.flatMap((m) => m.companies.map((c) => c.founded).filter((y): y is number => !!y));
@@ -160,8 +162,9 @@ export type LNode =
   | { kind: 'family'; family: Family; children: LNode[] }
   | { kind: 'company'; company: Company; member: Member; family: Family | null; ref: boolean; children: LNode[] };
 
-const familyOfCompany = (c: Company) =>
-  families.find((f) => slug(f.name_en) === slug(c.name_en) || f.name_ja.replace(/^株式会社|株式会社$/g, '') === c.name_ja.replace(/^株式会社|株式会社$/g, '')) ?? null;
+const plain = (s: string) => s.replace(/\s*[(（].*?[)）]/g, '').replace(/^株式会社|株式会社$/g, '').trim();
+export const familyOfCompany = (c: Company) =>
+  families.find((f) => slug(plain(f.name_en)) === slug(plain(c.name_en)) || plain(f.name_ja) === plain(c.name_ja)) ?? null;
 
 /** families that are not themselves a company founded by someone on file */
 export const rootFamilies = families.filter((f) => !members.some((m) => m.companies.some((c) => familyOfCompany(c)?.id === f.id)));
@@ -170,16 +173,16 @@ export const lineage = (() => {
   const expanded = new Set<string>();
   const kids = (f: Family): LNode[] => {
     expanded.add(f.id);
-    return membersOf(f.id).flatMap((m) =>
-      m.companies
-        .slice()
-        .sort((a, b) => (a.founded ?? 9999) - (b.founded ?? 9999))
-        .map((c): LNode => {
-          const g = familyOfCompany(c);
-          if (g && g.id !== f.id && !expanded.has(g.id)) return { kind: 'company', company: c, member: m, family: g, ref: false, children: kids(g) };
-          return { kind: 'company', company: c, member: m, family: g && g.id !== f.id ? g : null, ref: !!g && g.id !== f.id, children: [] };
-        }),
-    );
+    // one node per company: co-founders from the same family share it
+    const seen = new Map<string, { c: Company; m: Member }>();
+    for (const m of membersOf(f.id)) for (const c of m.companies) if (!seen.has(companyId(c))) seen.set(companyId(c), { c, m });
+    return [...seen.values()]
+      .sort((a, b) => (a.c.founded ?? 9999) - (b.c.founded ?? 9999))
+      .map(({ c, m }): LNode => {
+        const g = familyOfCompany(c);
+        if (g && g.id !== f.id && !expanded.has(g.id)) return { kind: 'company', company: c, member: m, family: g, ref: false, children: kids(g) };
+        return { kind: 'company', company: c, member: m, family: g && g.id !== f.id ? g : null, ref: !!g && g.id !== f.id, children: [] };
+      });
   };
   // expand roots by founding order; a family reachable from an earlier root is drawn under it, not again
   const roots: LNode[] = [];
@@ -194,3 +197,46 @@ export const generationCount = (() => {
   const depth = (n: LNode): number => 1 + Math.max(0, ...n.children.map(depth));
   return depth(lineage) - 1;
 })();
+
+/* ---------- family-to-family links: a member of `from` founded the company that is `to` ---------- */
+export type Hop = { from: Family; to: Family; member: Member };
+export const hops: Hop[] = members.flatMap((m) =>
+  m.origins.flatMap((o) => {
+    const from = familyById.get(o.id);
+    if (!from) return [];
+    return m.companies.map((c) => familyOfCompany(c)).filter((g): g is Family => !!g && g.id !== from.id).map((to) => ({ from, to, member: m }));
+  }),
+);
+
+/** The longest chain of families, each founded by someone from the previous one. */
+export const longestChain = (() => {
+  let best: Hop[] = [];
+  const walk = (f: Family, path: Hop[], seen: Set<string>) => {
+    if (path.length > best.length) best = path;
+    for (const h of hops.filter((x) => x.from.id === f.id && !seen.has(x.to.id))) walk(h.to, [...path, h], new Set([...seen, h.to.id]));
+  };
+  for (const f of families) walk(f, [], new Set([f.id]));
+  return best;
+})();
+
+/** Maximal chains of families (start has no parent on file, end has no child), longest first. */
+export const chains = (() => {
+  const out: Hop[][] = [];
+  const walk = (f: Family, path: Hop[], seen: Set<string>) => {
+    const next = hops.filter((x) => x.from.id === f.id && !seen.has(x.to.id));
+    if (!next.length) {
+      if (path.length) out.push(path);
+      return;
+    }
+    // one hop per destination family
+    for (const h of [...new Map(next.map((x) => [x.to.id, x])).values()]) walk(h.to, [...path, h], new Set([...seen, h.to.id]));
+  };
+  for (const f of families.filter((x) => !hops.some((h) => h.to.id === x.id))) walk(f, [], new Set([f.id]));
+  return out.sort((a, b) => b.length - a.length || a[0].from.founded - b[0].from.founded);
+})();
+
+/** Every company founded by someone from this family, oldest first. */
+export const alumniCompanies = (familyId: string) =>
+  membersOf(familyId)
+    .flatMap((m) => m.companies.map((c) => ({ m, c })))
+    .sort((a, b) => (a.c.founded ?? 9999) - (b.c.founded ?? 9999));

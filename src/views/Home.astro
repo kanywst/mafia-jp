@@ -1,184 +1,165 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import Tally from '../components/Tally.astro';
-import { href, t, personOf, AS_OF, type Lang } from '../i18n';
-import {
-  ranking,
-  families,
-  chartLetter,
-  familyById,
-  crossovers,
-  membersOf,
-  bestOutcome,
-  members,
-  slug,
-  shortName,
-} from '../lib/data';
+import { href, t, personOf, coName, type Lang } from '../i18n';
+import { ranking, members, slug, shortName, colorOf, chains, alumniCompanies, familyById, companyId, outcomeOf, families } from '../lib/data';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const ja = lang === 'ja';
 
 const rows = ranking
   .slice()
   .sort((a, b) => b.founders - a.founders || b.listed - a.listed || a.family.founded - b.family.founded);
+const maxFounders = Math.max(...rows.map((r) => r.founders));
 const totalCompanies = new Set(members.flatMap((m) => m.companies.map((c) => slug(c.name_en)))).size;
+const totalListed = new Set(members.flatMap((m) => m.companies.filter((c) => outcomeOf(c.status) === 'listed').map((c) => slug(c.name_en)))).size;
+const STRIP = 10;
 
-// Exhibit 2: arc diagram over the families, in founding order
-const arcFamilies = families.filter((f) => crossovers.some((c) => c.a === f.id || c.b === f.id));
-const step = 92;
-const arcW = Math.max(arcFamilies.length - 1, 1) * step + 120;
-const xOf = new Map(arcFamilies.map((f, i) => [f.id, 60 + i * step]));
-const maxSpan = Math.max(1, ...crossovers.map((c) => Math.abs(xOf.get(c.a)! - xOf.get(c.b)!)));
-const arcH = maxSpan / 2 + 40;
-const baseY = arcH;
-const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.members.length);
+// the chain: first family, then each hop's destination with the person who made the hop
+type Step = { f: (typeof families)[number]; by: (typeof members)[number] | null };
+const lines: Step[][] = chains.slice(0, 6).map((c) => [{ f: c[0].from, by: null }, ...c.map((h) => ({ f: h.to, by: h.member }))]);
+
+const crossers = members
+  .filter((m) => new Set(m.origins.map((o) => o.id).filter((id) => familyById.has(id))).size > 1)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const deckStats = ja
+  ? `${families.length}の一家から${members.length}人の創業者と${totalCompanies}社。うち${totalListed}社が上場している。`
+  : `${members.length} founders from ${families.length} families, ${totalCompanies} companies, ${totalListed} of them listed.`;
 ---
 
 <Base lang={lang} path="">
-  <section class="wrap hero">
-    <p class="docket num">
-      {lang === 'ja' ? `記録 ${AS_OF}` : `Filed ${AS_OF}`}
-    </p>
+  <section class="hero wrap">
     <h1>{t(lang, 'home_title')}</h1>
     <p class="deck">{t(lang, 'home_deck')}</p>
-    <dl class="counts">
-      <div><dt>{lang === 'ja' ? '一家' : 'Families'}</dt><dd class="num">{families.length}</dd></div>
-      <div><dt>{lang === 'ja' ? '創業者' : 'Founders'}</dt><dd class="num">{members.length}</dd></div>
-      <div><dt>{lang === 'ja' ? '会社' : 'Companies'}</dt><dd class="num">{totalCompanies}</dd></div>
-    </dl>
-  </section>
-
-  <section class="wrap" aria-labelledby="ledger-h">
-    <div class="exhibit">
-      <h2 id="ledger-h">{t(lang, 'exhibit_ledger')}</h2>
-      <div class="sorter" role="group" aria-label={lang === 'ja' ? '並べ替え' : 'Sort by'}>
-        <button type="button" data-sort="founders" aria-pressed="true">{t(lang, 'sort_founders')}</button>
-        <button type="button" data-sort="listed" aria-pressed="false">{t(lang, 'sort_listed')}</button>
-      </div>
-      <p class="deck">{t(lang, 'tally_key')}</p>
-    </div>
-    <div class="ledger-scroll">
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th scope="col" class="r">#</th>
-            <th scope="col">{t(lang, 'col_family')}</th>
-            <th scope="col" class="hide-s">{t(lang, 'col_founded')}</th>
-            <th scope="col" class="tally-col">{t(lang, 'col_tally')}</th>
-            <th scope="col" class="r">{t(lang, 'col_founders')}</th>
-            <th scope="col" class="r">{t(lang, 'col_listed')}</th>
-            <th scope="col" class="r hide-s">{t(lang, 'col_acquired')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map((r, i) => {
-              const marks = membersOf(r.family.id)
-                .map((m) => bestOutcome(m) === 'listed')
-                .sort((a, b) => Number(b) - Number(a));
-              return (
-                <tr data-founders={r.founders} data-listed={r.listed} data-founded={r.family.founded}>
-                  <td class="r num rank">{i + 1}</td>
-                  <th scope="row">
-                    <a class="fam" href={href(lang, `families/${r.family.id}/`)}>
-                      <Logo id={r.family.id} name={r.family.name_en} size={36} />
-                      <span>
-                        <span class="letter">
-                          {t(lang, 'chart_of')} {chartLetter.get(r.family.id)}
-                        </span>
-                        <span class="fname">{shortName(lang, r.family)}</span>
-                      </span>
-                    </a>
-                  </th>
-                  <td class="num hide-s">{r.family.founded}</td>
-                  <td class="tally-col">
-                    <Tally
-                      lang={lang}
-                      marks={marks}
-                      label={
-                        lang === 'ja'
-                          ? `創業者${r.founders}人、うち上場企業${r.listed}社`
-                          : `${r.founders} founders, ${r.listed} listed companies`
-                      }
-                    />
-                  </td>
-                  <td class="r num big">{r.founders}</td>
-                  <td class="r num big red">{r.listed}</td>
-                  <td class="r num hide-s">{r.acquired}</td>
-                </tr>
-              );
-            })
-          }
-        </tbody>
-      </table>
-    </div>
+    <p class="stats">{deckStats}</p>
+    <form class="search" action={href(lang, 'roster/')} method="get" role="search">
+      <label class="visually-hidden" for="hero-q">{t(lang, 'search_label')}</label>
+      <input id="hero-q" name="q" type="search" placeholder={t(lang, 'search_ph')} autocomplete="off" />
+      <button type="submit">{t(lang, 'search_go')}</button>
+    </form>
   </section>
 
   {
-    crossovers.length > 0 && (
-      <section class="wrap" aria-labelledby="cross-h">
-        <div class="exhibit">
-          <h2 id="cross-h">{t(lang, 'exhibit_cross')}</h2>
-          <p class="deck">{t(lang, 'cross_deck')}</p>
-        </div>
-        <div class="arc-scroll">
-          <svg
-            class="arcs"
-            viewBox={`0 0 ${arcW} ${arcH + 80}`}
-            width={arcW}
-            height={arcH + 80}
-            role="img"
-            aria-labelledby="arc-t"
-          >
-            <title id="arc-t">{t(lang, 'cross_deck')}</title>
-            <line x1="20" x2={arcW - 20} y1={baseY} y2={baseY} class="base" />
-            {sortedCross.map((c) => {
-              const x1 = Math.min(xOf.get(c.a)!, xOf.get(c.b)!);
-              const x2 = Math.max(xOf.get(c.a)!, xOf.get(c.b)!);
-              const r = (x2 - x1) / 2;
-              return c.members.map((m, k) => (
-                <a href={href(lang, `people/${m.id}/`)}>
-                  <path d={`M${x1} ${baseY} A ${r} ${r - k * 4} 0 0 1 ${x2} ${baseY}`} class="arc">
-                    <title>{`${personOf(lang, m)}: ${shortName(lang, familyById.get(c.a)!)} / ${shortName(lang, familyById.get(c.b)!)}`}</title>
-                  </path>
-                </a>
-              ));
-            })}
-            {arcFamilies.map((f, i) => (
-              <a href={href(lang, `families/${f.id}/`)}>
-                <g transform={`translate(${xOf.get(f.id)} ${baseY})`}>
-                  <rect x="-5" y="-5" width="10" height="10" class="node" />
-                  <text y="26" text-anchor="middle" class="nlabel">
-                    {chartLetter.get(f.id)}
-                  </text>
-                  {/* stagger names so neighbours never collide */}
-                  <text y={i % 2 ? 60 : 42} text-anchor="middle" class="nname">
-                    {shortName(lang, f)}
-                  </text>
-                </g>
-              </a>
-            ))}
-          </svg>
-        </div>
-        <ul class="cross-list">
-          {sortedCross.map((c) => (
-            <li>
-              <span class="pair">
-                {shortName(lang, familyById.get(c.a)!)} / {shortName(lang, familyById.get(c.b)!)}
-              </span>
-              <span class="who">
-                {c.members.map((m, i) => (
-                  <>
-                    {i > 0 && (lang === 'ja' ? '、' : ', ')}
-                    <a href={href(lang, `people/${m.id}/`)}>{personOf(lang, m)}</a>
-                  </>
+    lines.length > 0 && (
+      <section class="chain-wrap" aria-labelledby="chain-h">
+        <div class="wrap">
+          <h2 id="chain-h">{t(lang, 'chain_title')}</h2>
+          <p class="muted">{t(lang, 'chain_deck')}</p>
+          <div class="chains">
+            {lines.map((chain) => (
+              <ol class="chain">
+                {chain.map(({ f, by }) => (
+                  <li style={`--c:${colorOf(f.id)}`}>
+                    {by && (
+                      <a class="by" href={href(lang, `people/${by.id}/`)}>
+                        {personOf(lang, by)}
+                      </a>
+                    )}
+                    <a class="node" href={href(lang, `families/${f.id}/`)}>
+                      <Logo id={f.id} name={f.name_en} size={56} />
+                      <span class="nm">{shortName(lang, f)}</span>
+                      <span class="yr num">{f.founded}</span>
+                    </a>
+                  </li>
                 ))}
-              </span>
+              </ol>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap section" aria-labelledby="fam-h">
+    <div class="section-head">
+      <div>
+        <h2 id="fam-h">{t(lang, 'families_title')}</h2>
+        <p>{t(lang, 'families_deck')}</p>
+      </div>
+      <div class="seg" role="group" aria-label={ja ? '並べ替え' : 'Sort'}>
+        <button type="button" data-sort="founders" aria-pressed="true">{t(lang, 'sort_founders')}</button>
+        <button type="button" data-sort="listed" aria-pressed="false">{t(lang, 'sort_listed')}</button>
+        <button type="button" data-sort="founded" aria-pressed="false">{t(lang, 'sort_oldest')}</button>
+      </div>
+    </div>
+    <ol class="families" id="families">
+      {
+        rows.map((r, i) => {
+          const f = r.family;
+          const uniq = [...new Map(alumniCompanies(f.id).map((x) => [companyId(x.c), x])).values()];
+          return (
+            <li class="fam" style={`--c:${colorOf(f.id)}`} data-founders={r.founders} data-listed={r.listed} data-founded={f.founded} data-rank={i}>
+              <a class="fam-id" href={href(lang, `families/${f.id}/`)}>
+                <Logo id={f.id} name={f.name_en} size={48} />
+                <span>
+                  <span class="fam-name">{shortName(lang, f)}</span>
+                  <span class="fam-sub muted num">{ja ? `${f.founded}年設立` : `Since ${f.founded}`}</span>
+                </span>
+              </a>
+              <div class="fam-count">
+                <span class="bar" style={`width:${(r.founders / maxFounders) * 100}%`} />
+                <span class="num">
+                  <b>{r.founders}</b>
+                  {ja ? '人' : r.founders === 1 ? ' founder' : ' founders'}
+                  {r.listed > 0 && <span class="muted">{ja ? `、${r.listed}社が上場` : `, ${r.listed} listed`}</span>}
+                </span>
+              </div>
+              <ul class="strip" aria-label={ja ? '出身者が作った会社' : 'Companies founded by alumni'}>
+                {uniq.slice(0, STRIP).map(({ m, c }) => (
+                  <li>
+                    <a href={href(lang, `people/${m.id}/`)} title={`${coName(lang, c)} (${personOf(lang, m)})`}>
+                      <Logo id={companyId(c)} name={c.name_en} size={34} round />
+                      <span class="visually-hidden">{coName(lang, c)}</span>
+                    </a>
+                  </li>
+                ))}
+                {uniq.length > STRIP && (
+                  <li>
+                    <a class="more num" href={href(lang, `families/${f.id}/`)} aria-label={ja ? `ほか${uniq.length - STRIP}社` : `${uniq.length - STRIP} more`}>
+                      +{uniq.length - STRIP}
+                    </a>
+                  </li>
+                )}
+              </ul>
             </li>
-          ))}
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  {
+    crossers.length > 0 && (
+      <section class="wrap section" aria-labelledby="cross-h">
+        <div class="section-head">
+          <div>
+            <h2 id="cross-h">{t(lang, 'cross_title')}</h2>
+            <p>{t(lang, 'cross_deck')}</p>
+          </div>
+        </div>
+        <ul class="cross">
+          {crossers.map((m) => {
+            const fs = [...new Set(m.origins.map((o) => o.id))].flatMap((id) => familyById.get(id) ?? []);
+            return (
+              <li>
+                <a class="who" href={href(lang, `people/${m.id}/`)}>
+                  {personOf(lang, m)}
+                </a>
+                <span class="path">
+                  {fs.map((f) => (
+                    <span class="tag" style={`--c:${colorOf(f.id)}`}>
+                      {shortName(lang, f)}
+                    </span>
+                  ))}
+                </span>
+                <span class="muted then">{m.companies.map((c) => coName(lang, c)).join(ja ? '、' : ', ')}</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
     )
@@ -186,226 +167,261 @@ const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.membe
 </Base>
 
 <script>
-  for (const group of document.querySelectorAll<HTMLElement>('.sorter')) {
-    const tbody = group.closest('section')!.querySelector('tbody')!;
-    group.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest('button');
-      if (!btn) return;
-      const key = btn.dataset.sort as 'founders' | 'listed';
-      const other = key === 'founders' ? 'listed' : 'founders';
-      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === btn));
-      const rows = [...tbody.rows];
-      const n = (r: HTMLTableRowElement, k: string) => Number(r.dataset[k]);
-      rows.sort((a, b) => n(b, key) - n(a, key) || n(b, other) - n(a, other) || n(a, 'founded') - n(b, 'founded'));
-      rows.forEach((r, i) => {
-        r.querySelector('.rank')!.textContent = String(i + 1);
-        tbody.append(r);
-      });
-    });
-  }
+  const list = document.getElementById('families')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-sort]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const k = b.dataset.sort!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const items = [...list.children] as HTMLElement[];
+      const n = (el: HTMLElement, key: string) => Number(el.dataset[key]);
+      items.sort((a, c) => (k === 'founded' ? n(a, 'founded') - n(c, 'founded') : n(c, k) - n(a, k) || n(a, 'rank') - n(c, 'rank')));
+      list.append(...items);
+    }),
+  );
 </script>
 
 <style>
   .hero {
-    padding-top: clamp(2.5rem, 7vw, 5.5rem);
+    padding-block: clamp(3rem, 8vw, 5.5rem) 2.5rem;
   }
-  .docket {
-    color: var(--red);
-    margin-bottom: 1rem;
-  }
-  .hero h1 {
-    font-size: clamp(2.8rem, 8.5vw, 6.6rem);
-    max-width: 14ch;
-    letter-spacing: -0.01em;
-  }
-  :global(:lang(ja)) .hero h1 {
-    font-size: clamp(2.2rem, 6.5vw, 4.8rem);
-    max-width: 11em;
-  }
-  .hero .deck {
-    margin-top: 1.5rem;
-    font-size: 1.08rem;
-  }
-  .counts {
-    display: flex;
-    gap: 0;
-    margin: 2rem 0 0;
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
-    width: fit-content;
-  }
-  .counts div {
-    padding: 0.6rem 1.6rem 0.5rem 0;
-    margin-right: 1.6rem;
-    border-right: 1px solid var(--rule);
-  }
-  .counts div:last-child {
-    border-right: 0;
-    margin-right: 0;
-  }
-  .counts dt {
-    color: var(--pencil);
-    font-size: 0.85rem;
-  }
-  .counts dd {
-    margin: 0;
-    font-family: var(--plate);
-    font-weight: 700;
-    font-size: 2.4rem;
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    letter-spacing: -0.035em;
     line-height: 1;
   }
-  .sorter {
-    display: flex;
-    margin-left: auto;
-    border: 1px solid var(--rule-strong);
+  :lang(ja) h1 {
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-  .sorter button {
+  .deck {
+    margin-top: 1.5rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    max-width: 60ch;
+    color: var(--muted);
+  }
+  .stats {
+    font-weight: 500;
+  }
+  .search {
+    display: flex;
+    gap: 8px;
+    max-width: 560px;
+    margin-top: 1.5rem;
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
     font: inherit;
-    background: transparent;
+    padding: 12px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--bg);
     color: var(--ink);
+  }
+  .search button {
+    font: inherit;
+    font-weight: 500;
+    padding: 0 20px;
     border: 0;
-    padding: 8px 14px;
-    min-height: 44px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--bg);
     cursor: pointer;
   }
-  .sorter button + button {
-    border-left: 1px solid var(--rule-strong);
+
+  /* the chain: the one display moment on the page, drawn from the data */
+  .chain-wrap {
+    background: var(--panel);
+    padding-block: 2rem 2.25rem;
   }
-  .sorter button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
+  .chain-wrap h2 {
+    font-size: 1.15rem;
   }
-  .ledger-scroll {
-    overflow-x: auto;
+  .chain-wrap p {
+    margin: 4px 0 0;
   }
-  .ledger {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .ledger th,
-  .ledger td {
-    text-align: left;
-    padding: 10px 12px 10px 0;
-    border-bottom: 1px solid var(--rule);
-    vertical-align: middle;
-    font-weight: 400;
-  }
-  .ledger thead th {
-    color: var(--pencil);
-    font-size: 0.85rem;
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .ledger .r {
-    text-align: right;
-  }
-  .rank {
-    color: var(--pencil);
-    width: 2.5em;
-  }
-  .fam {
+  .chains {
     display: flex;
-    gap: 12px;
-    align-items: center;
-    color: var(--ink);
-    text-decoration: none;
-    min-height: 44px;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+    padding-top: 1.5rem;
   }
-  .fam > span:last-child {
-    display: grid;
-  }
-  .letter {
-    font-size: 0.78rem;
-    color: var(--pencil);
-  }
-  .fname {
-    font-family: var(--plate);
-    font-weight: 700;
-    font-size: 1.35rem;
-    line-height: 1.1;
-  }
-  .fam:hover .fname {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .tally-col {
-    width: 40%;
-  }
-  .big {
-    font-family: var(--plate);
-    font-weight: 700;
-    font-size: 1.5rem;
-  }
-  .red {
-    color: var(--red);
-  }
-  @media (max-width: 640px) {
-    .hide-s {
-      display: none;
-    }
-    .tally-col {
-      width: auto;
-      min-width: 90px;
-    }
-    .fname {
-      font-size: 1.1rem;
-    }
-  }
-  .arc-scroll {
+  .chain {
+    list-style: none;
+    display: flex;
+    padding: 0 0 4px;
+    margin: 0;
     overflow-x: auto;
-  }
-  .arcs {
-    display: block;
     max-width: 100%;
-    height: auto;
-    min-width: 640px;
   }
-  .base {
-    stroke: var(--rule-strong);
-    stroke-width: 1;
-  }
-  .arc {
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 1.5;
-    opacity: 0.75;
-  }
-  a:hover .arc,
-  a:focus .arc {
-    stroke: var(--red);
-    stroke-width: 3;
-    opacity: 1;
+  .chain > li {
+    display: flex;
+    align-items: flex-start;
+    flex: none;
   }
   .node {
-    fill: var(--ink);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 116px;
+    color: var(--ink);
+    text-align: center;
   }
-  .nlabel {
-    font-family: var(--typed);
-    font-size: 12px;
-    fill: var(--pencil);
+  .node:hover {
+    text-decoration: none;
   }
-  .nname {
-    font-family: var(--plate);
+  .node:hover .nm {
+    text-decoration: underline;
+  }
+  .node :global(.logo) {
+    box-shadow: 0 0 0 3px var(--c);
+    border-color: transparent;
+  }
+  .nm {
     font-weight: 700;
-    font-size: 14px;
-    fill: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
   }
-  .cross-list {
+  .yr {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .by {
+    position: relative;
+    width: 128px;
+    margin-top: 18px;
+    padding-top: 16px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--muted);
+  }
+  .by::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 10px;
+    height: 2px;
+    background: var(--c);
+  }
+  .by::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: 4px;
+    border: 5px solid transparent;
+    border-left: 8px solid var(--c);
+    border-right: 0;
+  }
+
+  .families {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 1.5rem 0 0;
-    columns: 2 420px;
-    column-gap: 3rem;
+    border-top: 1px solid var(--line);
   }
-  .cross-list li {
-    break-inside: avoid;
-    padding: 8px 0;
-    border-top: 1px solid var(--rule);
+  .fam {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.1fr) minmax(150px, 0.9fr) minmax(0, 2.1fr);
+    gap: 12px 28px;
+    align-items: center;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fam-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+  }
+  .fam-id > span {
     display: grid;
   }
-  .pair {
-    font-family: var(--plate);
+  .fam-name {
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+  .fam-sub {
+    font-size: 0.85rem;
+  }
+  .fam-count {
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .bar {
+    display: block;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 4px;
+    background: var(--c);
+  }
+  .strip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .strip a {
+    display: block;
+    border-radius: 50%;
+  }
+  .strip a:hover :global(.logo) {
+    border-color: var(--c);
+  }
+  .more {
+    display: grid !important;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding-inline: 8px;
+    border-radius: 17px !important;
+    background: var(--panel);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .fam {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cross {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 380px;
+    column-gap: 40px;
+  }
+  .cross li {
+    break-inside: avoid;
+    display: grid;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .who {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 1px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--c);
+  }
+  .then {
+    font-size: 0.85rem;
   }
 </style>

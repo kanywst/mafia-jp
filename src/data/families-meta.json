@@ -1,64 +1,104 @@
 {
   "recruit": {
-    "code": "RCT"
+    "code": "RCT",
+    "color": "#1d5fbf"
   },
   "dena": {
-    "code": "DNA"
+    "code": "DNA",
+    "color": "#e85d04"
   },
   "gree": {
-    "code": "GRE"
+    "code": "GRE",
+    "color": "#5aa02c"
   },
   "mixi": {
     "code": "MXI",
     "short_en": "mixi",
-    "short_ja": "ミクシィ"
+    "short_ja": "ミクシィ",
+    "color": "#f08200"
   },
   "cyberagent": {
-    "code": "CYA"
+    "code": "CYA",
+    "color": "#1d9a3e"
   },
   "livedoor": {
     "code": "LVD",
     "short_en": "Livedoor",
-    "short_ja": "ライブドア"
+    "short_ja": "ライブドア",
+    "color": "#d7000f"
   },
   "rakuten": {
-    "code": "RKT"
+    "code": "RKT",
+    "color": "#bf0000"
   },
   "yahoo-japan": {
     "code": "YHJ",
     "short_en": "Yahoo! JAPAN",
-    "short_ja": "ヤフー"
+    "short_ja": "ヤフー",
+    "color": "#e60033"
   },
   "google-japan": {
     "code": "GGJ",
     "short_en": "Google Japan",
-    "short_ja": "グーグル日本法人"
+    "short_ja": "グーグル日本法人",
+    "color": "#4285f4"
   },
   "mercari": {
-    "code": "MRC"
+    "code": "MRC",
+    "color": "#ff4f50"
   },
   "line": {
     "code": "LIN",
     "short_en": "LINE",
-    "short_ja": "LINE"
+    "short_ja": "LINE",
+    "color": "#06c755"
   },
   "smartnews": {
-    "code": "SMN"
+    "code": "SMN",
+    "color": "#2e6fd8"
   },
   "sansan": {
-    "code": "SNS"
+    "code": "SNS",
+    "color": "#00508f"
   },
   "money-forward": {
-    "code": "MFW"
+    "code": "MFW",
+    "color": "#f47b20"
   },
   "mckinsey-japan": {
     "code": "MKJ",
     "short_en": "McKinsey Japan",
-    "short_ja": "マッキンゼー日本支社"
+    "short_ja": "マッキンゼー日本支社",
+    "color": "#051c2c"
   },
   "sony-communication-network": {
     "code": "SCN",
     "short_en": "So-net",
-    "short_ja": "ソネット"
+    "short_ja": "ソネット",
+    "color": "#0068b7"
+  },
+  "intelligence": {
+    "color": "#1b3a8f"
+  },
+  "sony": {
+    "color": "#222222"
+  },
+  "ibj": {
+    "color": "#5b6b8c"
+  },
+  "mitsui-and-co": {
+    "color": "#003f8e"
+  },
+  "monex": {
+    "color": "#0a3d91"
+  },
+  "hangame-communications": {
+    "color": "#1aa260"
+  },
+  "albert": {
+    "color": "#e0262b"
+  },
+  "zynga-japan": {
+    "color": "#d9232b"
   }
 }
