@@ -24,6 +24,38 @@
     ]
   },
   {
+    "id": "nintendo",
+    "name_en": "Nintendo",
+    "name_ja": "任天堂",
+    "founded": 1889,
+    "founder_en": "Fusajiro Yamauchi",
+    "founder_ja": "山内房治郎",
+    "url": "https://www.nintendo.co.jp/",
+    "status": "listed: TSE Prime 7974",
+    "sources": [
+      {
+        "url": "https://www.nintendo.co.jp/corporate/history/index.html",
+        "title": "任天堂 沿革"
+      }
+    ]
+  },
+  {
+    "id": "nec",
+    "name_en": "NEC",
+    "name_ja": "日本電気",
+    "founded": 1899,
+    "founder_en": "Kunihiko Iwadare",
+    "founder_ja": "岩垂邦彦",
+    "url": "https://jpn.nec.com/",
+    "status": "listed: TSE Prime 6701",
+    "sources": [
+      {
+        "url": "https://jpn.nec.com/profile/corp/profile.html",
+        "title": "NEC 会社概要 (not opened in this pass, 403)"
+      }
+    ]
+  },
+  {
     "id": "ibj",
     "name_en": "Industrial Bank of Japan",
     "name_ja": "日本興業銀行",
@@ -36,6 +68,78 @@
       {
         "url": "https://nikkeiforum.com/ngmf2013jp/speakers14.html",
         "title": "三木谷浩史 (日経フォーラム 世界経営者会議 2013)"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/日本興業銀行",
+        "title": "日本興業銀行 - Wikipedia (lead only)"
+      }
+    ]
+  },
+  {
+    "id": "hitachi",
+    "name_en": "Hitachi",
+    "name_ja": "日立製作所",
+    "founded": 1910,
+    "founder_en": "Namihei Odaira",
+    "founder_ja": "小平浪平",
+    "url": "https://www.hitachi.co.jp/",
+    "status": "listed: TSE Prime 6501",
+    "sources": [
+      {
+        "url": "https://www.hitachi.co.jp/about/corporate/",
+        "title": "Hitachi 会社概要 (not opened in this pass, 403)"
+      }
+    ]
+  },
+  {
+    "id": "nomura",
+    "name_en": "Nomura Securities",
+    "name_ja": "野村證券",
+    "founded": 1925,
+    "founder_en": "Tokushichi Nomura II",
+    "founder_ja": "野村徳七（二代目）",
+    "url": "https://www.nomura.co.jp/",
+    "status": "subsidiary of Nomura Holdings (listed: TSE Prime 8604)",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/8604/executives/",
+        "title": "野村ホールディングス 役員・歴史概要 (1872年初代野村徳七の両替商開業)"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/野村證券",
+        "title": "野村證券 - Wikipedia (lead only)"
+      }
+    ]
+  },
+  {
+    "id": "fujitsu",
+    "name_en": "Fujitsu",
+    "name_ja": "富士通",
+    "founded": 1935,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://global.fujitsu/ja-jp",
+    "status": "listed: TSE Prime 6702",
+    "sources": [
+      {
+        "url": "https://global.fujitsu/ja-jp/about/corporate/info",
+        "title": "Fujitsu 会社概要 (not opened in this pass, 429)"
+      }
+    ]
+  },
+  {
+    "id": "ibm-japan",
+    "name_en": "IBM Japan",
+    "name_ja": "日本アイ・ビー・エム",
+    "founded": 1937,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.ibm.com/jp-ja",
+    "status": "subsidiary of IBM (NYSE: IBM)",
+    "sources": [
+      {
+        "url": "https://www.ibm.com/jp-ja/about/japan",
+        "title": "日本IBM について (設立 1937年6月17日)"
       }
     ]
   },
@@ -52,6 +156,10 @@
       {
         "url": "https://rikeinavi.com/guide/careerguide_topint_17a",
         "title": "トップインタビュー（マネーフォワード 辻庸介）理系ナビ"
+      },
+      {
+        "url": "https://www.sony.com/ja/SonyInfo/CorporateInfo/History/",
+        "title": "Sony history (official; not opened in this pass, 403)"
       }
     ]
   },
@@ -68,6 +176,46 @@
       {
         "url": "https://irbank.net/E34960/officer?m=%E5%AF%BA%E7%94%B0%E8%A6%AA%E5%BC%98",
         "title": "Sansan 寺田親弘 役員略歴 (IR BANK, from 有価証券報告書)"
+      },
+      {
+        "url": "https://the-shashi.com/tse/8031/executives/",
+        "title": "三井物産 役員・歴史概要 (1876年益田孝らの旧三井物産会社設立)"
+      }
+    ]
+  },
+  {
+    "id": "mitsubishi-corporation",
+    "name_en": "Mitsubishi Corporation",
+    "name_ja": "三菱商事",
+    "founded": 1954,
+    "founder_en": "Yataro Iwasaki (Mitsubishi group founder)",
+    "founder_ja": "岩崎弥太郎（三菱グループ創業者）",
+    "url": "https://www.mitsubishicorp.com/",
+    "status": "listed: TSE Prime 8058",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/8058/executives/",
+        "title": "三菱商事 役員・歴史概要 (1954年創業; 1918年三菱商事の設立)"
+      }
+    ]
+  },
+  {
+    "id": "namco",
+    "name_en": "Namco",
+    "name_ja": "ナムコ",
+    "founded": 1955,
+    "founder_en": "Masaya Nakamura",
+    "founder_ja": "中村雅哉",
+    "url": "https://www.bandainamco.co.jp/",
+    "status": "merged with Bandai 2005 (Bandai Namco Holdings, TSE Prime 7832)",
+    "sources": [
+      {
+        "url": "https://www.bandainamco.co.jp/about/history/index.html",
+        "title": "歴史 (バンダイナムコホールディングス)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Namco",
+        "title": "Namco - Wikipedia (lead only)"
       }
     ]
   },
@@ -88,6 +236,254 @@
     ]
   },
   {
+    "id": "sega",
+    "name_en": "Sega",
+    "name_ja": "セガ",
+    "founded": 1960,
+    "founder_en": "Martin Bromley, Richard Stewart",
+    "founder_ja": null,
+    "url": "https://www.sega.co.jp/",
+    "status": "subsidiary of Sega Sammy Holdings (TSE Prime 6460)",
+    "sources": [
+      {
+        "url": "https://www.sega.co.jp/company/history/",
+        "title": "沿革 (セガ)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sega",
+        "title": "Sega - Wikipedia (lead only)"
+      }
+    ]
+  },
+  {
+    "id": "accenture-japan",
+    "name_en": "Accenture Japan (formerly Andersen Consulting)",
+    "name_ja": "アクセンチュア（旧アンダーセン・コンサルティング）",
+    "founded": 1962,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.accenture.com/jp-ja",
+    "status": "subsidiary of Accenture plc (listed: NYSE ACN)",
+    "sources": [
+      {
+        "url": "https://thebridge.jp/2024/04/a-story-of-ex-accenture-entrepreneurs-accenture-ventures",
+        "title": "起業家となったアクセンチュア「マフィア」たちの物語 (BRIDGE)"
+      }
+    ]
+  },
+  {
+    "id": "bcg-japan",
+    "name_en": "Boston Consulting Group Japan",
+    "name_ja": "ボストン コンサルティング グループ（日本）",
+    "founded": 1966,
+    "founder_en": "Bruce Henderson (parent firm)",
+    "founder_ja": "ブルース・ヘンダーソン（本社）",
+    "url": "https://www.bcg.com/ja-jp/",
+    "status": "private (BCG partnership)",
+    "sources": [
+      {
+        "url": "https://www.bcg.com/ja-jp/offices/tokyo/default",
+        "title": "BCG 東京オフィス"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/ボストン・コンサルティング・グループ",
+        "title": "ボストン・コンサルティング・グループ - Wikipedia (lead only)"
+      }
+    ]
+  },
+  {
+    "id": "konami",
+    "name_en": "Konami",
+    "name_ja": "コナミ",
+    "founded": 1969,
+    "founder_en": "Kagemasa Kozuki",
+    "founder_ja": "上月景正",
+    "url": "https://www.konami.com/",
+    "status": "listed: TSE Prime 9766 (Konami Group)",
+    "sources": [
+      {
+        "url": "https://www.konami.com/corporate/ja/history/",
+        "title": "会社沿革 (コナミグループ)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Konami",
+        "title": "Konami - Wikipedia (lead only)"
+      }
+    ]
+  },
+  {
+    "id": "goldman-sachs-japan",
+    "name_en": "Goldman Sachs Japan",
+    "name_ja": "ゴールドマン・サックス証券",
+    "founded": 1974,
+    "founder_en": "Marcus Goldman (parent firm)",
+    "founder_ja": "マーカス・ゴールドマン（親会社）",
+    "url": "https://www.goldmansachs.com/worldwide/japan/",
+    "status": "subsidiary of The Goldman Sachs Group (listed: NYSE GS)",
+    "sources": [
+      {
+        "url": "https://www.goldmansachs.com/japan/",
+        "title": "日本のゴールドマン・サックス"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/ゴールドマン・サックス証券",
+        "title": "ゴールドマン・サックス証券 - Wikipedia (lead only; official page returned 403)"
+      }
+    ]
+  },
+  {
+    "id": "keyence",
+    "name_en": "Keyence",
+    "name_ja": "キーエンス",
+    "founded": 1974,
+    "founder_en": "Takemitsu Takizaki",
+    "founder_ja": "滝崎武光",
+    "url": "https://www.keyence.co.jp/",
+    "status": "listed: TSE Prime 6861",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/6861/executives/",
+        "title": "キーエンス 役員・歴史概要 (リード電機の創業)"
+      },
+      {
+        "url": "https://keyplayers.jp/archives/13601/",
+        "title": "滝崎武光氏（キーエンス創業者）"
+      }
+    ]
+  },
+  {
+    "id": "enix",
+    "name_en": "Enix",
+    "name_ja": "エニックス",
+    "founded": 1975,
+    "founder_en": "Yasuhiro Fukushima",
+    "founder_ja": "福嶋康博",
+    "url": "https://www.square-enix.co.jp/",
+    "status": "merged with Square 2003 (Square Enix Holdings, TSE Prime 9684)",
+    "sources": [
+      {
+        "url": "https://www.hd.square-enix.com/jpn/company/history.html",
+        "title": "沿革 (スクウェア・エニックス・ホールディングス)"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9",
+        "title": "エニックス - Wikipedia"
+      }
+    ]
+  },
+  {
+    "id": "ascii",
+    "name_en": "ASCII Corporation",
+    "name_ja": "アスキー",
+    "founded": 1977,
+    "founder_en": "Kazuhiko Nishi, Akio Gunji, Keiichiro Tsukamoto",
+    "founder_ja": "西和彦、郡司明郎、塚本慶一郎",
+    "url": "https://ascii.jp/",
+    "status": "defunct: merged into ASCII Media Works (2008), later absorbed into KADOKAWA",
+    "sources": [
+      {
+        "url": "https://note.com/ipg30th/n/n546c8ea6ad8a",
+        "title": "創業者回想録（第1回）｜インプレスグループ30年史"
+      },
+      {
+        "url": "https://kigyoka.com/archives/20250130.html",
+        "title": "【ベンチャー三国志】Vol.30｜企業家倶楽部"
+      },
+      {
+        "url": "https://smartnews-smri.com/member/atsuo-fujimura/",
+        "title": "藤村厚夫 - SmartNews Media Research Institute (states ASCII is now absorbed into KADOKAWA group)"
+      }
+    ]
+  },
+  {
+    "id": "capcom",
+    "name_en": "Capcom",
+    "name_ja": "カプコン",
+    "founded": 1979,
+    "founder_en": "Kenzo Tsujimoto",
+    "founder_ja": "辻本憲三",
+    "url": "https://www.capcom.co.jp/",
+    "status": "listed: TSE Prime 9697",
+    "sources": [
+      {
+        "url": "https://www.capcom.co.jp/",
+        "title": "CAPCOM official site"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Capcom",
+        "title": "Capcom - Wikipedia (I.R.M. 1979, Capcom 1983)"
+      }
+    ]
+  },
+  {
+    "id": "softbank",
+    "name_en": "SoftBank",
+    "name_ja": "ソフトバンク",
+    "founded": 1981,
+    "founder_en": "Masayoshi Son",
+    "founder_ja": "孫正義",
+    "url": "https://group.softbank/",
+    "status": "listed: TSE Prime 9984 (SoftBank Group)",
+    "sources": [
+      {
+        "url": "https://group.softbank/",
+        "title": "SoftBank Group official site (not opened in this pass)"
+      }
+    ]
+  },
+  {
+    "id": "ntt",
+    "name_en": "NTT",
+    "name_ja": "日本電信電話",
+    "founded": 1985,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://group.ntt/jp/",
+    "status": "listed: TSE Prime 9432",
+    "sources": [
+      {
+        "url": "https://group.ntt/jp/corporate/overview/",
+        "title": "NTT 会社概要 (設立 1985年4月1日)"
+      }
+    ]
+  },
+  {
+    "id": "square",
+    "name_en": "Square",
+    "name_ja": "スクウェア",
+    "founded": 1986,
+    "founder_en": "Masafumi Miyamoto",
+    "founder_ja": "宮本雅史",
+    "url": "https://www.square-enix.co.jp/",
+    "status": "merged with Enix 2003 (Square Enix Holdings, TSE Prime 9684)",
+    "sources": [
+      {
+        "url": "https://www.hd.square-enix.com/jpn/company/history.html",
+        "title": "沿革 (スクウェア・エニックス・ホールディングス)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Square_(video_game_company)",
+        "title": "Square - Wikipedia (1983 as Den-Yu-Sha unit, independent 1986)"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-japan",
+    "name_en": "Microsoft Japan",
+    "name_ja": "日本マイクロソフト",
+    "founded": 1986,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.microsoft.com/ja-jp/",
+    "status": "subsidiary of Microsoft (NASDAQ: MSFT)",
+    "sources": [
+      {
+        "url": "https://www.dreamgate.gr.jp/contents/case/interview/36120",
+        "title": "DREAM GATE 中島聡 interview (states マイクロソフト株式会社 was set up in 1986 with 古川享 as president)"
+      }
+    ]
+  },
+  {
     "id": "intelligence",
     "name_en": "Intelligence (now PERSOL CAREER)",
     "name_ja": "インテリジェンス（現パーソルキャリア）",
@@ -104,6 +500,38 @@
       {
         "url": "https://diamond.jp/ud/authors/58abbd6f7765611bd0a30300",
         "title": "藤田晋 (Diamond Online author profile)"
+      }
+    ]
+  },
+  {
+    "id": "septeni",
+    "name_en": "Septeni Holdings",
+    "name_ja": "セプテーニ・ホールディングス",
+    "founded": 1990,
+    "founder_en": "Mamoru Nanamura",
+    "founder_ja": "七村守",
+    "url": "https://www.septeni-holdings.co.jp/",
+    "status": "listed: TSE Standard 4293",
+    "sources": [
+      {
+        "url": "https://www.septeni-holdings.co.jp/company/founder.html",
+        "title": "創業者｜セプテーニ・ホールディングス"
+      }
+    ]
+  },
+  {
+    "id": "ntt-docomo",
+    "name_en": "NTT Docomo",
+    "name_ja": "NTTドコモ",
+    "founded": 1991,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.docomo.ne.jp/corporate/",
+    "status": "subsidiary of NTT (delisted 2020)",
+    "sources": [
+      {
+        "url": "https://www.docomo.ne.jp/corporate/",
+        "title": "NTT Docomo corporate site (not opened in this pass)"
       }
     ]
   },
@@ -176,6 +604,22 @@
       {
         "url": "https://finance.yahoo.co.jp/quote/4755.T",
         "title": "Yahoo!ファイナンス 楽天グループ(4755) 東証PRM"
+      }
+    ]
+  },
+  {
+    "id": "lifull",
+    "name_en": "LIFULL",
+    "name_ja": "LIFULL",
+    "founded": 1997,
+    "founder_en": "Takashi Inoue",
+    "founder_ja": "井上高志",
+    "url": "https://lifull.com/",
+    "status": "listed: TSE Prime 2120",
+    "sources": [
+      {
+        "url": "https://lifull.com/company/",
+        "title": "会社概要 | 株式会社LIFULL"
       }
     ]
   },
@@ -272,6 +716,26 @@
     ]
   },
   {
+    "id": "carta",
+    "name_en": "CARTA HOLDINGS, Inc. (formerly VOYAGE GROUP)",
+    "name_ja": "株式会社CARTA HOLDINGS (旧VOYAGE GROUP)",
+    "founded": 1999,
+    "founder_en": "Shinsuke Usami",
+    "founder_ja": "宇佐美進典",
+    "url": "https://cartaholdings.co.jp/",
+    "status": "acquired: NTT Docomo via 2025 TOB (delisted from TSE Prime 2025-12-08; Docomo-controlled JV with Dentsu Group)",
+    "sources": [
+      {
+        "url": "https://cartaholdings.co.jp/news/20251121/",
+        "title": "上場廃止に伴うIRサイト閉鎖のお知らせ"
+      },
+      {
+        "url": "https://prtimes.com/main/html/rd/p/000000002.000184873.html",
+        "title": "前CARTA HD代表の宇佐美進典、「VOYAGE CAPITAL」を設立 (1999年にアクシブドットコム（後のVOYAGE GROUP）を創業)"
+      }
+    ]
+  },
+  {
     "id": "line",
     "name_en": "LINE Corporation (pre-merger; formerly Hangame Japan / NHN Japan)",
     "name_ja": "LINE株式会社（旧ハンゲームジャパン／NHN Japan）",
@@ -284,6 +748,54 @@
       {
         "url": "https://prtimes.jp/main/html/rd/p/000000168.000001594.html",
         "title": "商号変更に関するお知らせ (NHN Japan → LINE株式会社, 2013)"
+      }
+    ]
+  },
+  {
+    "id": "link-and-motivation",
+    "name_en": "Link and Motivation",
+    "name_ja": "リンクアンドモチベーション",
+    "founded": 2000,
+    "founder_en": "Yoshihisa Ozasa",
+    "founder_ja": "小笹芳央",
+    "url": "https://www.lmi.ne.jp/",
+    "status": "listed: TSE Prime 2170",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/2170/chapter-1/",
+        "title": "リンクアンドモチベーションの設立と東証一部指定"
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "name_en": "M3",
+    "name_ja": "エムスリー",
+    "founded": 2000,
+    "founder_en": "Itaru Tanimura",
+    "founder_ja": "谷村格",
+    "url": "https://corporate.m3.com/",
+    "status": "listed: TSE Prime 2413",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/2413/",
+        "title": "エムスリーの歴史"
+      }
+    ]
+  },
+  {
+    "id": "oisix",
+    "name_en": "Oisix (formerly Oisix ra daichi)",
+    "name_ja": "オイシックス（旧オイシックス・ラ・大地）",
+    "founded": 2000,
+    "founder_en": "Kohei Takashima",
+    "founder_ja": "髙島宏平",
+    "url": "https://www.oisix.co.jp/",
+    "status": "listed: TSE Prime 3182",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3182/",
+        "title": "オイシックスの歴史（2026年7月に商号をオイシックスに変更）"
       }
     ]
   },
@@ -324,6 +836,26 @@
     ]
   },
   {
+    "id": "united",
+    "name_en": "United, Inc. (formerly Interspire / Spire)",
+    "name_ja": "ユナイテッド（旧インタースパイア）",
+    "founded": 2004,
+    "founder_en": "Tomonori Hayakawa",
+    "founder_ja": "早川与規",
+    "url": "https://united.jp/",
+    "status": "listed: TSE Growth 2497",
+    "sources": [
+      {
+        "url": "https://united.jp/company/history/archive.html",
+        "title": "沿革（アーカイブ） | ユナイテッド株式会社"
+      },
+      {
+        "url": "https://united.jp/company/history/",
+        "title": "沿革 | ユナイテッド株式会社"
+      }
+    ]
+  },
+  {
     "id": "albert",
     "name_en": "ALBERT",
     "name_ja": "ALBERT",
@@ -340,6 +872,22 @@
     ]
   },
   {
+    "id": "zigexn",
+    "name_en": "ZIGExN Co., Ltd.",
+    "name_ja": "株式会社じげん",
+    "founded": 2006,
+    "founder_en": "Jo Hirao",
+    "founder_ja": "平尾丈",
+    "url": "https://zigexn.co.jp/",
+    "status": "listed: TSE Prime 3679",
+    "sources": [
+      {
+        "url": "https://zigexn.co.jp/about/company/",
+        "title": "会社概要・アクセス (設立 2006年6月1日)"
+      }
+    ]
+  },
+  {
     "id": "sansan",
     "name_en": "Sansan",
     "name_ja": "Sansan",
@@ -352,6 +900,50 @@
       {
         "url": "https://speakerdeck.com/sansan33/sansan-company-profile",
         "title": "Sansan 会社紹介資料"
+      },
+      {
+        "url": "https://jp.corp-sansan.com/company/info/",
+        "title": "会社概要 (設立 2007年6月11日)"
+      }
+    ]
+  },
+  {
+    "id": "speee",
+    "name_en": "Speee, Inc.",
+    "name_ja": "株式会社Speee",
+    "founded": 2007,
+    "founder_en": "Tetsushi Hisada (with Hideki Otsuka as founding member)",
+    "founder_ja": "久田哲史 (創業メンバー: 大塚英樹)",
+    "url": "https://speee.jp/",
+    "status": "listed: TSE Standard 4499",
+    "sources": [
+      {
+        "url": "https://speee.jp/ir/overview",
+        "title": "よく分かるSpeee"
+      },
+      {
+        "url": "https://speee.jp/news/1236",
+        "title": "ブロックチェーン領域の新事業を行う「株式会社Datachain」を設立"
+      }
+    ]
+  },
+  {
+    "id": "colopl",
+    "name_en": "COLOPL",
+    "name_ja": "コロプラ",
+    "founded": 2008,
+    "founder_en": "Naruatsu Baba",
+    "founder_ja": "馬場功淳",
+    "url": "https://colopl.co.jp/",
+    "status": "listed: TSE Prime 3668",
+    "sources": [
+      {
+        "url": "https://colopl.co.jp/company/company_history/",
+        "title": "会社沿革 | コロプラ"
+      },
+      {
+        "url": "https://the-shashi.com/tse/3668/chapter-1/",
+        "title": "「コロニーな生活」の開始とコロプラの設立"
       }
     ]
   },
@@ -372,6 +964,22 @@
     ]
   },
   {
+    "id": "akatsuki",
+    "name_en": "Akatsuki",
+    "name_ja": "アカツキ",
+    "founded": 2010,
+    "founder_en": "Genki Shiota, Tetsuro Koda",
+    "founder_ja": "塩田元規、香田哲朗",
+    "url": "https://aktsk.jp/",
+    "status": "listed: TSE Prime 3932",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3932/",
+        "title": "アカツキの歴史"
+      }
+    ]
+  },
+  {
     "id": "smartnews",
     "name_en": "SmartNews",
     "name_ja": "スマートニュース",
@@ -379,7 +987,7 @@
     "founder_en": "Ken Suzuki, Kaisei Hamamoto",
     "founder_ja": "鈴木健、浜本階生",
     "url": "https://about.smartnews.com/",
-    "status": "listed: TSE Growth 676A (IPO Dec 2026)",
+    "status": "listed: TSE Growth 676A",
     "sources": [
       {
         "url": "https://www.bloomberg.com/news/articles/2026-12-07/smartnews-ipo-raises-70-million-in-tokyo-with-80-valuation-cut",
@@ -388,6 +996,38 @@
       {
         "url": "https://the-shashi.com/tse/676A/",
         "title": "スマートニュースの歴史"
+      },
+      {
+        "url": "https://thebridge.jp/2026/11/smartnews-tse-growth-ipo-approved",
+        "title": "ニュースアプリのスマートニュース、東証グロース上場へ"
+      },
+      {
+        "url": "https://webtan.impress.co.jp/n/2026/12/16/53771",
+        "title": "スマートニュースが東証グロース市場に新規上場"
+      }
+    ]
+  },
+  {
+    "id": "freee",
+    "name_en": "freee",
+    "name_ja": "フリー（freee）",
+    "founded": 2012,
+    "founder_en": "Daisuke Sasaki",
+    "founder_ja": "佐々木大輔",
+    "url": "https://corp.freee.co.jp/",
+    "status": "listed: TSE Growth 4478",
+    "sources": [
+      {
+        "url": "https://corp.freee.co.jp/company/",
+        "title": "freee 会社概要"
+      },
+      {
+        "url": "https://www.nikkei.com/markets/ir/irftp/data/tdnr/tdnetg3/20240927_archive/exz1ub/140120240926589139.pdf",
+        "title": "フリー株式会社 定款 (商号: フリー株式会社 / freee K.K.)"
+      },
+      {
+        "url": "https://thebridge.jp/2013/03/c-fo-launches-freee",
+        "title": "How a Japanese stealth startup plans to push small business accounting to the cloud (founded July 2012 as CFO K.K.)"
       }
     ]
   },
@@ -404,6 +1044,34 @@
       {
         "url": "https://the-shashi.com/tse/3994/",
         "title": "マネーフォワードの歴史"
+      },
+      {
+        "url": "https://corp.moneyforward.com/en/aboutus/director/",
+        "title": "Executives"
+      },
+      {
+        "url": "https://the-shashi.com/tse/3994/executives/ceo/tsuji-yosuke/",
+        "title": "マネーフォワード創業者・辻庸介氏の経歴 (2012年5月 マネーブック株式会社として設立)"
+      }
+    ]
+  },
+  {
+    "id": "gunosy",
+    "name_en": "Gunosy Inc.",
+    "name_ja": "株式会社Gunosy",
+    "founded": 2012,
+    "founder_en": "Yoshinori Fukushima, Yoshifumi Seki, Koji Yoshida (with investor Shinji Kimura)",
+    "founder_ja": "福島良典、関喜史、吉田宏司 (投資家の木村新司も共同創業に関与)",
+    "url": "https://gunosy.co.jp/",
+    "status": "listed: TSE Standard 6047 (market segment per Yahoo! Finance; some sites still say Prime)",
+    "sources": [
+      {
+        "url": "https://gunosiru.gunosy.co.jp/2019/09/13/gunosy_taketani_fukushima/",
+        "title": "Borderless Talk vol.4 (Gunosy official; 設立 2012年11月14日)"
+      },
+      {
+        "url": "https://stocks.finance.yahoo.co.jp/stocks/profile/?code=6047",
+        "title": "(株)Gunosy【6047】企業情報"
       }
     ]
   },
@@ -424,6 +1092,22 @@
       {
         "url": "https://www.fastgrow.jp/articles/entrepreneurs-mercari-fv",
         "title": "FastGrow: メルカリマフィア（前編）"
+      }
+    ]
+  },
+  {
+    "id": "visional",
+    "name_en": "Visional (BizReach)",
+    "name_ja": "ビジョナル（ビズリーチ）",
+    "founded": 2020,
+    "founder_en": "Soichiro Minami",
+    "founder_ja": "南壮一郎",
+    "url": "https://www.visional.inc/",
+    "status": "listed: TSE Prime 4194",
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4194/",
+        "title": "ビジョナルの歴史（2007年8月ビズリーチ設立、2020年2月持株会社ビジョナル設立）"
       }
     ]
   }

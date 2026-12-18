@@ -100,5 +100,149 @@
   },
   "zynga-japan": {
     "color": "#d9232b"
+  },
+  "mitsubishi-corporation": {
+    "code": "MBC",
+    "color": "#c8102e",
+    "short_en": "Mitsubishi Corp.",
+    "short_ja": "三菱商事"
+  },
+  "ntt-docomo": {
+    "code": "DCM",
+    "color": "#cc0033",
+    "short_en": "NTT Docomo",
+    "short_ja": "ドコモ"
+  },
+  "link-and-motivation": {
+    "code": "LMI",
+    "color": "#e60039",
+    "short_ja": "リンクアンドモチベーション"
+  },
+  "nintendo": {
+    "color": "#e60012"
+  },
+  "nec": {
+    "color": "#1414a0"
+  },
+  "hitachi": {
+    "color": "#cc0033",
+    "short_ja": "日立"
+  },
+  "nomura": {
+    "color": "#c8102e",
+    "short_en": "Nomura",
+    "short_ja": "野村證券"
+  },
+  "fujitsu": {
+    "color": "#e4002b"
+  },
+  "ibm-japan": {
+    "color": "#0f62fe"
+  },
+  "namco": {
+    "color": "#f5a200"
+  },
+  "sega": {
+    "color": "#0060a8"
+  },
+  "accenture-japan": {
+    "color": "#a100ff",
+    "short_en": "Accenture Japan",
+    "short_ja": "アクセンチュア"
+  },
+  "bcg-japan": {
+    "color": "#147b58",
+    "short_en": "BCG Japan",
+    "short_ja": "BCG日本"
+  },
+  "konami": {
+    "color": "#d6001c"
+  },
+  "goldman-sachs-japan": {
+    "color": "#6b93c3",
+    "short_en": "Goldman Sachs Japan",
+    "short_ja": "ゴールドマン・サックス"
+  },
+  "keyence": {
+    "color": "#111111"
+  },
+  "enix": {
+    "color": "#2a52be"
+  },
+  "ascii": {
+    "color": "#5b4ea3",
+    "short_en": "ASCII",
+    "short_ja": "アスキー"
+  },
+  "capcom": {
+    "color": "#1a3d8f"
+  },
+  "softbank": {
+    "color": "#999999"
+  },
+  "ntt": {
+    "color": "#0072bc"
+  },
+  "square": {
+    "color": "#b01e23"
+  },
+  "microsoft-japan": {
+    "color": "#00a4ef",
+    "short_ja": "日本マイクロソフト"
+  },
+  "septeni": {
+    "color": "#00a0e9",
+    "short_en": "Septeni",
+    "short_ja": "セプテーニ"
+  },
+  "lifull": {
+    "color": "#ed6c00"
+  },
+  "carta": {
+    "color": "#e83a6f",
+    "short_en": "CARTA",
+    "short_ja": "CARTA"
+  },
+  "m3": {
+    "color": "#00a5a8"
+  },
+  "oisix": {
+    "color": "#76b82a",
+    "short_en": "Oisix",
+    "short_ja": "オイシックス"
+  },
+  "united": {
+    "color": "#0061b0",
+    "short_en": "United",
+    "short_ja": "ユナイテッド"
+  },
+  "zigexn": {
+    "color": "#00a0de",
+    "short_en": "ZIGExN",
+    "short_ja": "じげん"
+  },
+  "speee": {
+    "color": "#004ea2",
+    "short_en": "Speee",
+    "short_ja": "Speee"
+  },
+  "colopl": {
+    "color": "#f39800"
+  },
+  "akatsuki": {
+    "color": "#d23c28"
+  },
+  "freee": {
+    "color": "#2864f0"
+  },
+  "gunosy": {
+    "color": "#3eb370",
+    "short_en": "Gunosy",
+    "short_ja": "Gunosy"
+  },
+  "visional": {
+    "color": "#0050aa",
+    "short_en": "Visional",
+    "short_ja": "ビジョナル"
   }
 }

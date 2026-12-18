@@ -72,5 +72,47 @@
   "trenders": {
     "skip": true,
     "why": "site image is not the company mark"
+  },
+  "nec": {
+    "commons": "NEC logo.svg"
+  },
+  "hitachi": {
+    "commons": "Hitachi logo.svg"
+  },
+  "fujitsu": {
+    "commons": "Fujitsu-Logo.svg"
+  },
+  "sony": {
+    "commons": "Sony logo.svg"
+  },
+  "mitsubishi-corporation": {
+    "commons": "Mitsubishi logo.svg"
+  },
+  "accenture-japan": {
+    "commons": "Accenture.svg"
+  },
+  "bcg-japan": {
+    "commons": "Boston Consulting Group 2020 logo.svg"
+  },
+  "goldman-sachs-japan": {
+    "commons": "Goldman Sachs.svg"
+  },
+  "capcom": {
+    "commons": "Capcom logo.svg"
+  },
+  "microsoft-japan": {
+    "commons": "Microsoft logo.svg"
+  },
+  "lifull": {
+    "commons": "LIFULL LOGO.svg"
+  },
+  "square": {
+    "commons": "Square Enix logo.svg"
+  },
+  "enix": {
+    "commons": "Enix logo.svg"
+  },
+  "monex": {
+    "commons": "Monex Group logo.svg"
   }
 }

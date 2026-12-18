@@ -32,6 +32,70 @@
     "confidence": "high"
   },
   {
+    "id": "akiko-naka",
+    "person_en": "Akiko Naka",
+    "person_ja": "仲暁子",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": "2008-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Wantedly, Inc.",
+        "name_ja": "ウォンテッドリー株式会社",
+        "founded": 2010,
+        "url": "https://www.wantedly.com/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 3991"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3991/executives/",
+        "title": "ウォンテッドリー 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2008年4月ゴールドマン・サックス証券株式会社入社 / 2010年9月同社設立、代表取締役就任（現任）"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "akio-eshi",
+    "person_en": "Akio Eshi",
+    "person_ja": "恵志章夫",
+    "origins": [
+      {
+        "id": "ibm-japan",
+        "period": "1985-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Human Technologies Co., Ltd. (founded as H&T Holdings)",
+        "name_ja": "株式会社ヒューマンテクノロジーズ（旧H&Tホールディングス）",
+        "founded": 2011,
+        "url": "https://www.h-t.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Growth 5621"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E39194/officer?m=恵志章夫",
+        "title": "ヒューマンテクノロジーズ 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1985年4月日本アイ・ビー・エム㈱入社 … 2011年12月㈱H&Tホールディングス(現当社)設立代表取締役"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "akira-morikawa",
     "person_en": "Akira Morikawa",
     "person_ja": "森川亮",
@@ -40,6 +104,11 @@
         "id": "line",
         "period": "2003-2015",
         "role": "joined Hangame Japan; president from 2007; CEO of LINE Corp until March 2015"
+      },
+      {
+        "id": "sony",
+        "period": "2000-2003",
+        "role": null
       }
     ],
     "companies": [
@@ -65,6 +134,44 @@
         "title": "C Channel COMPANY",
         "publisher": "C Channel",
         "quote": "設立 2015年4月1日 … 代表取締役社長 森川 亮"
+      },
+      {
+        "url": "https://bookplus.nikkei.com/atcl/author/00124/",
+        "title": "森川亮 著者プロフィール",
+        "publisher": "Nikkei BOOKプラス (Nikkei BP)",
+        "quote": "2000年、ソニー（現ソニーグループ）入社。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "akira-nishitani",
+    "person_en": "Akira Nishitani",
+    "person_ja": "西谷亮",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": "1986-1995",
+        "role": "arcade game planner (Street Fighter II)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Arika",
+        "name_ja": "株式会社アリカ",
+        "founded": 1995,
+        "url": "https://www.arika.co.jp/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.arika.co.jp/company/company_jp.html",
+        "title": "アリカ 会社概要",
+        "publisher": "Arika",
+        "quote": "1986年株式会社カプコン入社"
       }
     ],
     "confidence": "high"
@@ -172,6 +279,134 @@
     "confidence": "high"
   },
   {
+    "id": "atsuo-fujimura",
+    "person_en": "Atsuo Fujimura",
+    "person_ja": "藤村厚夫",
+    "origins": [
+      {
+        "id": "ascii",
+        "period": "1990s",
+        "role": "book and magazine editor"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "@IT (Atmark IT, merged into ITmedia)",
+        "name_ja": "株式会社アットマーク・アイティ（現アイティメディア）",
+        "founded": 2000,
+        "url": "https://www.itmedia.co.jp/",
+        "role": "founder",
+        "category": "media",
+        "status": "merged into ITmedia Inc. 2005 (ITmedia: TSE Prime 2148)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://smartnews-smri.com/member/atsuo-fujimura/",
+        "title": "藤村 厚夫",
+        "publisher": "SmartNews Media Research Institute",
+        "quote": "1990年代を、株式会社アスキー（現・KADOKAWAグループに吸収消滅）で書籍および雑誌編集者 … 2000年に株式会社アットマーク・アイティを創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "atsushi-inaba",
+    "person_en": "Atsushi Inaba",
+    "person_ja": "稲葉敦志",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": null,
+        "role": "producer (Viewtiful Joe); Clover Studio"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "PlatinumGames (founded as SEEDS)",
+        "name_ja": "プラチナゲームズ株式会社（旧SEEDS）",
+        "founded": 2006,
+        "url": "https://www.platinumgames.co.jp/",
+        "role": "co-founder; president (from 2022)",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2007-09-27-ex-clover-dev-team-buries-seeds-to-form-platinum-games.html",
+        "title": "Ex-Clover dev team buries 'Seeds' to form 'Platinum Games'",
+        "publisher": "Engadget",
+        "quote": "Viewtiful Joe's Atsushi Inaba"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "atsushi-ishii",
+    "person_en": "Atsushi Ishii",
+    "person_ja": "石井淳史",
+    "origins": [
+      {
+        "id": "zigexn",
+        "period": "2015-",
+        "role": "new-grad engineer"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Yoom Inc. (predecessor TimeTechnologies, 2019)",
+        "name_ja": "Yoom株式会社 (前身: 株式会社TimeTechnologies)",
+        "founded": 2022,
+        "url": "https://yoom.co.jp/",
+        "role": "co-founder, director (CTO/COO)",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://overs.zigexn.co.jp/sustainability/10116/",
+        "title": "じげんのアルムナイ｜卒業生3人で立ち上げた起業ストーリー",
+        "publisher": "ZIGExN (OVERS, official)",
+        "quote": "私は2015年にじげんにエンジニアとして新卒入社しました。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "ayako-saso",
+    "person_en": "Ayako Saso",
+    "person_ja": "佐宗綾子",
+    "origins": [
+      {
+        "id": "namco",
+        "period": null,
+        "role": "composer"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "SuperSweep",
+        "name_ja": "株式会社スーパースィープ",
+        "founded": 2000,
+        "url": "https://sweep.co.jp/",
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sweep.co.jp/staff/",
+        "title": "スーパースィープ スタッフ",
+        "publisher": "SuperSweep",
+        "quote": "株式会社ナムコ、株式会社アリカを経て、細江慎治らと共に2000年スーパースィープ設立。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "batara-eto",
     "person_en": "Batara Eto",
     "person_ja": "衛藤バタラ",
@@ -268,6 +503,12 @@
         "url": "https://bizpow.bizocean.jp/edge/18/",
         "title": "【業界に革命を起こす！エッジな社長】Sansan社長寺田親弘",
         "publisher": "bizocean"
+      },
+      {
+        "url": "https://the-shashi.com/tse/4443/executives/",
+        "title": "Sansan 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1999年4月三井物産㈱入社"
       }
     ],
     "confidence": "high"
@@ -311,6 +552,38 @@
     "confidence": "medium"
   },
   {
+    "id": "dai-kobayashi",
+    "person_en": "Dai Kobayashi",
+    "person_ja": "小林大",
+    "origins": [
+      {
+        "id": "freee",
+        "period": "2017-",
+        "role": "inside sales, then sales strategy, then business lead for mobile freee"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "PLAINER Inc.",
+        "name_ja": "PLAINER株式会社",
+        "founded": 2019,
+        "url": "https://plainer.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://angelbridge.jp/insight/interview/plainer/",
+        "title": "freee出身のCEOが挑むソフトウェア企業の共通課題への挑戦（PLAINER株式会社）",
+        "publisher": "Angel Bridge",
+        "quote": "上智大学法学部卒業後、2017年にfreeeに入社。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "daichi-hiroki",
     "person_en": "Daichi Hiroki",
     "person_ja": "広木大地",
@@ -344,6 +617,76 @@
         "title": "テクノロジー×経営で社会を変える、レクター広木氏が語る事業のソフトウェア化に必要なこととは",
         "publisher": "TECH Street",
         "quote": "レクターは、当時一緒にやっていた松岡と、小賀さんと竹内さんといった、CTO経験者4人で作った会社です。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "daisuke-inada",
+    "person_en": "Daisuke Inada",
+    "person_ja": "稲田大輔",
+    "origins": [
+      {
+        "id": "mitsui-and-co",
+        "period": "2006-",
+        "role": "education business; EdTech investments"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "atama plus Inc.",
+        "name_ja": "atama plus株式会社",
+        "founded": 2017,
+        "url": "https://www.atama.plus/",
+        "role": "founder & CEO",
+        "category": "edtech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://foundx.jp/interview/daisuke_inada",
+        "title": "atama plus株式会社 稲田 大輔様",
+        "publisher": "東京大学 FoundX",
+        "quote": "三井物産株式会社に入社。三井物産では、ベネッセブラジル執行役員、海外EdTech投資責任者等を歴任。2017年4月にatama plus株式会社を創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "daisuke-iwase",
+    "person_en": "Daisuke Iwase",
+    "person_ja": "岩瀬大輔",
+    "origins": [
+      {
+        "id": "bcg-japan",
+        "period": null,
+        "role": "new-grad consultant"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Lifenet Insurance Company (founded as NetLife Planning)",
+        "name_ja": "ライフネット生命保険（準備会社ネットライフ企画）",
+        "founded": 2006,
+        "url": "https://www.lifenet-seimei.co.jp/",
+        "role": "co-founder",
+        "category": "fintech",
+        "status": "listed: TSE 7157"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.dreamgate.gr.jp/contents/case/interview/35208",
+        "title": "第79回 ライフネット生命保険株式会社 岩瀬大輔",
+        "publisher": "DREAM GATE",
+        "quote": "検討の結果、ボストン・コンサルティング・グループへ入社。"
+      },
+      {
+        "url": "https://the-shashi.com/tse/7157/executives/",
+        "title": "ライフネット生命 歴史概要",
+        "publisher": "the-shashi.com",
+        "quote": "2006年、出口治明・岩瀬大輔が東京で設立し74年ぶりの独立系生保として開業。"
       }
     ],
     "confidence": "high"
@@ -398,6 +741,38 @@
     "confidence": "high"
   },
   {
+    "id": "daisuke-shigematsu",
+    "person_en": "Daisuke Shigematsu",
+    "person_ja": "重松大輔",
+    "origins": [
+      {
+        "id": "ntt",
+        "period": "2000-",
+        "role": "NTT East (東日本電信電話)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Spacemarket, Inc.",
+        "name_ja": "株式会社スペースマーケット",
+        "founded": 2014,
+        "url": "https://www.spacemarket.co.jp/",
+        "role": "founder & CEO",
+        "category": "marketplace",
+        "status": "listed: TSE Growth 4487"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E35330/officer?m=重松大輔",
+        "title": "スペースマーケット 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2000年4月 東日本電信電話(株)入社 … 2014年1月 当社設立・代表取締役社長就任(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "david-ha",
     "person_en": "David Ha",
     "person_ja": "デビッド・ハ",
@@ -425,6 +800,70 @@
         "title": "Corporate Info",
         "publisher": "Sakana AI",
         "quote": "Former Research Scientist at Google, where he led the Research Team at Google Brain in Tokyo."
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "eiko-hashiba",
+    "person_en": "Eiko Hashiba",
+    "person_ja": "端羽英子",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": "2001-2003",
+        "role": "new-grad hire"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "VisasQ Inc.",
+        "name_ja": "株式会社ビザスク",
+        "founded": 2012,
+        "url": "https://visasq.co.jp/",
+        "role": "founder & CEO",
+        "category": "marketplace",
+        "status": "listed: TSE Growth 4490"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4490/executives/",
+        "title": "ビザスク 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2001年4月ゴールドマン・サックス証券会社（現ゴールドマン・サックス証券株式会社） 入社 / 2012年3月同社設立 代表取締役ＣＥＯ 就任（現任）"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "eriko-hideshima",
+    "person_en": "Eriko Hideshima",
+    "person_ja": "秀島恵理子",
+    "origins": [
+      {
+        "id": "zigexn",
+        "period": "2012-",
+        "role": "new-grad hire; sales and marketing (job listings)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Yoom Inc.",
+        "name_ja": "Yoom株式会社",
+        "founded": 2022,
+        "url": "https://yoom.co.jp/",
+        "role": "co-founding director",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://overs.zigexn.co.jp/sustainability/10116/",
+        "title": "じげんのアルムナイ｜卒業生3人で立ち上げた起業ストーリー",
+        "publisher": "ZIGExN (OVERS, official)",
+        "quote": "わたしは当時「新卒ゼロ期生」と呼ばれていまして、2012年に新卒として入社しました。"
       }
     ],
     "confidence": "high"
@@ -512,6 +951,145 @@
     "confidence": "medium"
   },
   {
+    "id": "giles-goddard",
+    "person_en": "Giles Goddard",
+    "person_ja": "ジャイルズ・ゴダード",
+    "origins": [
+      {
+        "id": "nintendo",
+        "period": null,
+        "role": "programmer (Star Fox, Super Mario 64)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Vitei",
+        "name_ja": "Vitei Inc.",
+        "founded": 2002,
+        "url": "https://www.vitei.com/",
+        "role": "founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.nintendolife.com/news/2011/05/feature_lads_of_the_rising_sun",
+        "title": "Lads of the Rising Sun",
+        "publisher": "Nintendo Life",
+        "quote": "I think by the time I joined Nintendo I'd already proven myself with the two Super FX games."
+      },
+      {
+        "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Iwata-Asks-Steel-Diver/Iwata-Asks-Steel-Diver/1-Ever-Since-the-Original-Star-Fox/1-Ever-Since-the-Original-Star-Fox-215293.html",
+        "title": "Iwata Asks: Steel Diver",
+        "publisher": "Nintendo",
+        "quote": "A video game developer founded in 2002."
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "gunpei-yokoi",
+    "person_en": "Gunpei Yokoi",
+    "person_ja": "横井軍平",
+    "origins": [
+      {
+        "id": "nintendo",
+        "period": "-1996",
+        "role": "engineer; general manager of R&D1 (Game & Watch, Game Boy)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Koto",
+        "name_ja": "株式会社コト",
+        "founded": 1996,
+        "url": "https://www.koto.co.jp/",
+        "role": "founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.4gamer.net/games/999/G999905/20180901010/",
+        "title": "黒川文雄 横井軍平 記事",
+        "publisher": "4Gamer.net",
+        "quote": "横井氏は1996年に任天堂を退職してコトを立ち上げ"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hideki-hamada",
+    "person_en": "Hideki Hamada",
+    "person_ja": "浜田英揮",
+    "origins": [
+      {
+        "id": "sansan",
+        "period": "2019-2022",
+        "role": "Bill One product marketing manager, deputy head of inside sales"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "immedio Inc.",
+        "name_ja": "株式会社immedio",
+        "founded": 2022,
+        "url": "https://www.immedio.io/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://note.com/sansanjapan/n/n1dcf64163b8a",
+        "title": "会社にミッションは必要か？Sansan出身の起業家が、失敗から学んだ理念浸透の大切さ",
+        "publisher": "Sansan (official note)",
+        "quote": "2019年にSansanに参画し、海外拠点の立ち上げや経理DXサービス「Bill One」のプロダクトマーケティングマネジャー、インサイドセールス部門の副部長などを経験した後、2022年にimmedioを創業。"
+      },
+      {
+        "url": "https://www.immedio.io/company/",
+        "title": "会社概要",
+        "publisher": "immedio"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hideki-kamiya",
+    "person_en": "Hideki Kamiya",
+    "person_ja": "神谷英樹",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": null,
+        "role": "director (Devil May Cry, Okami)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "PlatinumGames (founded as SEEDS)",
+        "name_ja": "プラチナゲームズ株式会社（旧SEEDS）",
+        "founded": 2006,
+        "url": "https://www.platinumgames.co.jp/",
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2007-09-27-ex-clover-dev-team-buries-seeds-to-form-platinum-games.html",
+        "title": "Ex-Clover dev team buries 'Seeds' to form 'Platinum Games'",
+        "publisher": "Engadget",
+        "quote": "Devil May Cry's Hideki Kamiya"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "hideki-sakashita",
     "person_en": "Hideki Sakashita",
     "person_ja": "坂下英樹",
@@ -542,6 +1120,38 @@
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "hideo-kojima",
+    "person_en": "Hideo Kojima",
+    "person_ja": "小島秀夫",
+    "origins": [
+      {
+        "id": "konami",
+        "period": null,
+        "role": "game director (Metal Gear); head of Kojima Productions division"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Kojima Productions",
+        "name_ja": "株式会社コジマプロダクション",
+        "founded": 2015,
+        "url": "https://www.kojimaproductions.jp/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.inside-games.jp/article/2015/12/16/94117.html",
+        "title": "小島秀夫が新スタジオ「コジマプロダクション」を設立",
+        "publisher": "Inside",
+        "quote": "12月15日付けでコナミデジタルエンタテインメントを退社した小島秀夫氏が、新たなゲーム開発スタジオ「コジマプロダクション」を設立しました。"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "hidetoshi-takano",
@@ -576,6 +1186,38 @@
     "confidence": "medium"
   },
   {
+    "id": "hideya-sato",
+    "person_en": "Hideya Sato",
+    "person_ja": "佐藤秀哉",
+    "origins": [
+      {
+        "id": "ibm-japan",
+        "period": "1987-2001",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "TerraSky Co., Ltd.",
+        "name_ja": "株式会社テラスカイ",
+        "founded": 2006,
+        "url": "https://www.terrasky.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Prime 3915"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.terrasky.co.jp/company/management/",
+        "title": "役員プロフィール",
+        "publisher": "TerraSky (official)",
+        "quote": "1987年4月 日本アイ・ビー・エム株式会社入社 … 2006年3月 株式会社テラスカイ設立、代表取締役社長に就任(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "hiroaki-nishimura",
     "person_en": "Hiroaki Nishimura",
     "person_ja": "西村啓成",
@@ -603,6 +1245,75 @@
         "title": "創業紹介・対談「DONUTSの歴史」",
         "publisher": "DONUTS",
         "quote": "2004年4月 株式会社DeNAに新卒第一期生として入社。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hirohide-sugiura",
+    "person_en": "Hirohide Sugiura",
+    "person_ja": "杉浦博英",
+    "origins": [
+      {
+        "id": "square",
+        "period": null,
+        "role": null
+      },
+      {
+        "id": "konami",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Monolith Soft",
+        "name_ja": "株式会社モノリスソフト",
+        "founded": 1999,
+        "url": "https://www.monolithsoft.co.jp/",
+        "role": "founder & representative director",
+        "category": "gaming",
+        "status": "acquired by Nintendo (2007; 100% owned)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.monolithsoft.co.jp/company/",
+        "title": "モノリスソフト 会社概要",
+        "publisher": "Monolith Soft",
+        "quote": "コナミ株式会社、株式会社ワープ、株式会社スクウェア（現 株式会社スクウェア・エニックス）を経て、1999年に株式会社モノリスソフトを設立。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hiroki-hamaoka",
+    "person_en": "Hiroki Hamaoka",
+    "person_ja": "浜岡宏樹",
+    "origins": [
+      {
+        "id": "lifull",
+        "period": "2014-2023",
+        "role": "new-grad hire; corporate sales, then new-business development (unii research)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Productforce Inc.",
+        "name_ja": "株式会社プロダクトフォース",
+        "founded": 2023,
+        "url": "https://productforce.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://productforce.co.jp/news/1/",
+        "title": "インタビュープラットフォーム「uniiリサーチ」、LIFULLよりスピンアウト",
+        "publisher": "Productforce",
+        "quote": "ユニーリサーチはLIFULLの社内新規事業提案制度「SWITCH」から生まれた事業です。この度、事業起案者の浜岡が2023年4月1日に独立し、LIFULLより事業を譲り受けました。"
       }
     ],
     "confidence": "high"
@@ -640,6 +1351,43 @@
     "confidence": "high"
   },
   {
+    "id": "hiroko-yashiro",
+    "person_en": "Hiroko Yashiro",
+    "person_ja": "屋代浩子",
+    "origins": [
+      {
+        "id": "nomura",
+        "period": "1988-",
+        "role": "new-grad hire"
+      },
+      {
+        "id": "goldman-sachs-japan",
+        "period": null,
+        "role": "derivatives development and marketing"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "FORCIA",
+        "name_ja": "フォルシア株式会社",
+        "founded": 2001,
+        "url": "https://www.forcia.com/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://gaishishukatsu.com/archives/110820",
+        "title": "「ゴールドマンは起業したら成功しそうな人ばかりだった」 フォルシア屋代浩子社長インタビュー",
+        "publisher": "外資就活ドットコム",
+        "quote": "1988年、慶應義塾大学経済学部を卒業後、野村證券に入社。 / ゴールドマン・サックスでデリバティブの開発、マーケティングに従事した後、2001年、フォルシアを起業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "hiromi-tada",
     "person_en": "Hiromi Tada",
     "person_ja": "多田弘實",
@@ -667,6 +1415,108 @@
         "title": "キャリアデザインセンター 役員一覧",
         "publisher": "securities report (via the-shashi.com)",
         "quote": "1977年1月㈱日本リクルートセンター（現：㈱リクルートホールディングス）入社 / 1993年7月同社設立と同時に代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hironobu-sakaguchi",
+    "person_en": "Hironobu Sakaguchi",
+    "person_ja": "坂口博信",
+    "origins": [
+      {
+        "id": "square",
+        "period": null,
+        "role": "Final Fantasy creator; executive vice president"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Mistwalker",
+        "name_ja": "ミストウォーカー",
+        "founded": 2004,
+        "url": "https://www.mistwalkercorp.com/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.creativevillage.ne.jp/category/topcreators/game-creator/game-planner/12705/",
+        "title": "ミストウォーカーコーポレーション 坂口博信さん",
+        "publisher": "クリエイティブビレッジ",
+        "quote": "スクウェア（現・株式会社スクウェア・エニックス）の社員になることに決まった時は、親に反対されました。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hiroshi-fujiwara",
+    "person_en": "Hiroshi Fujiwara",
+    "person_ja": "藤原洋",
+    "origins": [
+      {
+        "id": "ascii",
+        "period": "1985-1996",
+        "role": "R&D (seconded to MPEG-related joint ventures), later director"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Internet Research Institute, Inc.",
+        "name_ja": "株式会社インターネット総合研究所",
+        "founded": 1996,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "listed on TSE Mothers 1999; current status not verified"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://businessnetwork.jp/article/11177/",
+        "title": "「6G時代、データセンターは分散化する」ブロードバンドタワー藤原洋CEO",
+        "publisher": "BUSINESS NETWORK",
+        "quote": "日立エンジニアリング、アスキー等を経て、1996年12月にインターネット総合研究所を設立"
+      },
+      {
+        "url": "https://kigyoka.com/archives/20250130.html",
+        "title": "【ベンチャー三国志】Vol.30",
+        "publisher": "企業家倶楽部",
+        "quote": "85年２月に入社することになった。…１９９６年12月にインターネット総合研究所を設立し、３年後の１９９９年に株式をマザーズに上場した。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "hiroshi-fukudome",
+    "person_en": "Hiroshi Fukudome",
+    "person_ja": "福留大士",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "1998-",
+        "role": "consultant (Andersen Consulting)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Change Holdings (founded as Change Inc.)",
+        "name_ja": "チェンジホールディングス（旧株式会社チェンジ）",
+        "founded": 2003,
+        "url": "https://www.changeholdings.co.jp/",
+        "role": "co-founder (COO at founding)",
+        "category": "other",
+        "status": "listed: TSE 3962"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3962/executives/",
+        "title": "チェンジホールディングス 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1998年4月アンダーセンコンサルティング（現アクセンチュア㈱）入社 / 2003年4月同社設立 代表取締役ＣＯＯ"
       }
     ],
     "confidence": "high"
@@ -753,6 +1603,70 @@
     "confidence": "medium"
   },
   {
+    "id": "hiroshi-onuki",
+    "person_en": "Hiroshi Onuki",
+    "person_ja": "大貫浩",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "1995-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Ricksoft Co., Ltd.",
+        "name_ja": "リックソフト株式会社",
+        "founded": 2005,
+        "url": "https://www.ricksoft.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Growth 4429"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E34633/officer?m=大貫浩",
+        "title": "リックソフト 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1995年4月 日本電気株式会社入社 … 2005年1月 リックソフト有限会社(現当社)設立代表取締役就任(現)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "hitoki-yanagihashi",
+    "person_en": "Hitoki Yanagihashi",
+    "person_ja": "柳橋仁機",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "2000-2002",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "kaonavi, inc.",
+        "name_ja": "株式会社カオナビ",
+        "founded": 2008,
+        "url": "https://corp.kaonavi.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE 4435 (market/current status not re-verified)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.fastgrow.jp/articles/kaonavi-yanagihashi",
+        "title": "「社会を変えるんだ、プロダクトアウトで」カオナビ柳橋氏が描く人材マネジメントの未来",
+        "publisher": "FastGrow",
+        "quote": "2000年6月、アクセンチュア株式会社へ入社。 / 2008年5月に株式会社カオナビを設立し、代表取締役へ就任。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "ichiro-shoda",
     "person_en": "Ichiro Shoda",
     "person_ja": "庄田一郎",
@@ -812,6 +1726,44 @@
         "title": "エムスリー 有価証券報告書 第22期 役員の状況 (via IRBANK)",
         "publisher": "M3 securities report",
         "quote": "1987年4月 マッキンゼー・アンド・カンパニー入社"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "jin-tomioka",
+    "person_en": "Jin Tomioka",
+    "person_ja": "富岡仁",
+    "origins": [
+      {
+        "id": "mitsubishi-corporation",
+        "period": "2004-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Telexistence Inc.",
+        "name_ja": "Telexistence株式会社",
+        "founded": 2017,
+        "url": "https://tx-inc.com/",
+        "role": "co-founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://thebridge.jp/2020/12/telexistence-tomioka-2-mugenlabo-magazine",
+        "title": "労働が拡張する世界／Telexistence 富岡仁氏 Vol.2",
+        "publisher": "BRIDGE",
+        "quote": "三菱商事には結果的に12年ほど在籍しました。"
+      },
+      {
+        "url": "https://mugenlabo-magazine.kddi.com/list/telexistence-tomioka-1/",
+        "title": "労働が拡張する世界",
+        "publisher": "KDDI MUGENLABO Magazine",
+        "quote": "富岡CEOが共同創業者として2017年に創業したのがTelexistenceです。"
       }
     ],
     "confidence": "high"
@@ -881,6 +1833,38 @@
     "confidence": "high"
   },
   {
+    "id": "junichiro-takai",
+    "person_en": "Junichiro Takai",
+    "person_ja": "高井淳一郎",
+    "origins": [
+      {
+        "id": "link-and-motivation",
+        "period": null,
+        "role": "new-business development at a group company (Link Place)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Hitokara Media Inc.",
+        "name_ja": "株式会社ヒトカラメディア",
+        "founded": 2013,
+        "url": "https://hitokara.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://hitokara.co.jp/member/takai-junichiro",
+        "title": "メンバー紹介 - 高井 淳一郎",
+        "publisher": "Hitokara Media",
+        "quote": "一社目はリンクアンドモチベーションのグループ会社で新規事業立ち上げを行い、その後…保証会社にて営業マネージャーを務めた後、2013年にヒトカラメディアを創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "junpei-itami",
     "person_en": "Junpei Itami",
     "person_ja": "伊丹順平",
@@ -911,6 +1895,38 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "junpei-naito",
+    "person_en": "Junpei Naito",
+    "person_ja": "内藤淳平",
+    "origins": [
+      {
+        "id": "sony",
+        "period": "2008-2012",
+        "role": "engineer (in-vehicle cameras)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "WHILL, Inc.",
+        "name_ja": "WHILL株式会社",
+        "founded": 2012,
+        "url": "https://whill.inc/jp/",
+        "role": "co-founder & CDO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://forbesjapan.com/articles/detail/18972",
+        "title": "一にも二にもスピード感！ WHILLの「高速PDCA」の秘密",
+        "publisher": "Forbes JAPAN",
+        "quote": "2008年ソニー入社、エンジニアとして車載カメラの開発に従事。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "kahoko-tsunezawa",
@@ -971,6 +1987,38 @@
     "confidence": "high"
   },
   {
+    "id": "kaname-hayashi",
+    "person_en": "Kaname Hayashi",
+    "person_ja": "林要",
+    "origins": [
+      {
+        "id": "softbank",
+        "period": "2012-2015",
+        "role": "Pepper development"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "GROOVE X, Inc.",
+        "name_ja": "GROOVE X株式会社",
+        "founded": 2015,
+        "url": "https://groove-x.com/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://news.mynavi.jp/techplus/article/20230105-2519732/",
+        "title": "LOVOTで目指したのはノンバーバルなコミュニケーション - GROOVE X 林社長",
+        "publisher": "マイナビニュース TECH+",
+        "quote": "2012年 孫正義氏に誘われ、ソフトバンクに入社。…2015年 9月 ソフトバンクを退社し、同年 11月GROOVE X株式会社を設立。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "katsuya-uenoyama",
     "person_en": "Katsuya Uenoyama",
     "person_ja": "上野山勝也",
@@ -979,6 +2027,11 @@
         "id": "gree",
         "period": "2011-",
         "role": "GREE International (US); Silicon Valley office launch"
+      },
+      {
+        "id": "bcg-japan",
+        "period": "2007-",
+        "role": null
       }
     ],
     "companies": [
@@ -998,6 +2051,76 @@
         "title": "役員プロフィール",
         "publisher": "PKSHA Technology",
         "quote": "ボストン コンサルティング グループ、グリー・インターナショナルを経て、松尾研究室にて博士（機械学習）取得後、2012年、PKSHA Technologyを創業。"
+      },
+      {
+        "url": "https://the-shashi.com/tse/3993/executives/",
+        "title": "PKSHA Technology 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2007年4月(株)ボストンコンサルティンググループ 入社"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kazuhiko-ishikura",
+    "person_en": "Kazuhiko Ishikura",
+    "person_ja": "石倉壱彦",
+    "origins": [
+      {
+        "id": "akatsuki",
+        "period": "2013-",
+        "role": "head of corporate management, then auditor; later executive officer (rejoined)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "WARC Inc.",
+        "name_ja": "株式会社WARC",
+        "founded": 2017,
+        "url": null,
+        "role": "co-founder & director",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cpass-net.jp/column/c_n_dirv/",
+        "title": "ベンチャー業界の様々な舞台で大活躍されている最強会計士、石倉壱彦のキャリア！",
+        "publisher": "CPASS",
+        "quote": "2013年よりアカツキ経営管理部長、2014年に監査役として、東証マザーズ、東証一部への上場に貢献。… 2017年にWARC設立、取締役に就任。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "kazuhiko-ito",
+    "person_en": "Kazuhiko Ito",
+    "person_ja": "伊藤一彦",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "1998-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "BCC Inc.",
+        "name_ja": "BCC株式会社",
+        "founded": 2014,
+        "url": "https://www.bcc-inc.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "listed: TSE Growth 7376"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E36655/officer?m=伊藤一彦",
+        "title": "BCC 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1998年4月 日本電気株式会社入社 … 2014年1月 当社設立、同代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -1169,6 +2292,166 @@
     "confidence": "medium"
   },
   {
+    "id": "kazunari-tomita",
+    "person_en": "Kazunari Tomita",
+    "person_ja": "冨田和成",
+    "origins": [
+      {
+        "id": "nomura",
+        "period": "2006-2013",
+        "role": "private banking, ASEAN strategy"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "ZUU Co., Ltd.",
+        "name_ja": "株式会社ZUU",
+        "founded": 2013,
+        "url": "https://zuu.co.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "listed: TSE Growth 4387"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4387/executives/",
+        "title": "ZUU 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2006年4月野村證券株式会社入社 / 2013年4月同社設立代表取締役就任（現任）"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "keiichi-bekku",
+    "person_en": "Keiichi Bekku",
+    "person_ja": "別宮圭一",
+    "origins": [
+      {
+        "id": "ascii",
+        "period": "1996-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Internet Infinity Inc.",
+        "name_ja": "株式会社インターネットインフィニティー",
+        "founded": 2001,
+        "url": "https://www.iif.jp/",
+        "role": "founder & CEO",
+        "category": "healthcare",
+        "status": "listed: TSE Growth 6545"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E33005/officer?m=別宮圭一",
+        "title": "インターネットインフィニティー 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1996年4月 株式会社アスキー入社 … 2001年5月 有限会社インターネットインフィニティー(現当社)設立取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "keiichiro-toyama",
+    "person_en": "Keiichiro Toyama",
+    "person_ja": "外山圭一郎",
+    "origins": [
+      {
+        "id": "konami",
+        "period": null,
+        "role": "director (Silent Hill)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Bokeh Game Studio",
+        "name_ja": "株式会社Bokeh Game Studio",
+        "founded": 2020,
+        "url": "https://bokehgamestudio.co.jp/",
+        "role": "co-founder & CEO",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.animenewsnetwork.com/news/2020-12-02/silent-hill-gravity-rush-keiichiro-toyama-leaves-sie-founds-new-studio/.166978",
+        "title": "Silent Hill, Gravity Rush's Keiichiro Toyama Leaves SIE, Founds New Studio",
+        "publisher": "Anime News Network",
+        "quote": "best known for directing the first Silent Hill game by Konami"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "keiichiro-tsukamoto",
+    "person_en": "Keiichiro Tsukamoto",
+    "person_ja": "塚本慶一郎",
+    "origins": [
+      {
+        "id": "ascii",
+        "period": "1977-1991",
+        "role": "co-founder; representative vice president"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Impress Corporation (Impress Holdings)",
+        "name_ja": "株式会社インプレス（インプレスホールディングス）",
+        "founded": 1992,
+        "url": "https://www.impressholdings.com/",
+        "role": "founder",
+        "category": "media",
+        "status": "private (Impress Holdings delisted from TSE Standard in 2025)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://note.com/ipg30th/n/n546c8ea6ad8a",
+        "title": "創業者回想録（第1回）｜インプレスグループ30年史",
+        "publisher": "Impress Group (official 30th-anniversary history)",
+        "quote": "1977年株式会社アスキー出版の設立に参画後、株式会社アスキー代表取締役副社長を経て1992年4月に株式会社インプレスを設立"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "keiji-inafune",
+    "person_en": "Keiji Inafune",
+    "person_ja": "稲船敬二",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": "-2010",
+        "role": "executive officer, head of development"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "comcept",
+        "name_ja": "株式会社comcept",
+        "founded": 2010,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "acquired by Level-5 (2017, became LEVEL5 comcept)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mantan-web.jp/article/20110407dog00m200019000c.html",
+        "title": "稲船敬二氏：「ロックマン」の生みの親、新会社設立",
+        "publisher": "MANTANWEB",
+        "quote": "稲船さんは10年11月、カプコンを退社し、12月1日に新会社2社を設立した。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "keisuke-kamijo",
     "person_en": "Keisuke Kamijo",
     "person_ja": "上條景介",
@@ -1270,6 +2553,189 @@
     "confidence": "medium"
   },
   {
+    "id": "keita-takahashi",
+    "person_en": "Keita Takahashi",
+    "person_ja": "高橋慶太",
+    "origins": [
+      {
+        "id": "namco",
+        "period": "-2010",
+        "role": "game designer (Katamari Damacy)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Uvula",
+        "name_ja": "Uvula",
+        "founded": 2010,
+        "url": null,
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2010-10-03-katamari-damacy-director-and-wife-reveal-new-company.html",
+        "title": "Katamari Damacy director and wife reveal new company",
+        "publisher": "Engadget",
+        "quote": "officially unveiled their new company, named 'Uvula'"
+      },
+      {
+        "url": "https://kotaku.com/why-katamari-damacys-creator-left-japan-1835644700",
+        "title": "Why Katamari Damacy's Creator Left Japan",
+        "publisher": "Kotaku",
+        "quote": "A year later, he left Bandai Namco and shortly after that, Japan as well."
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "keitaro-mori",
+    "person_en": "Keitaro Mori",
+    "person_ja": "森啓太郎",
+    "origins": [
+      {
+        "id": "softbank",
+        "period": "2000-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Fast Accounting Co., Ltd.",
+        "name_ja": "ファーストアカウンティング株式会社",
+        "founded": 2016,
+        "url": "https://www.fastaccounting.jp/",
+        "role": "founder & CEO",
+        "category": "AI",
+        "status": "listed: TSE Growth 5588"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E38948/officer?m=森啓太郎",
+        "title": "ファーストアカウンティング 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2000年4月ソフトバンク株式会社入社 … 2016年6月当社設立、代表取締役社長(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "ken-kutaragi",
+    "person_en": "Ken Kutaragi",
+    "person_ja": "久夛良木健",
+    "origins": [
+      {
+        "id": "sony",
+        "period": null,
+        "role": "Sony engineer; later SCE chairman"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Cyber AI Entertainment Inc.",
+        "name_ja": "サイバーアイ・エンタテインメント株式会社",
+        "founded": 2009,
+        "url": "http://www.cyber-ai-japan.com/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.inside-games.jp/article/2009/11/12/38745.html",
+        "title": "久多良木氏、新会社サイバーアイ・エンタテインメントを設立",
+        "publisher": "inside-games (citing Nikkei)",
+        "quote": "ソニー・コンピュータエンタテインメント(SCE)の久多良木健名誉会長が、…サイバーアイ・エンタテインメントを設立して活動を再開"
+      },
+      {
+        "url": "http://www.cyber-ai-japan.com/",
+        "title": "Cyber AI Entertainment (official)",
+        "publisher": "Cyber AI Entertainment",
+        "quote": "設立 ２００９年１０月２０日"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "ken-tamagawa",
+    "person_en": "Ken Tamagawa",
+    "person_ja": "玉川憲",
+    "origins": [
+      {
+        "id": "ibm-japan",
+        "period": null,
+        "role": "IBM Tokyo Research Lab: wearable computing R&D, consulting, technical sales"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "SORACOM, Inc.",
+        "name_ja": "株式会社ソラコム",
+        "founded": 2014,
+        "url": "https://soracom.com/ja/",
+        "role": "co-founder & CEO",
+        "category": "other",
+        "status": "listed: TSE Growth 147A"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://soracom.com/ja/company/leadership",
+        "title": "役員体制",
+        "publisher": "SORACOM (official)",
+        "quote": "日本IBM基礎研究所にてウェアラブルコンピューターの研究開発や開発プラットフォームのコンサルティング、技術営業を経て…株式会社ソラコムを共同創業。"
+      },
+      {
+        "url": "https://soracom.com/ja/company/overview",
+        "title": "会社概要",
+        "publisher": "SORACOM (official)",
+        "quote": "2014年11月10日"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kenichi-ohmae",
+    "person_en": "Kenichi Ohmae",
+    "person_ja": "大前研一",
+    "origins": [
+      {
+        "id": "hitachi",
+        "period": "1970-1972",
+        "role": "engineer, nuclear development"
+      },
+      {
+        "id": "mckinsey-japan",
+        "period": "1972-1994",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Business Breakthrough (Aoba-BBT)",
+        "name_ja": "株式会社ビジネス・ブレークスルー（現Aoba-BBT）",
+        "founded": 1998,
+        "url": "https://www.aoba-bbt.com/",
+        "role": "founder & CEO",
+        "category": "edtech",
+        "status": "listed: TSE Standard 2464"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E05524/officer?m=大前研一",
+        "title": "Aoba-BBT 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1970年4月㈱日立製作所入社 … 1972年9月マッキンゼー・アンド・カンパニー・インク入社 … 1998年4月当社設立、代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "kenji-kobayashi",
     "person_en": "Kenji Kobayashi",
     "person_ja": "小林賢治",
@@ -1297,6 +2763,38 @@
         "title": "ABOUT",
         "publisher": "Signifiant",
         "quote": "その後、株式会社ディー・エヌ・エーに入社し、取締役・執行役員としてソーシャルゲーム事業、海外展開、人事、経営企画・IRなど"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kenji-okada",
+    "person_en": "Kenji Okada",
+    "person_ja": "岡田健史",
+    "origins": [
+      {
+        "id": "septeni",
+        "period": "2003-2022",
+        "role": "sales; later group executive officer of Septeni Holdings and director of Septeni Japan"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "L by T",
+        "name_ja": "L by T",
+        "founded": 2023,
+        "url": "https://lbyt.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://lbyt.co.jp/company/",
+        "title": "会社概要 | L by T",
+        "publisher": "L by T",
+        "quote": "2003年、株式会社セプテーニ入社。…株式会社セプテーニ・ホールディングス グループ執行役員、Septeni Japan株式会社 取締役…を経て、2023年1月より独立・起業。"
       }
     ],
     "confidence": "high"
@@ -1482,6 +2980,113 @@
     "confidence": "high"
   },
   {
+    "id": "kentaro-oda",
+    "person_en": "Kentaro Oda",
+    "person_ja": "小田健太郎",
+    "origins": [
+      {
+        "id": "bcg-japan",
+        "period": "2004-",
+        "role": null
+      },
+      {
+        "id": "ntt",
+        "period": "1999-",
+        "role": "NTT Data"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "iRidge, Inc.",
+        "name_ja": "株式会社アイリッジ",
+        "founded": 2008,
+        "url": "https://iridge.jp/",
+        "role": "founder & CEO",
+        "category": "adtech",
+        "status": "listed: TSE Growth 3917"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3917/executives/",
+        "title": "アイリッジ 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2004年8月ボストンコンサルティンググループ入社 / 2008年8月同社設立 代表取締役社長"
+      },
+      {
+        "url": "https://irbank.net/E31626/officer?m=小田健太郎",
+        "title": "アイリッジ 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1999年4月 株式会社エヌ・ティ・ティ・データ入社 … 2008年8月 当社設立代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kiyoshi-ito",
+    "person_en": "Kiyoshi Ito",
+    "person_ja": "伊藤清",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "1988-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Broad-Minds Co., Ltd.",
+        "name_ja": "ブロードマインド株式会社",
+        "founded": 2002,
+        "url": "https://www.broad-minds.co.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "listed: TSE Growth 7343"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E36406/officer?m=伊藤清",
+        "title": "ブロードマインド 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1988年4月 日本電気株式会社入社 … 2002年1月 当社設立代表取締役社長就任(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kodai-ando",
+    "person_en": "Kodai Ando",
+    "person_ja": "安藤広大",
+    "origins": [
+      {
+        "id": "ntt-docomo",
+        "period": "2002-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Shikigaku Co., Ltd.",
+        "name_ja": "株式会社識学",
+        "founded": 2015,
+        "url": "https://corp.shikigaku.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 7049"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E34634/officer?m=安藤広大",
+        "title": "識学 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2002年4月 株式会社エヌ・ティ・ティ・ドコモ(現、株式会社NTTドコモ)入社 … 2015年3月 当社設立代表取締役社長(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "kohei-antoku",
     "person_en": "Kohei Antoku",
     "person_ja": "安徳孝平",
@@ -1512,6 +3117,44 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "kohei-nishiwada",
+    "person_en": "Kohei Nishiwada",
+    "person_ja": "西和田浩平",
+    "origins": [
+      {
+        "id": "mitsui-and-co",
+        "period": null,
+        "role": "renewable energy investment and M&A"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Asuene Inc.",
+        "name_ja": "アスエネ株式会社",
+        "founded": 2019,
+        "url": "https://asuene.com/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.o2-inc.com/column/202404243388/",
+        "title": "【第5回後編】アスエネ代表取締役CEO・西和田浩平",
+        "publisher": "オーツー・パートナーズ",
+        "quote": "三井物産にて日本・欧州・中南米の再生可能エネルギーの新規事業投資・M&Aを担当。 / 2019年にアスエネ株式会社を創業"
+      },
+      {
+        "url": "https://active.nikkeibp.co.jp/atcl/act/19/00661/031300006/",
+        "title": "三井物産出身者がGXツールを相次ぎ展開",
+        "publisher": "日経クロステック Active",
+        "quote": "三井物産出身の西和田CEOは2019年にアスエネを設立。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "kohei-takashima",
@@ -1546,6 +3189,76 @@
     "confidence": "high"
   },
   {
+    "id": "koichi-hori",
+    "person_en": "Koichi Hori",
+    "person_ja": "堀紘一",
+    "origins": [
+      {
+        "id": "bcg-japan",
+        "period": null,
+        "role": "Japan representative"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Dream Incubator Inc.",
+        "name_ja": "株式会社ドリームインキュベータ",
+        "founded": 2000,
+        "url": "https://www.dreamincubator.co.jp/",
+        "role": "founder",
+        "category": "VC",
+        "status": "listed: TSE Prime 4310"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4310/executives/",
+        "title": "ドリームインキュベータ 歴史概要",
+        "publisher": "the-shashi.com",
+        "quote": "2000年、ボストンコンサルティンググループ日本代表の堀紘一氏が東京都港区で創業。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "koichi-ishii",
+    "person_en": "Koichi Ishii",
+    "person_ja": "石井浩一",
+    "origins": [
+      {
+        "id": "square",
+        "period": "1989-",
+        "role": "game developer (Mana series)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Grezzo",
+        "name_ja": "株式会社グレッゾ",
+        "founded": 2006,
+        "url": "https://www.grezzo.co.jp/",
+        "role": "founder & representative director",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.grezzo.co.jp/en/about/message",
+        "title": "Message from CEO",
+        "publisher": "Grezzo",
+        "quote": "joins Square Co. Ltd. and develops various games."
+      },
+      {
+        "url": "https://www.grezzo.co.jp/jp/company/",
+        "title": "グレッゾ 会社概要",
+        "publisher": "Grezzo",
+        "quote": "設立 2006年12月 / 代表取締役 石井浩一"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "koichiro-tsujino",
     "person_en": "Koichiro Tsujino",
     "person_ja": "辻野晃一郎",
@@ -1554,6 +3267,11 @@
         "id": "google-japan",
         "period": null,
         "role": "president of Google Japan"
+      },
+      {
+        "id": "sony",
+        "period": "1984-2006",
+        "role": null
       }
     ],
     "companies": [
@@ -1573,9 +3291,47 @@
         "title": "元グーグル日本法人社長 辻野晃一郎氏が語る",
         "publisher": "GLOBIS知見録",
         "quote": "前社長としてグーグルを率いた後、アレックス株式会社を立ち上げた辻野氏"
+      },
+      {
+        "url": "https://www.alex-x.com/ja/about",
+        "title": "About | ALEX",
+        "publisher": "Alex Inc. (official)",
+        "quote": "1984年に慶応義塾大学大学院工学研究科を修了しソニーに入社。…2006年3月にソニーを退社。"
       }
     ],
-    "confidence": "medium"
+    "confidence": "high"
+  },
+  {
+    "id": "koji-asano",
+    "person_en": "Koji Asano",
+    "person_ja": "麻野耕司",
+    "origins": [
+      {
+        "id": "link-and-motivation",
+        "period": "2003-2019",
+        "role": "consultant; executive officer from 2010, launched Motivation Cloud, director from 2018"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "KnowledgeWork Inc.",
+        "name_ja": "株式会社ナレッジワーク",
+        "founded": 2020,
+        "url": "https://knowledgework.com/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.xtech-ventures.co.jp/info/541",
+        "title": "#36 17年間積み上げたキャリアを手放し、テクノロジーで新たな市場を切り拓く - ナレッジワークCEO 麻野耕司氏",
+        "publisher": "XTech Ventures",
+        "quote": "2003年に入社して17年間働いたんですが、辞めようと思ったことは一度もなかったんです。… 2020年4月にナレッジワークを創業し、CEOを務めております。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "koki-hori",
@@ -1640,6 +3396,90 @@
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "kotaro-chiba",
+    "person_en": "Kotaro Chiba",
+    "person_ja": "千葉功太郎",
+    "origins": [
+      {
+        "id": "colopl",
+        "period": "2009-2016",
+        "role": "executive vice president (director)"
+      },
+      {
+        "id": "recruit",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Drone Fund",
+        "name_ja": "DRONE FUND",
+        "founded": 2017,
+        "url": "https://dronefund.vc/",
+        "role": "founder & managing partner",
+        "category": "VC",
+        "status": "private"
+      },
+      {
+        "name_en": "Chiba Dojo Fund (Chiba Dojo Inc.)",
+        "name_ja": "千葉道場ファンド（千葉道場株式会社）",
+        "founded": 2019,
+        "url": "https://chiba-dojo.jp/",
+        "role": "founder & general partner",
+        "category": "VC",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://dronefund.vc/feature/who-is-chiba-kotaro/",
+        "title": "千葉 功太郎とは - DRONE FUND",
+        "publisher": "DRONE FUND",
+        "quote": "2009年株式会社コロプラに参画し、同年12月に取締役副社長に就任。… 2017年6月にDRONE FUNDを設立。"
+      },
+      {
+        "url": "https://thebridge.jp/2019/10/chiba-dojo-fund",
+        "title": "約60社が集う起業家コミュニティ「千葉道場」、50億円規模のファンドを設立",
+        "publisher": "BRIDGE",
+        "quote": "コロプラ元取締役副社長、Drone Fund創業者／代表パートナー"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "kotaro-marubayashi",
+    "person_en": "Kotaro Marubayashi",
+    "person_ja": "丸林耕太郎",
+    "origins": [
+      {
+        "id": "septeni",
+        "period": "2004-2008",
+        "role": "sales; moved to Septeni CrossGate in 2006"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Creema Ltd. (founded as Akamaru Holdings)",
+        "name_ja": "株式会社クリーマ（旧赤丸ホールディングス）",
+        "founded": 2009,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "marketplace",
+        "status": "listed: TSE Growth 4017"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4017/executives/",
+        "title": "クリーマ：役員一覧（有価証券報告書をもとに作成）",
+        "publisher": "the-shashi",
+        "quote": "2004年4月㈱セプテーニ 入社 / 2006年10月㈱セプテーニ・クロスゲート 転籍 / 2009年3月赤丸ホールディングス㈱（現 同社） 設立、代表取締役社長（現任）"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "kozo-hiramatsu",
@@ -1893,6 +3733,70 @@
         "title": "Board Members",
         "publisher": "ExaWizards",
         "quote": "Founded ExaIntelligence Inc. (now known as ExaWizards Inc.) in February 2016."
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "makoto-ishihara",
+    "person_en": "Makoto Ishihara",
+    "person_ja": "石原誠",
+    "origins": [
+      {
+        "id": "keyence",
+        "period": null,
+        "role": "new-grad consulting sales; launched iPROS internal venture"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Polyglots",
+        "name_ja": "株式会社ポリグロッツ",
+        "founded": 2014,
+        "url": null,
+        "role": "founder",
+        "category": "edtech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aperza.co.jp/press/%E6%96%B0%E8%A6%8F%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%B1%95%E7%A4%BA%E4%BC%9A-%E3%80%8C%E6%9C%AA%E6%9D%A5%E3%81%AE%E3%82%AF%E3%83%AB%E3%83%9E-technology-online%E3%80%8D-%E9%96%8B-2-2-2-2/",
+        "title": "《登壇情報》【代表 石原】キーエンス出身者が語る…",
+        "publisher": "アペルザ (press release)",
+        "quote": "新卒で株式会社キーエンスに入社。東京営業所にてコンサルティングセールスに従事。 / 2014年3月にイプロスを退職し、教育系（EduTech）スタートアップである株式会社ポリグロッツを創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "makoto-naruke",
+    "person_en": "Makoto Naruke",
+    "person_ja": "成毛眞",
+    "origins": [
+      {
+        "id": "microsoft-japan",
+        "period": "1986-2000",
+        "role": "president from 1991"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Inspire Corporation",
+        "name_ja": "株式会社インスパイア",
+        "founded": 2000,
+        "url": null,
+        "role": "founder",
+        "category": "VC",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://honz.jp/author/m_naruke/",
+        "title": "成毛眞 プロフィール",
+        "publisher": "HONZ (his own site)",
+        "quote": "元マイクロソフト社長。…インスパイア取締役ファウンダー。"
       }
     ],
     "confidence": "high"
@@ -2423,6 +4327,38 @@
     "confidence": "high"
   },
   {
+    "id": "mineyuki-yada",
+    "person_en": "Mineyuki Yada",
+    "person_ja": "矢田峰之",
+    "origins": [
+      {
+        "id": "softbank",
+        "period": "1997-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Social Wire Co., Ltd.",
+        "name_ja": "ソーシャルワイヤー株式会社",
+        "founded": 2006,
+        "url": "https://www.socialwire.net/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "listed: TSE Growth 3929"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E31955/officer?m=矢田峰之",
+        "title": "ソーシャルワイヤー 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1997年4月ソフトバンク株式会社(現:ソフトバンクグループ株式会社)入社 … 2006年9月当社設立代表取締役就任"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "mitsuhiro-yoneda",
     "person_en": "Mitsuhiro Yoneda",
     "person_ja": "米田光宏",
@@ -2450,6 +4386,111 @@
         "title": "代表取締役",
         "publisher": "Tsunagu Group Holdings",
         "quote": "1993年 4月　株式会社リクルートフロムエー（現株式会社リクルート） 入社 / 2007年 2月　当社設立 代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "momoka-yamashita",
+    "person_en": "Momoka Yamashita",
+    "person_ja": "山下萌々夏",
+    "origins": [
+      {
+        "id": "ntt-docomo",
+        "period": "2021-2024",
+        "role": "joined NTT Communications, moved to Docomo in group reorganization; docomo STARTUP"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "ReCute Inc.",
+        "name_ja": "株式会社ReCute",
+        "founded": 2024,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://note.com/startpass/n/ne7c7393d5f36",
+        "title": "NTTドコモ出身ファウンダーが語る社内起業とファイナンスのリアル│ReCute CEO 山下 萌々夏さん",
+        "publisher": "StartPass (note)",
+        "quote": "NTTドコモグループの組織の再編成により、山下さんはNTTコミュニケーションズからNTTドコモに移籍しました。…2024年 NTTドコモからスピンアウトする形で株式会社ReCuteを創業。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "motoaki-tanigo",
+    "person_en": "Motoaki Tanigo",
+    "person_ja": "谷郷元昭",
+    "origins": [
+      {
+        "id": "united",
+        "period": "2005-2008",
+        "role": "joined at founding stage; head of media business"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Sanzero Minutes Inc.",
+        "name_ja": "株式会社サンゼロミニッツ",
+        "founded": 2008,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "media",
+        "status": "private (its 30min. business was sold to IID, Inc. in 2014)"
+      },
+      {
+        "name_en": "COVER Corporation",
+        "name_ja": "カバー株式会社",
+        "founded": 2016,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "media",
+        "status": "listed: TSE 5253 (IPO on Growth market 2023)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/5253/executives/ceo/tanigo-motoaki/",
+        "title": "カバー創業者・谷郷元昭氏の経歴",
+        "publisher": "the-shashi",
+        "quote": "2005年6月にインタースパイア（現ユナイテッド）に転じた。… 2008年4月にはサンゼロミニッツを設立し、代表取締役に就任した。… 2016年6月13日、谷郷元昭氏はカバーを設立した。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "mutsumi-ota",
+    "person_en": "Mutsumi Ota",
+    "person_ja": "太田睦",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "2007-2010",
+        "role": "engineer (Accenture Technology Solutions)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "giftee Inc.",
+        "name_ja": "株式会社ギフティ",
+        "founded": 2010,
+        "url": "https://giftee.co.jp/",
+        "role": "founder & CEO",
+        "category": "e-commerce",
+        "status": "listed: TSE Prime 4449"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4449/executives/",
+        "title": "ギフティ 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2007年8月アクセンチュア・テクノロジー・ソリューションズ株式会社(現、アクセンチュア株式会社)入社 / 2010年8月同社設立 代表取締役 CEO (現任)"
       }
     ],
     "confidence": "high"
@@ -2524,6 +4565,70 @@
     "confidence": "medium"
   },
   {
+    "id": "naoki-nishio",
+    "person_en": "Naoki Nishio",
+    "person_ja": "西尾直紀",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "1991-",
+        "role": "consultant (Andersen Consulting)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "MediaSeek, Inc.",
+        "name_ja": "株式会社メディアシーク",
+        "founded": 2000,
+        "url": "https://www.mediaseek.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "listed: TSE 4824"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/4824/executives/",
+        "title": "メディアシーク 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1991年4月アンダーセンコンサルティング入社 / 2000年3月メディアシーク設立 代表取締役社長(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "naoto-ohshima",
+    "person_en": "Naoto Ohshima",
+    "person_ja": "大島直人",
+    "origins": [
+      {
+        "id": "sega",
+        "period": "1987-1999",
+        "role": "designer (Sonic the Hedgehog)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Artoon",
+        "name_ja": "株式会社アートゥーン",
+        "founded": 1999,
+        "url": null,
+        "role": "founder",
+        "category": "gaming",
+        "status": "merged into AQ Interactive (2010)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.sega-16.com/2012/01/sega-stars-naoto-oshima/",
+        "title": "Sega Stars: Naoto Oshima",
+        "publisher": "Sega-16",
+        "quote": "found his way to Sega of Japan in 1987, where he was hired as a designer ... He then founded Artoon in 1999."
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "naruatsu-baba",
     "person_en": "Naruatsu Baba",
     "person_ja": "馬場功淳",
@@ -2551,6 +4656,44 @@
         "title": "役員紹介",
         "publisher": "COLOPL",
         "quote": "2007年4月 | グリー株式会社入社"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "nobuyuki-idei",
+    "person_en": "Nobuyuki Idei",
+    "person_ja": "出井伸之",
+    "origins": [
+      {
+        "id": "sony",
+        "period": "1960-2005",
+        "role": "president (1995), later chairman & CEO"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Quantum Leaps Corporation",
+        "name_ja": "クオンタムリープ株式会社",
+        "founded": 2006,
+        "url": "https://qxl.jp/",
+        "role": "founder",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qxl.jp/mission/message/",
+        "title": "ファウンダーの遺した思い",
+        "publisher": "Quantum Leaps (official)",
+        "quote": "1960年早稲田大学卒業後、ソニー入社。…退任後、クオンタムリープ設立。"
+      },
+      {
+        "url": "https://qxl.jp/outline/",
+        "title": "会社概要",
+        "publisher": "Quantum Leaps (official)",
+        "quote": "設立 2006年10月"
       }
     ],
     "confidence": "high"
@@ -2620,6 +4763,38 @@
     "confidence": "high"
   },
   {
+    "id": "oki-matsumoto",
+    "person_en": "Oki Matsumoto",
+    "person_ja": "松本大",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": "1990-1998",
+        "role": "trader; general partner from 1994"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Monex Group (founded as Monex, Inc.)",
+        "name_ja": "マネックスグループ（旧株式会社マネックス）",
+        "founded": 1999,
+        "url": "https://www.monexgroup.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "listed: TSE Prime 8698"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/8698/executives/",
+        "title": "マネックスグループ 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1990年4月ゴールドマン・サックス証券会社入社 / 1999年4月株式会社マネックス（旧マネックス証券株式会社）代表取締役"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "rina-akimoto",
     "person_en": "Rina Akimoto",
     "person_ja": "秋元里奈",
@@ -2658,6 +4833,38 @@
     "confidence": "high"
   },
   {
+    "id": "ryohei-fujimaki",
+    "person_en": "Ryohei Fujimaki",
+    "person_ja": "藤巻遼平",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "2006-2018",
+        "role": "researcher; youngest principal researcher"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "dotData, Inc.",
+        "name_ja": "dotData",
+        "founded": 2018,
+        "url": "https://dotdata.com/",
+        "role": "founder & CEO",
+        "category": "AI",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://jp.dotdata.com/leadership/",
+        "title": "CEO＆創業者の藤巻遼平とdotDataの経営陣紹介",
+        "publisher": "dotData (official)",
+        "quote": "2018年、NECから自身が開発した世界初の「特徴量自動設計技術」をスピンアウトし、dotDataを米国シリコンバレーで創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "ryoji-yanajima",
     "person_en": "Ryoji Yanajima",
     "person_ja": "簗島亮次",
@@ -2688,6 +4895,38 @@
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "ryosuke-niino",
+    "person_en": "Ryosuke Niino",
+    "person_ja": "新野良介",
+    "origins": [
+      {
+        "id": "mitsui-and-co",
+        "period": null,
+        "role": "investment business"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Uzabase, Inc.",
+        "name_ja": "株式会社ユーザベース",
+        "founded": 2008,
+        "url": "https://www.uzabase.com/",
+        "role": "co-founder",
+        "category": "SaaS",
+        "status": "delisted: taken private after a Carlyle tender offer (2023)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://globis.jp/article/7623/",
+        "title": "エンジニアから共同代表COOに。稲垣裕介氏が語る「ユーザベース」起業秘話",
+        "publisher": "GLOBIS 知見録",
+        "quote": "梅田はCDI（コーポレイトディレクション）で戦略コンサルを、新野は三井物産で投資事業のようなことをしていました。"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "ryota-matsuzaki",
@@ -2754,6 +4993,38 @@
     "confidence": "high"
   },
   {
+    "id": "ryuhei-sadoshima",
+    "person_en": "Ryuhei Sadoshima",
+    "person_ja": "佐渡島隆平",
+    "origins": [
+      {
+        "id": "sony",
+        "period": "2002-",
+        "role": "So-net"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Safie Inc.",
+        "name_ja": "セーフィー株式会社",
+        "founded": 2014,
+        "url": "https://safie.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Growth 4375"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E36946/officer?m=佐渡島隆平",
+        "title": "セーフィー 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2002年4月ソネット株式会社(現ソニーネットワークコミュニケーションズ株式会社)入社 … 2014年10月当社設立代表取締役社長CEO(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "ryusuke-matsumoto",
     "person_en": "Ryusuke Matsumoto",
     "person_ja": "松本龍祐",
@@ -2796,6 +5067,107 @@
         "title": "「食×テクノロジー」で新しいビジネスを生む。カンカク代表 松本龍佑インタビュー",
         "publisher": "Lifehacker Japan",
         "quote": "それでメルペイがローンチしたあと、メルカリを離れ、カンカクを設立した"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "ryuta-sakamoto",
+    "person_en": "Ryuta Sakamoto",
+    "person_ja": "坂本龍太",
+    "origins": [
+      {
+        "id": "visional",
+        "period": "2013-2018",
+        "role": "new-grad engineer; dev lead for new businesses"
+      },
+      {
+        "id": "cyberagent",
+        "period": "2018-2019",
+        "role": "AI chatbot platform engineer"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Loglass Inc.",
+        "name_ja": "株式会社ログラス",
+        "founded": 2019,
+        "url": "https://loglass.co.jp/",
+        "role": "co-founder & CTO (until 2024), director",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://loglass.co.jp/company",
+        "title": "会社概要｜株式会社ログラス",
+        "publisher": "Loglass",
+        "quote": "2013年初の新卒として当時60名程度であったビズリーチに入社。… 2019年5月に株式会社ログラスを共同創業、CTOに就任。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "sadaaki-kato",
+    "person_en": "Sadaaki Kato",
+    "person_ja": "加藤貞顕",
+    "origins": [
+      {
+        "id": "ascii",
+        "period": "2000-",
+        "role": "editor"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "note inc. (founded as Piece of Cake)",
+        "name_ja": "note株式会社（旧ピースオブケイク）",
+        "founded": 2011,
+        "url": "https://note.jp/",
+        "role": "founder & CEO",
+        "category": "media",
+        "status": "listed: TSE Growth 5243"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E38043/officer?m=加藤貞顕",
+        "title": "note 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2000年4月 ㈱アスキー入社 … 2011年12月 当社設立、代表取締役CEO就任(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "satoru-ikedo",
+    "person_en": "Satoru Ikedo",
+    "person_ja": "池戸聡",
+    "origins": [
+      {
+        "id": "septeni",
+        "period": "2006-2014",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Somewrite Inc.",
+        "name_ja": "サムライト株式会社",
+        "founded": 2014,
+        "url": null,
+        "role": "co-founder & CEO",
+        "category": "media",
+        "status": "acquired by The Asahi Shimbun Company (2016); merged into 4X Inc. in 2025"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://lbyt.co.jp/company/",
+        "title": "会社概要 | L by T",
+        "publisher": "L by T",
+        "quote": "2006年、株式会社セプテーニに入社。2014年、サムライト株式会社を共同創業し、代表取締役CEOに就任。2016年に朝日新聞社へ株式を譲渡しグループに参画"
       }
     ],
     "confidence": "high"
@@ -2865,6 +5237,43 @@
     "confidence": "medium"
   },
   {
+    "id": "satoshi-nakajima",
+    "person_en": "Satoshi Nakajima",
+    "person_ja": "中島聡",
+    "origins": [
+      {
+        "id": "ntt",
+        "period": "1985-1986",
+        "role": "researcher (Musashino lab)"
+      },
+      {
+        "id": "microsoft-japan",
+        "period": "1986-1989",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "UIEvolution, Inc.",
+        "name_ja": "UIEvolution",
+        "founded": 2000,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "acquired 2019 (as Xevo)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.dreamgate.gr.jp/contents/case/interview/36120",
+        "title": "第165回 UIEvolution株式会社 中島 聡",
+        "publisher": "DREAM GATE",
+        "quote": "大学院修了後、NTTに入社し、武蔵野市の通信研究所に配属される。1986年、マイクロソフトの日本法人・マイクロソフト株式会社が設立されると、当時の代表取締役社長の古川享氏に直訴し、転職。…2000年8月に、米国のシアトルでUIEvolutionを創業"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "satoshi-takagi",
     "person_en": "Satoshi Takagi",
     "person_ja": "都木聡",
@@ -2892,6 +5301,81 @@
         "title": "マザーズ上場前夜にふりかえるIPOの意義とは【株式会社セレス】",
         "publisher": "AGSコンサルティング",
         "quote": "2000年2月、株式会社サイバーエージェントに入社。社長室長として同社の事業戦略立案等に携わる。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "seiichi-ishii",
+    "person_en": "Seiichi Ishii",
+    "person_ja": "石井精一",
+    "origins": [
+      {
+        "id": "sega",
+        "period": "from 1990",
+        "role": "designer (Virtua Fighter)"
+      },
+      {
+        "id": "namco",
+        "period": null,
+        "role": "designer (Tekken)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "DreamFactory",
+        "name_ja": "株式会社ドリームファクトリー",
+        "founded": null,
+        "url": null,
+        "role": "founder",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.4gamer.net/games/999/G999905/20171213118/",
+        "title": "石井精一氏 インタビュー",
+        "publisher": "4Gamer.net",
+        "quote": "1990年にセガへ入社する / ナムコに転職した頃，24歳の石井氏。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shigeru-ishizaka",
+    "person_en": "Shigeru Ishizaka",
+    "person_ja": "石坂茂",
+    "origins": [
+      {
+        "id": "ibj",
+        "period": "1995-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "IBJ, Inc. (founded as Bridal Net)",
+        "name_ja": "株式会社IBJ（旧ブライダルネット）",
+        "founded": 2006,
+        "url": "https://www.ibjapan.jp/",
+        "role": "founder & CEO",
+        "category": "marketplace",
+        "status": "listed: TSE Prime 6071"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/6071/executives/",
+        "title": "IBJ 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1995年4月株式会社日本興業銀行(現株式会社みずほ銀行)入行"
+      },
+      {
+        "url": "https://newspicks.com/news/5494496/body/",
+        "title": "【石坂 茂】東大経済卒・興銀マンがITビジネスで起業した理由",
+        "publisher": "NewsPicks",
+        "quote": "創業社長の石坂茂氏は日本興業銀行の出身で、「婚活」という言葉が存在しなかった2000年に日本初となる結婚相手のマッチングサイトを開設した。"
       }
     ],
     "confidence": "high"
@@ -2970,6 +5454,181 @@
     "confidence": "high"
   },
   {
+    "id": "shinichiro-kai",
+    "person_en": "Shinichiro Kai",
+    "person_ja": "甲斐真一郎",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": "2006-2010",
+        "role": "rates trading"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "FOLIO",
+        "name_ja": "株式会社FOLIO",
+        "founded": 2015,
+        "url": "https://folio-sec.com/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "private (status not re-verified)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://astavision.com/interview/3279",
+        "title": "投資の世界に「エンターテイメント」を生み出す ー FOLIO CEO 甲斐真一郎",
+        "publisher": "astavision",
+        "quote": "2006年にゴールドマン・サックス証券入社。 / 創業するのが2015年12月ですが"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shinichiro-nishino",
+    "person_en": "Shinichiro Nishino",
+    "person_ja": "西野伸一郎",
+    "origins": [
+      {
+        "id": "ntt",
+        "period": "1988-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Fujisan Magazine Service Co., Ltd.",
+        "name_ja": "株式会社富士山マガジンサービス",
+        "founded": 2002,
+        "url": "https://www.fujisan.co.jp/",
+        "role": "founder",
+        "category": "e-commerce",
+        "status": "listed: TSE Standard 3138"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E31625/officer?m=西野伸一郎",
+        "title": "富士山マガジンサービス 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1988年4月 日本電信電話株式会社入社 … 2002年7月 当社設立代表取締役社長就任"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shinji-hosoe",
+    "person_en": "Shinji Hosoe",
+    "person_ja": "細江慎治",
+    "origins": [
+      {
+        "id": "namco",
+        "period": null,
+        "role": "composer / sound designer"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "SuperSweep",
+        "name_ja": "株式会社スーパースィープ",
+        "founded": 2000,
+        "url": "https://sweep.co.jp/",
+        "role": "founder & representative director",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sweep.co.jp/staff/",
+        "title": "スーパースィープ スタッフ",
+        "publisher": "SuperSweep",
+        "quote": "株式会社ナムコ、株式会社アリカを経て、2000年スーパースィープ設立。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shinji-kimura",
+    "person_en": "Shinji Kimura",
+    "person_ja": "木村新司",
+    "origins": [
+      {
+        "id": "gunosy",
+        "period": "2013-2014",
+        "role": "co-CEO (representative director)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "AnyPay Inc.",
+        "name_ja": "AnyPay株式会社",
+        "founded": 2016,
+        "url": "https://anypay.jp/",
+        "role": "founder & CEO (later chairman)",
+        "category": "fintech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://thebridge.jp/2018/06/shinji-kimura-vision-the-first-part",
+        "title": "投資家・木村新司のビジョン、個をエンパワーする時代の幕開け（前編）",
+        "publisher": "BRIDGE",
+        "quote": "Gunosyの共同代表を辞してから個人投資家としてシンガポールに移住。しばらくの充電期間を経て彼がペイメント領域の「AnyPay」を立ち上げたのは2016年8月のことだ。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "shinji-mikami",
+    "person_en": "Shinji Mikami",
+    "person_ja": "三上真司",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": null,
+        "role": "director (Resident Evil); Clover Studio"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "PlatinumGames (founded as SEEDS)",
+        "name_ja": "プラチナゲームズ株式会社（旧SEEDS）",
+        "founded": 2006,
+        "url": "https://www.platinumgames.co.jp/",
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "private"
+      },
+      {
+        "name_en": "Tango Gameworks",
+        "name_ja": "Tango Gameworks",
+        "founded": 2010,
+        "url": "https://www.tangogameworks.com/",
+        "role": "founder",
+        "category": "gaming",
+        "status": "acquired by ZeniMax Media (2010); closed by Microsoft 2024; studio and Hi-Fi Rush IP taken over by Krafton (2024)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.engadget.com/2007-09-27-ex-clover-dev-team-buries-seeds-to-form-platinum-games.html",
+        "title": "Ex-Clover dev team buries 'Seeds' to form 'Platinum Games'",
+        "publisher": "Engadget",
+        "quote": "Resident Evil's Shinji Mikami"
+      },
+      {
+        "url": "https://gameinformer.com/2022/05/18/tango-gameworks-a-decade-later",
+        "title": "Tango Gameworks: A Decade Later",
+        "publisher": "Game Informer",
+        "quote": "Mikami established Tango in 2010 after nearly two decades at Capcom"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "shinsuke-toyosawa",
     "person_en": "Shinsuke Toyosawa",
     "person_ja": "豊沢真輔",
@@ -2997,6 +5656,38 @@
         "title": "Corporate Information",
         "publisher": "キリフダ",
         "quote": "Yahoo! JAPAN（現LINEヤフー株式会社）の営業企画部で、Yahoo!ニュース・天気情報・スポーツ・ファイナンスの広告商品の企画・管理に従事"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shinsuke-usami",
+    "person_en": "Shinsuke Usami",
+    "person_ja": "宇佐美進典",
+    "origins": [
+      {
+        "id": "carta",
+        "period": "1999-2025",
+        "role": "founder; COO, then CEO/chairman"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "VOYAGE CAPITAL Inc.",
+        "name_ja": "株式会社VOYAGE CAPITAL",
+        "founded": 2026,
+        "url": "https://voyagecapital.co.jp/",
+        "role": "founder & representative director",
+        "category": "VC",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://prtimes.com/main/html/rd/p/000000002.000184873.html",
+        "title": "前CARTA HD代表の宇佐美進典、「VOYAGE CAPITAL」を設立",
+        "publisher": "VOYAGE CAPITAL (PR TIMES)",
+        "quote": "1999年にアクシブドットコム（後のVOYAGE GROUP）を創業。…2025年、NTTドコモによるTOBを経て非上場化し、代表取締役社長退任。"
       }
     ],
     "confidence": "high"
@@ -3113,6 +5804,140 @@
     "confidence": "medium"
   },
   {
+    "id": "shotaro-uematsu",
+    "person_en": "Shotaro Uematsu",
+    "person_ja": "植松正太郎",
+    "origins": [
+      {
+        "id": "m3",
+        "period": "2011-",
+        "role": "division head (pharma promotion business); CEO/COO of group companies"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "B4A Inc. (founded as B4A Technologies)",
+        "name_ja": "株式会社B4A（旧B4A Technologies）",
+        "founded": 2021,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "healthcare",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://startupclass.co.jp/article/2024/09/04/b4a/",
+        "title": "自由診療クリニックのDXを通じ、1人でも多くの人の心身の健康向上に貢献したい",
+        "publisher": "StartupClass",
+        "quote": "2011年にエムスリー株式会社に転職。史上最年少でコア事業のディビジョンヘッドに就任、150億円超の事業を統括。… 2021年、自由診療領域でのプラットフォームを創出すべく、B4A Technologiesを設立し、代表取締役に就任。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "shuhei-matsubara",
+    "person_en": "Shuhei Matsubara",
+    "person_ja": "松原脩平",
+    "origins": [
+      {
+        "id": "keyence",
+        "period": "2013-2016",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "A1A Inc.",
+        "name_ja": "A1A株式会社",
+        "founded": 2018,
+        "url": "https://a1a.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.antelope.co.jp/interview/detail.html?INTERVIEW=64&PAGE=1",
+        "title": "A1A インタビュー特集第1回",
+        "publisher": "アンテロープ",
+        "quote": "2013年慶應義塾大学法学部政治学科を卒業後、キーエンスに入社。 / 2018年にA1Aを創業し、現職。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shuhei-morofuji",
+    "person_en": "Shuhei Morofuji",
+    "person_ja": "諸藤周平",
+    "origins": [
+      {
+        "id": "keyence",
+        "period": "2000-2001",
+        "role": "new-grad sales (about 1.5 years)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "SMS Co., Ltd.",
+        "name_ja": "株式会社エス・エム・エス",
+        "founded": 2003,
+        "url": "https://www.bm-sms.co.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Prime 2175"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://diamond.jp/articles/-/173380",
+        "title": "大企業でも倒産するから、就職ではなく「起業」を選んだ【諸藤周平さんに聞くVol.1】",
+        "publisher": "Diamond Online",
+        "quote": "高収益企業のノウハウが何かあるのではないかと考え、キーエンスに入りました。"
+      },
+      {
+        "url": "https://the-shashi.com/tse/2175/executives/",
+        "title": "エス・エム・エス 歴史概要",
+        "publisher": "the-shashi.com",
+        "quote": "2003年、諸藤周平氏が東京都町田市で設立し介護・医療の人材紹介と情報サービスを開始。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shuichi-hiraoka",
+    "person_en": "Shuichi Hiraoka",
+    "person_ja": "平岡秀一",
+    "origins": [
+      {
+        "id": "hitachi",
+        "period": "1984-",
+        "role": "Hitachi Seibu Software (now Hitachi Solutions), a Hitachi group company"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Science Arts, Inc.",
+        "name_ja": "株式会社サイエンスアーツ",
+        "founded": 2003,
+        "url": "https://www.sciencearts.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Growth 4412"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E37095/officer?m=平岡秀一",
+        "title": "サイエンスアーツ 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1984年4月 日立西部ソフトウェア㈱(現㈱日立ソリューションズ)入社 … 2003年9月 ㈱シアンス・アール(現㈱サイエンスアーツ)設立代表取締役社長"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "shun-hashimoto",
     "person_en": "Shun Hashimoto",
     "person_ja": "橋本舜",
@@ -3146,6 +5971,80 @@
         "title": "“起業家のDNAを生む場所” 24人のDeNAシンジケーション（後編）",
         "publisher": "FastGrow",
         "quote": "2012年、DeNAに新卒入社。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shun-hatozaki",
+    "person_en": "Shun Hatozaki",
+    "person_ja": "波戸﨑駿",
+    "origins": [
+      {
+        "id": "zigexn",
+        "period": "2013-2018",
+        "role": "new-grad hire; head of job-listings business"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Yoom Inc. (predecessor TimeTechnologies, 2019)",
+        "name_ja": "Yoom株式会社 (前身: 株式会社TimeTechnologies)",
+        "founded": 2022,
+        "url": "https://yoom.co.jp/",
+        "role": "co-founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://overs.zigexn.co.jp/sustainability/10116/",
+        "title": "じげんのアルムナイ｜卒業生3人で立ち上げた起業ストーリー",
+        "publisher": "ZIGExN (OVERS, official)",
+        "quote": "じげんの2013年の新卒で、12年からインターンとして働きはじめ、18年の12月に卒業しています。"
+      },
+      {
+        "url": "https://yoom.co.jp/company",
+        "title": "会社概要",
+        "publisher": "Yoom"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "shun-watanabe",
+    "person_en": "Shun Watanabe",
+    "person_ja": "渡邉俊",
+    "origins": [
+      {
+        "id": "freee",
+        "period": null,
+        "role": "senior managing executive officer (専務執行役員)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "VALANCE Inc.",
+        "name_ja": "VALANCE株式会社",
+        "founded": 2025,
+        "url": "https://valance.co.jp/",
+        "role": "co-founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://note.com/valance_official/n/nddc0e8c3671a",
+        "title": "【創業ストーリー#1】VALANCE CEO 渡邉俊",
+        "publisher": "VALANCE (official note)",
+        "quote": "アクセンチュアから、日本を代表するクラウド会計ソフトのfreeeへ。上場後の黒字化を牽引し、専務執行役員まで務めた人物である。"
+      },
+      {
+        "url": "https://valance.co.jp/company",
+        "title": "Company",
+        "publisher": "VALANCE"
       }
     ],
     "confidence": "high"
@@ -3291,6 +6190,38 @@
     "confidence": "high"
   },
   {
+    "id": "taiga-sawamura",
+    "person_en": "Taiga Sawamura",
+    "person_ja": "澤村帝我",
+    "origins": [
+      {
+        "id": "nomura",
+        "period": null,
+        "role": "new-grad hire"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Emerada",
+        "name_ja": "エメラダ株式会社",
+        "founded": 2016,
+        "url": null,
+        "role": "co-founder & CEO",
+        "category": "fintech",
+        "status": "private (status not verified)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://diamond.jp/articles/-/215248?page=6",
+        "title": "証券会社からの「脱金融」転職が増加、起業する元野村マンの心境",
+        "publisher": "Diamond Online",
+        "quote": "フィンテックベンチャーのエメラダを起業した澤村帝我さん（33歳）も、新卒入社したのは野村證券だった。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "taisei-yoshida",
     "person_en": "Taisei Yoshida",
     "person_ja": "吉田大成",
@@ -3430,6 +6361,108 @@
     "confidence": "high"
   },
   {
+    "id": "takahiro-hayashi",
+    "person_en": "Takahiro Hayashi",
+    "person_ja": "林隆弘",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "1999-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "HEROZ, Inc.",
+        "name_ja": "HEROZ株式会社",
+        "founded": 2009,
+        "url": "https://heroz.co.jp/",
+        "role": "co-founder & co-CEO",
+        "category": "AI",
+        "status": "listed: TSE Standard 4382"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://heroz.co.jp/company/board/",
+        "title": "役員紹介",
+        "publisher": "HEROZ (official)",
+        "quote": "1999年4月日本電気株式会社（NEC）入社"
+      },
+      {
+        "url": "https://heroz.co.jp/company/info/",
+        "title": "会社概要",
+        "publisher": "HEROZ (official)",
+        "quote": "2009年4月"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "takanori-nakamura",
+    "person_en": "Takanori Nakamura",
+    "person_ja": "中村崇則",
+    "origins": [
+      {
+        "id": "ntt",
+        "period": "1996-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Rakus Co., Ltd.",
+        "name_ja": "株式会社ラクス",
+        "founded": 2000,
+        "url": "https://www.rakus.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Prime 3923"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E31878/officer?m=中村崇則",
+        "title": "ラクス 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1996年4月日本電信電話株式会社(現NTT株式会社)入社 … 2000年11月当社設立代表取締役社長(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "takanori-sato",
+    "person_en": "Takanori Sato",
+    "person_ja": "佐藤孝徳",
+    "origins": [
+      {
+        "id": "mitsui-and-co",
+        "period": "2006-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Shippio, Inc.",
+        "name_ja": "株式会社Shippio",
+        "founded": null,
+        "url": "https://shippio.io/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://forbesjapan.com/articles/detail/64242",
+        "title": "国際物流のDXを進めるスタートアップを創業した元三井物産社員の挑戦",
+        "publisher": "Forbes JAPAN",
+        "quote": "Shippioの創業者である佐藤孝徳（40）は、2006年に三井物産に就職。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "takao-ozawa",
     "person_en": "Takao Ozawa",
     "person_ja": "小澤隆生",
@@ -3546,6 +6579,38 @@
     "confidence": "high"
   },
   {
+    "id": "takashi-okutani",
+    "person_en": "Takashi Okutani",
+    "person_ja": "奥谷孝司",
+    "origins": [
+      {
+        "id": "oisix",
+        "period": "2015-",
+        "role": "executive officer / Chief Omni-Channel Officer"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Kokyaku Jikan Inc.",
+        "name_ja": "株式会社顧客時間",
+        "founded": 2018,
+        "url": null,
+        "role": "co-founder & co-CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://jbpress.ismedia.jp/list/jir/follow/author/%E5%A5%A5%E8%B0%B7%20%E5%AD%9D%E5%8F%B8",
+        "title": "奥谷 孝司のプロフィール",
+        "publisher": "JBpress",
+        "quote": "2015年10月よりオイシックス（当時）入社。… 18年9月、大手企業向けDX戦略 & CX構築支援会社の顧客時間を設立し共同CEO取締役に就任。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "takashi-shiraishi",
     "person_en": "Takashi Shiraishi",
     "person_ja": "白石崇",
@@ -3554,6 +6619,11 @@
         "id": "cyberagent",
         "period": "2001-2002",
         "role": "launched the content division"
+      },
+      {
+        "id": "ntt",
+        "period": "1997-",
+        "role": null
       }
     ],
     "companies": [
@@ -3573,6 +6643,44 @@
         "title": "株式会社ライトアップ代表取締役社長 白石崇氏 1/3",
         "publisher": "ウィルズ",
         "quote": "2001年に株式会社サイバーエージェントに入社しコンテンツ部門の立ち上げ責任者を歴任後、2002年にライトアップを設立する。"
+      },
+      {
+        "url": "https://irbank.net/E34018/officer?m=白石崇",
+        "title": "ライトアップ 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1997年4月日本電信電話株式会社(現NTT株式会社)入社 … 2002年4月有限会社ライトアップ(現当社)設立代表取締役(現任)"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "takashi-yanagihara",
+    "person_en": "Takashi Yanagihara",
+    "person_ja": "柳原尚史",
+    "origins": [
+      {
+        "id": "ntt",
+        "period": "2003-",
+        "role": "NTT Communications"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Ridge-i Inc.",
+        "name_ja": "株式会社Ridge-i",
+        "founded": 2016,
+        "url": "https://ridge-i.com/",
+        "role": "founder & CEO",
+        "category": "AI",
+        "status": "listed: TSE Growth 5572"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E38567/officer?m=柳原尚史",
+        "title": "Ridge-i 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2003年4月 NTTコミュニケーションズ株式会社入社 … 2016年7月 当社創設代表取締役社長(現任)"
       }
     ],
     "confidence": "high"
@@ -3649,6 +6757,70 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "takehiko-mizutani",
+    "person_en": "Takehiko Mizutani",
+    "person_ja": "水谷健彦",
+    "origins": [
+      {
+        "id": "link-and-motivation",
+        "period": "2001-",
+        "role": "director from 2008"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "JAM Inc.",
+        "name_ja": "株式会社JAM",
+        "founded": 2013,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/9330/executives/",
+        "title": "揚羽：役員一覧（有価証券報告書をもとに作成）",
+        "publisher": "the-shashi",
+        "quote": "2001年4月株式会社リンクアンドモチベーション入社 / 2008年3月株式会社リンクアンドモチベーション取締役就任 / 2013年5月株式会社JAM設立 代表取締役就任（現任）"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "takenobu-miki",
+    "person_en": "Takenobu Miki",
+    "person_ja": "三木雄信",
+    "origins": [
+      {
+        "id": "softbank",
+        "period": null,
+        "role": "president's office director (社長室長)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Trys Inc. (founded as Tryon)",
+        "name_ja": "トライズ株式会社（旧トライオン）",
+        "founded": 2006,
+        "url": "https://www.toraiz.jp/",
+        "role": "founder & CEO",
+        "category": "edtech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sogyotecho.jp/tryon-miki-interview/",
+        "title": "トライズ 三木雄信｜ソフトバンク元社長室長が孫正義氏から学んだ「起業家に必要な考え方」",
+        "publisher": "創業手帳",
+        "quote": "その後ソフトバンク株式会社へ移り、27歳で同社社長室長に就任する。2006年にトライオン株式会社を設立"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "takenori-kawano",
@@ -3747,6 +6919,151 @@
     "confidence": "high"
   },
   {
+    "id": "takeshi-aida",
+    "person_en": "Takeshi Aida",
+    "person_ja": "會田武史",
+    "origins": [
+      {
+        "id": "mitsubishi-corporation",
+        "period": "2011-2017",
+        "role": "automotive trading, investments"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "RevComm Inc.",
+        "name_ja": "株式会社RevComm",
+        "founded": 2017,
+        "url": "https://www.revcomm.com/",
+        "role": "founder & CEO",
+        "category": "AI",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://startupclass.co.jp/article/2020/01/23/revcomm/",
+        "title": "【CEOインタビューVol.100】 株式会社RevComm 代表取締役CEO 會田武史氏",
+        "publisher": "STARTUP CLASS",
+        "quote": "三菱商事株式会社に入社し、自動車のトレーディング、海外市場での販売/マーケティング施策の企画・立案・実行、クロスボーダーの投資案件・新会社設立…に従事。 / 2017年7月に株式会社RevCommを設立。"
+      },
+      {
+        "url": "https://www.revcomm.com/company/",
+        "title": "会社概要",
+        "publisher": "RevComm",
+        "quote": "2017年7月7日"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "takeshi-saito",
+    "person_en": "Takeshi Saito",
+    "person_ja": "斎藤岳",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": "2007-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Cryptact",
+        "name_ja": "株式会社クリプタクト",
+        "founded": 2018,
+        "url": "https://www.cryptact.com/",
+        "role": "co-founder & co-CEO",
+        "category": "fintech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://bizspa.jp/post-402177/",
+        "title": "東大卒・元ゴールドマン社員が語る、30代で独立したわけ",
+        "publisher": "bizSPA!フレッシュ",
+        "quote": "私は2007年にGSに入社しました。 / クリプタクトは2018年、斎藤さんを含むGSの同僚3人で創業。"
+      },
+      {
+        "url": "https://forbesjapan.com/articles/detail/35378",
+        "title": "ゴールドマン・サックス出身の起業家が「投資特化型SNS」をリリースする理由",
+        "publisher": "Forbes JAPAN",
+        "quote": "アズムデ アミン氏と斎藤 岳氏は、米ゴールドマン・サックス証券で経験を積んだ金融プロフェッショナル"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "takuji-hanaya",
+    "person_en": "Takuji Hanaya",
+    "person_ja": "花矢卓司",
+    "origins": [
+      {
+        "id": "septeni",
+        "period": "1999-",
+        "role": "sales (direct-mail fulfilment)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "DM Solutions Co., Ltd.",
+        "name_ja": "ディーエムソリューションズ株式会社",
+        "founded": 2004,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "adtech",
+        "status": "listed: TSE Standard 6549"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/6549/executives/",
+        "title": "ディーエムソリューションズ：役員一覧（有価証券報告書をもとに作成）",
+        "publisher": "the-shashi",
+        "quote": "1999年9月株式会社セプテーニ入社 / 2004年9月同社設立 代表取締役社長就任（現任）"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "takumi-shimizu",
+    "person_en": "Takumi Shimizu",
+    "person_ja": "清水巧",
+    "origins": [
+      {
+        "id": "sansan",
+        "period": "2013",
+        "role": "new-grad hire (left after ~7 months)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "WILLOF PARTNER, Inc. (founded as Combinator, then Refcome)",
+        "name_ja": "株式会社ウィルオブ・パートナー (旧リフカム、創業時Combinator)",
+        "founded": 2014,
+        "url": "https://willof-partner.co.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "acquired: WILL GROUP (via WILLOF WORK), 2024"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://shachomeikan.jp/industry_article/4029",
+        "title": "株式会社ウィルオブ・パートナー 代表取締役社長 清水 巧",
+        "publisher": "社長名鑑",
+        "quote": "起業の成功率を上げるために1度は就職しようと、DX推進事業を手がけるSansan株式会社へ入社しました。"
+      },
+      {
+        "url": "https://willgroup.co.jp/profile/news/2025/03/21/5096/",
+        "title": "連結子会社（孫会社）の商号変更および本社移転に関するお知らせ",
+        "publisher": "WILL GROUP"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "takuya-oikawa",
     "person_en": "Takuya Oikawa",
     "person_ja": "及川卓也",
@@ -3777,6 +7094,102 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "tetsuro-koda",
+    "person_en": "Tetsuro Koda",
+    "person_ja": "香田哲朗",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "2009-2010",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Akatsuki Inc.",
+        "name_ja": "株式会社アカツキ",
+        "founded": 2010,
+        "url": "https://aktsk.jp/",
+        "role": "co-founder (first CEO)",
+        "category": "gaming",
+        "status": "listed: TSE 3932"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3932/executives/",
+        "title": "アカツキ 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "2009年6月アクセンチュア株式会社入社 / 2010年6月同社創業 代表取締役社長就任"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "tetsuro-yoshimatsu",
+    "person_en": "Tetsuro Yoshimatsu",
+    "person_ja": "吉松徹郎",
+    "origins": [
+      {
+        "id": "accenture-japan",
+        "period": "1996-",
+        "role": "consultant (Andersen Consulting)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "istyle Inc.",
+        "name_ja": "株式会社アイスタイル",
+        "founded": 1999,
+        "url": "https://www.istyle.co.jp/",
+        "role": "co-founder & CEO",
+        "category": "media",
+        "status": "listed: TSE Prime 3660"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/3660/executives/",
+        "title": "アイスタイル 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1996年4月アンダーセンコンサルティング（現アクセンチュア株式会社） 入社 / 1999年7月同社設立 代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "tetsushi-hisada",
+    "person_en": "Tetsushi Hisada",
+    "person_ja": "久田哲史",
+    "origins": [
+      {
+        "id": "speee",
+        "period": "2007-",
+        "role": "founder & CEO (2007-2011), then director/founder"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Datachain, Inc.",
+        "name_ja": "株式会社Datachain",
+        "founded": 2018,
+        "url": "https://www.datachain.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "private (subsidiary of Speee)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://speee.jp/news/1236",
+        "title": "ブロックチェーン領域の新事業を行う「株式会社Datachain」を設立",
+        "publisher": "Speee",
+        "quote": "株式会社DatachainはSpeee創業者の久田 哲史が代表を務め"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "tetsuya-ebata",
@@ -3843,6 +7256,53 @@
     "confidence": "medium"
   },
   {
+    "id": "tetsuya-mizuguchi",
+    "person_en": "Tetsuya Mizuguchi",
+    "person_ja": "水口哲也",
+    "origins": [
+      {
+        "id": "sega",
+        "period": "-2003",
+        "role": "producer (Sega Rally, Space Channel 5, Rez)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Q Entertainment",
+        "name_ja": "キューエンタテインメント株式会社",
+        "founded": null,
+        "url": null,
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "private (status unverified)"
+      },
+      {
+        "name_en": "Enhance",
+        "name_ja": "Enhance, Inc.",
+        "founded": 2014,
+        "url": "https://enhance-experience.com/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.4gamer.net/games/999/G999905/20171124033/",
+        "title": "「黒川塾 五十五（55）」聴講レポート",
+        "publisher": "4Gamer.net",
+        "quote": "セガから独立した2003年頃の話から始まった"
+      },
+      {
+        "url": "https://enhance-experience.com/about/",
+        "title": "About",
+        "publisher": "Enhance",
+        "quote": "Established in the US in October 2014."
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "tetsuya-sugimoto",
     "person_en": "Tetsuya Sugimoto",
     "person_ja": "杉本哲哉",
@@ -3875,6 +7335,38 @@
     "confidence": "high"
   },
   {
+    "id": "tetsuya-takahashi",
+    "person_en": "Tetsuya Takahashi",
+    "person_ja": "高橋哲哉",
+    "origins": [
+      {
+        "id": "square",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Monolith Soft",
+        "name_ja": "株式会社モノリスソフト",
+        "founded": 1999,
+        "url": "https://www.monolithsoft.co.jp/",
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "acquired by Nintendo (2007; 100% owned)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.monolithsoft.co.jp/company/",
+        "title": "モノリスソフト 会社概要",
+        "publisher": "Monolith Soft",
+        "quote": "日本ファルコム株式会社、株式会社スクウェア（現 株式会社スクウェア・エニックス）を経て、1999年の株式会社モノリスソフト設立に参加。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "tomoaki-kudo",
     "person_en": "Tomoaki Kudo",
     "person_ja": "工藤智昭",
@@ -3902,6 +7394,44 @@
         "title": "ジーニー 役員一覧",
         "publisher": "securities report (via the-shashi.com)",
         "quote": "2006年4月㈱リクルート(現 ㈱リクルートホールディングス)入社 / 2010年4月同社設立 代表取締役社長"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "tomohiro-takahashi",
+    "person_en": "Tomohiro Takahashi",
+    "person_ja": "髙橋知裕",
+    "origins": [
+      {
+        "id": "nec",
+        "period": "1999-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "HEROZ, Inc.",
+        "name_ja": "HEROZ株式会社",
+        "founded": 2009,
+        "url": "https://heroz.co.jp/",
+        "role": "co-founder & co-CEO",
+        "category": "AI",
+        "status": "listed: TSE Standard 4382"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://heroz.co.jp/company/board/",
+        "title": "役員紹介",
+        "publisher": "HEROZ (official)",
+        "quote": "1999年4月日本電気株式会社（NEC）入社"
+      },
+      {
+        "url": "https://heroz.co.jp/company/info/",
+        "title": "会社概要",
+        "publisher": "HEROZ (official)",
+        "quote": "2009年4月"
       }
     ],
     "confidence": "high"
@@ -4152,6 +7682,44 @@
     "confidence": "high"
   },
   {
+    "id": "toshihiro-nagoshi",
+    "person_en": "Toshihiro Nagoshi",
+    "person_ja": "名越稔洋",
+    "origins": [
+      {
+        "id": "sega",
+        "period": "-2021",
+        "role": "head of Ryu Ga Gotoku Studio"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Nagoshi Studio",
+        "name_ja": "名越スタジオ",
+        "founded": 2021,
+        "url": null,
+        "role": "founder",
+        "category": "gaming",
+        "status": "closed (dissolved Oct 31, 2026; was NetEase Games subsidiary)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kotaku.com/yakuza-creator-confirms-hes-leaving-sega-former-series-1847824165",
+        "title": "Yakuza Creator Confirms He's Leaving Sega",
+        "publisher": "Kotaku",
+        "quote": "As I depart from SEGA, I'm also leaving my position as the head of Ryu Ga Gotoku Studio."
+      },
+      {
+        "url": "https://www.gematsu.com/2026/11/nagoshi-studio-shuts-down",
+        "title": "Nagoshi Studio shuts down",
+        "publisher": "Gematsu",
+        "quote": "founded in November 2021 under NetEase Games"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "tsuyoshi-matsuoka",
     "person_en": "Tsuyoshi Matsuoka",
     "person_ja": "松岡剛志",
@@ -4253,6 +7821,49 @@
     "confidence": "medium"
   },
   {
+    "id": "yasuhiro-suzuki",
+    "person_en": "Yasuhiro Suzuki",
+    "person_ja": "鈴木康弘",
+    "origins": [
+      {
+        "id": "fujitsu",
+        "period": "1987-1996",
+        "role": "systems engineer"
+      },
+      {
+        "id": "softbank",
+        "period": "1996-",
+        "role": "sales director, new business executive, president of e-Shopping Books"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Digital Shift Wave Inc.",
+        "name_ja": "株式会社デジタルシフトウェーブ",
+        "founded": 2017,
+        "url": "https://digitalshiftwave.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://digitalshiftwave.co.jp/companyprofile/",
+        "title": "会社概要",
+        "publisher": "Digital Shift Wave (official)",
+        "quote": "富士通 / SIベンダー / システムを つくる … ソフトバンク / インターネット企業 / 会社を つくる / 営業部長、新規事業担当役員、イーショッピングブックス社長"
+      },
+      {
+        "url": "https://www.digitalshiftwave.co.jp/",
+        "title": "Digital Shift Wave (official)",
+        "publisher": "Digital Shift Wave",
+        "quote": "2017年3月"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "yasuhiro-yano",
     "person_en": "Yasuhiro Yano",
     "person_ja": "彌野泰弘",
@@ -4317,6 +7928,38 @@
     "confidence": "high"
   },
   {
+    "id": "yasuyuki-honne",
+    "person_en": "Yasuyuki Honne",
+    "person_ja": "本根康之",
+    "origins": [
+      {
+        "id": "square",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Monolith Soft",
+        "name_ja": "株式会社モノリスソフト",
+        "founded": 1999,
+        "url": "https://www.monolithsoft.co.jp/",
+        "role": "co-founder",
+        "category": "gaming",
+        "status": "acquired by Nintendo (2007; 100% owned)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.monolithsoft.co.jp/company/",
+        "title": "モノリスソフト 会社概要",
+        "publisher": "Monolith Soft",
+        "quote": "株式会社スクウェア（現 株式会社スクウェア・エニックス）を経て、1999年の株式会社モノリスソフト設立に参加。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "yoichi-aso",
     "person_en": "Yoichi Aso",
     "person_ja": "麻生要一",
@@ -4344,6 +7987,70 @@
         "title": "プロフィール — 麻生要一",
         "publisher": "Yoichi Aso (personal site)",
         "quote": "2006 リクルートへ新卒入社"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yoichiro-shiba",
+    "person_en": "Yoichiro Shiba",
+    "person_ja": "芝陽一郎",
+    "origins": [
+      {
+        "id": "softbank",
+        "period": "1999-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "i3DESIGN Co., Ltd.",
+        "name_ja": "株式会社アイスリーデザイン",
+        "founded": 2006,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.onecareer.jp/articles/2877",
+        "title": "元ソフトバンク最年少役員がベンチャー経営に込めた野心",
+        "publisher": "ONE CAREER",
+        "quote": "私がソフトバンクに入社したのは28歳の時でした。…2006年にアイスリーデザインを創業。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "yoshiaki-sakito",
+    "person_en": "Yoshiaki Sakito",
+    "person_ja": "前刀禎明",
+    "origins": [
+      {
+        "id": "sony",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "REALDEAR Inc.",
+        "name_ja": "株式会社リアルディア",
+        "founded": 2007,
+        "url": "https://realdear.com/",
+        "role": "founder & CEO",
+        "category": "edtech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://realdear.com/about/",
+        "title": "About | REALDEAR",
+        "publisher": "REALDEAR (official)",
+        "quote": "ソニー、ベイン・アンド・カンパニー、ウォルト・ディズニー、AOLなどを経て、アップル 米国本社副社長 兼 日本法人代表取締役に就任。"
       }
     ],
     "confidence": "high"
@@ -4379,6 +8086,38 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "yoshihiro-hosaka",
+    "person_en": "Yoshihiro Hosaka",
+    "person_ja": "保坂嘉弘",
+    "origins": [
+      {
+        "id": "enix",
+        "period": "1984-2001",
+        "role": "director, head of publishing division"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Mag Garden",
+        "name_ja": "株式会社マッグガーデン",
+        "founded": 2001,
+        "url": "https://www.mag-garden.co.jp/",
+        "role": "founder; chairman",
+        "category": "media",
+        "status": "acquired: subsidiary of IG Port (TSE Standard 3791)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.mag-garden.co.jp/company/",
+        "title": "マッグガーデン 会社概要",
+        "publisher": "Mag Garden",
+        "quote": "1984年、株式会社エニックス入社。 / 2001年、エニックス取締役出版事業部長を退任。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "yoshihiro-nakahashi",
@@ -4467,6 +8206,11 @@
         "id": "sony-communication-network",
         "period": "1999-2000",
         "role": null
+      },
+      {
+        "id": "sony",
+        "period": "1999-2000",
+        "role": "So-net (Sony Communication Network)"
       }
     ],
     "companies": [
@@ -4487,6 +8231,15 @@
         "role": "founder & CEO",
         "category": "gaming",
         "status": "listed: TSE Prime 3632"
+      },
+      {
+        "name_en": "GREE, Inc.",
+        "name_ja": "グリー株式会社",
+        "founded": 2004,
+        "url": "https://corp.gree.net/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "listed: TSE Prime 3632"
       }
     ],
     "sources": [
@@ -4501,6 +8254,133 @@
         "title": "楽天出身者、急拡大期の熱量と企画力",
         "publisher": "日本経済新聞",
         "quote": "00年に入社して04年にグリーを創業した田中良和社長"
+      },
+      {
+        "url": "https://irbank.net/E22012/officer?m=田中良和",
+        "title": "グリーHD 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1999年4月ソニーコミュニケーションネットワーク株式会社(現:ソニーネットワークコミュニケーションズ株式会社)入社"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yoshiki-okamoto",
+    "person_en": "Yoshiki Okamoto",
+    "person_ja": "岡本吉起",
+    "origins": [
+      {
+        "id": "capcom",
+        "period": "-2003",
+        "role": "producer; senior managing director"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Game Republic",
+        "name_ja": "株式会社ゲームリパブリック",
+        "founded": 2003,
+        "url": null,
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "closed (effectively ceased operations 2011)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://automaton-media.com/articles/interviewsjp/20180330-65110/",
+        "title": "ヒットタイトルを数多く生み出した、岡本吉起インタビュー",
+        "publisher": "AUTOMATON",
+        "quote": "2003年にカプコンを退社し、ゲームリパブリックを設立"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yoshinori-fukushima",
+    "person_en": "Yoshinori Fukushima",
+    "person_ja": "福島良典",
+    "origins": [
+      {
+        "id": "gunosy",
+        "period": "2012-2019",
+        "role": "co-founder & CEO, later director"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "LayerX Inc.",
+        "name_ja": "株式会社LayerX",
+        "founded": 2018,
+        "url": "https://layerx.co.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://pages.layerx.co.jp/cbed9909e2134ca2b56988b5f093fdd4",
+        "title": "福島 良典 / Yoshinori Fukushima",
+        "publisher": "LayerX",
+        "quote": "大学院在学中にニュースアプリGunosyをつくり、そもまま起業。…2社目のLayerXに挑戦中。"
+      },
+      {
+        "url": "https://open-keieisha-db.com/executives/fukushima-yoshinori",
+        "title": "福島 良典の経歴",
+        "publisher": "経営者DB"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yoshitaka-kitao",
+    "person_en": "Yoshitaka Kitao",
+    "person_ja": "北尾吉孝",
+    "origins": [
+      {
+        "id": "nomura",
+        "period": "1974-",
+        "role": null
+      },
+      {
+        "id": "softbank",
+        "period": "1995-",
+        "role": "executive director (常務取締役)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "SBI Holdings (founded as SoftBank Investment)",
+        "name_ja": "SBIホールディングス（旧ソフトバンク・インベストメント）",
+        "founded": 1999,
+        "url": "https://www.sbigroup.co.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "listed: TSE Prime 8473"
+      },
+      {
+        "name_en": "SBI Holdings, Inc. (founded as SoftBank Investment)",
+        "name_ja": "SBIホールディングス株式会社（旧ソフトバンク・インベストメント）",
+        "founded": 1999,
+        "url": "https://www.sbigroup.co.jp/",
+        "role": "founding president",
+        "category": "fintech",
+        "status": "listed: TSE Prime 8473"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://the-shashi.com/tse/8473/executives/",
+        "title": "SBIホールディングス 役員一覧（有報ベース）",
+        "publisher": "the-shashi.com",
+        "quote": "1974年4月野村證券株式会社入社"
+      },
+      {
+        "url": "https://irbank.net/E05159/officer?m=北尾吉孝",
+        "title": "SBIホールディングス 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1995年6月 ソフトバンク株式会社(現ソフトバンクグループ株式会社)常務取締役 … 1999年7月 当社代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -4607,6 +8487,12 @@
         "title": "トップインタビュー（株式会社マネーフォワード 代表取締役社長 CEO 辻 庸介）",
         "publisher": "理系ナビ",
         "quote": "2001年京都大学農学部を卒業し、ソニー株式会社に入社。2004年マネックス証券に出向（その後転籍）。"
+      },
+      {
+        "url": "https://irbank.net/E33390/officer?m=辻庸介",
+        "title": "マネーフォワード 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "2001年4月 ソニー株式会社(現ソニーグループ株式会社)入社"
       }
     ],
     "confidence": "high"
@@ -4716,6 +8602,11 @@
         "id": "cyberagent",
         "period": "1999-",
         "role": null
+      },
+      {
+        "id": "softbank",
+        "period": "1995-",
+        "role": null
       }
     ],
     "companies": [
@@ -4735,9 +8626,53 @@
         "title": "役員紹介｜会社案内｜株式会社モバイルファクトリー",
         "publisher": "モバイルファクトリー",
         "quote": "1999年7月 | 株式会社サイバーエージェント入社"
+      },
+      {
+        "url": "https://irbank.net/E31331/officer?m=宮嶌裕二",
+        "title": "モバイルファクトリー 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1995年4月 ソフトバンク株式会社(現ソフトバンクグループ株式会社)入社 … 2001年10月 有限会社モバイルファクトリー設立"
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "yuji-naka",
+    "person_en": "Yuji Naka",
+    "person_ja": "中裕司",
+    "origins": [
+      {
+        "id": "sega",
+        "period": null,
+        "role": "programmer (Sonic the Hedgehog); head of Sonic Team"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Prope",
+        "name_ja": "株式会社プロペ",
+        "founded": 2006,
+        "url": "https://www.prope.jp/",
+        "role": "founder & president",
+        "category": "gaming",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.escapistmagazine.com/news/view/119722-Sonic-Creator-Left-Sega-to-Avoid-Making-More-Sonic-Games",
+        "title": "Sonic Creator Left Sega to Avoid Making More Sonic Games",
+        "publisher": "The Escapist",
+        "quote": "One of the reasons I left Sega was, if I stayed there, I would have had to just make Sonic games"
+      },
+      {
+        "url": "https://www.prope.jp/corp.html",
+        "title": "プロペ 会社概要",
+        "publisher": "Prope",
+        "quote": "代表取締役社長 中 裕司 / 設立 平成18年5月23日"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "yuka-iwasaki",
@@ -4767,6 +8702,38 @@
         "title": "会社概要",
         "publisher": "YOUTRUST",
         "quote": "大阪大学理学部卒業後、株式会社ディー・エヌ・エーに新卒入社。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yuki-aoyama",
+    "person_en": "Yuki Aoyama",
+    "person_ja": "青山裕紀",
+    "origins": [
+      {
+        "id": "keyence",
+        "period": "2005-",
+        "role": "sales, North America business development"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Splink, Inc.",
+        "name_ja": "株式会社Splink",
+        "founded": 2017,
+        "url": "https://www.splinkns.com/",
+        "role": "founder & CEO",
+        "category": "healthcare",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.jafco.co.jp/andjafco-post/2021-12-02-000177/",
+        "title": "ブレインヘルスケアを当たり前の社会に",
+        "publisher": "JAFCO",
+        "quote": "2005年に慶應義塾大学法学部を卒業後、株式会社キーエンス入社。 / 2017年1月に株式会社Splinkを設立、代表取締役に就任。"
       }
     ],
     "confidence": "high"
@@ -4872,6 +8839,70 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "yuki-takushi",
+    "person_en": "Yuki Takushi",
+    "person_ja": "澤岻優紀",
+    "origins": [
+      {
+        "id": "nomura",
+        "period": "2012-",
+        "role": "investment banking"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "OLTA",
+        "name_ja": "OLTA株式会社",
+        "founded": null,
+        "url": "https://www.olta.co.jp/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://wedge.ismedia.jp/articles/-/16997",
+        "title": "野村證券を卒業し、新しい金融サービスを作った男",
+        "publisher": "Wedge ONLINE",
+        "quote": "1987年生まれの澤岻さん、神戸大学経営学部を卒業して野村證券に入社（2012年4月）。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "yusei-yoshida",
+    "person_en": "Yusei Yoshida",
+    "person_ja": "吉田融正",
+    "origins": [
+      {
+        "id": "ibm-japan",
+        "period": "1983-",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Bridge International Group",
+        "name_ja": "ブリッジインターナショナルグループ株式会社",
+        "founded": 2002,
+        "url": "https://www.bridge-g.com/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Growth 7039"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E34331/officer?m=吉田融正",
+        "title": "ブリッジインターナショナルグループ 役員の略歴",
+        "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
+        "quote": "1983年4月 日本アイ・ビー・エム株式会社入社 … 2002年1月 ブリッジインターナショナル株式会社設立代表取締役社長(現当社)"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "yushiro-kato",
@@ -5194,6 +9225,38 @@
     "confidence": "medium"
   },
   {
+    "id": "yutaka-ito",
+    "person_en": "Yutaka Ito",
+    "person_ja": "伊藤豊",
+    "origins": [
+      {
+        "id": "ibm-japan",
+        "period": "2000-2005",
+        "role": "systems engineer, product manager, marketing"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Slogan Inc.",
+        "name_ja": "スローガン株式会社",
+        "founded": 2005,
+        "url": "https://www.slogan.jp/",
+        "role": "founder",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 9253"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.goodfind.jp/articles/1460",
+        "title": "【Salesforce出身投資家×IBM出身起業家】",
+        "publisher": "Goodfind (Slogan's own media)",
+        "quote": "東京大学卒業後、2000年に日本IBMに入社。…2005年にスローガン株式会社を設立し、"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "yuto-suzuki",
     "person_en": "Yuto Suzuki",
     "person_ja": "鈴木裕斗",
@@ -5226,6 +9289,113 @@
         "title": "会社概要",
         "publisher": "overflow",
         "quote": "株式会社サイバーエージェントで広告営業、Ameba 管轄責任者を経験。スタートアップのCOOとして株式会社ディー・エヌ・エーへのM&Aを経験し、子会社代表とDeNA広告ビジネス部長を兼任。2017年6月に株式会社overflowを創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yuya-murao",
+    "person_en": "Yuya Murao",
+    "person_ja": "村尾祐弥",
+    "origins": [
+      {
+        "id": "freee",
+        "period": "2015-",
+        "role": "VP of Sales (執行役員 営業統括 兼 パートナー事業本部長)"
+      },
+      {
+        "id": "google-japan",
+        "period": null,
+        "role": "head of sales (営業統括部長)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Magic Moment, Inc.",
+        "name_ja": "株式会社Magic Moment",
+        "founded": 2017,
+        "url": "https://www.magicmoment.jp/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://prtimes.com/main/html/rd/p/000000010.000072978.html",
+        "title": "Magic Moment、「EY Innovative Startup 2022」を受賞",
+        "publisher": "Magic Moment (PR TIMES)",
+        "quote": "2015年にfreeeに参画し、1カ月でインサイドセールス組織の成果を倍にし、設立後初となる予算達成に導く。"
+      },
+      {
+        "url": "https://diamond.jp/articles/-/334559",
+        "title": "Googleやfreeeで培ったノウハウ詰めた「営業参謀SaaS」、開発元が6.6億円調達",
+        "publisher": "Diamond",
+        "quote": "村尾氏はGoogle在職時に営業統括部長を務め、その後ジョインしたfreeeでも執行役員営業統括兼パートナー事業本部長として事業拡大を支えた。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yuya-takada",
+    "person_en": "Yuya Takada",
+    "person_ja": "高田優哉",
+    "origins": [
+      {
+        "id": "bcg-japan",
+        "period": "2014-",
+        "role": "healthcare strategy consulting"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Commune Inc.",
+        "name_ja": "コミューン株式会社",
+        "founded": 2018,
+        "url": "https://commmune.jp/",
+        "role": "co-founder & CEO",
+        "category": "SaaS",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://gaishishukatsu.com/archives/149731",
+        "title": "BCGの米西海岸赴任で見つけた、起業のタネと共同創業者～戦コン出身起業家図鑑（4）",
+        "publisher": "外資就活ドットコム",
+        "quote": "2014年4月BCGに入社し、東京、ロサンゼルス、上海オフィスで主にヘルスケア関連の戦略コンサルティング業務に従事。2018年にコミューン株式会社を共同創業。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "yuzo-kano",
+    "person_en": "Yuzo Kano",
+    "person_ja": "加納裕三",
+    "origins": [
+      {
+        "id": "goldman-sachs-japan",
+        "period": null,
+        "role": "engineer (payment systems), later trader"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "bitFlyer",
+        "name_ja": "株式会社bitFlyer",
+        "founded": 2014,
+        "url": "https://bitflyer.com/",
+        "role": "co-founder & CEO",
+        "category": "fintech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sogyotecho.jp/bitflyer/",
+        "title": "“仮想通貨業界のルール”を創った起業家 bitFlyer代表加納氏インタビュー",
+        "publisher": "起業手帖",
+        "quote": "ゴールドマン・サックス証券に入社し、エンジニアとして自社決済システムの開発に従事。 / 2010年にビットコインを知って2014年に起業したのですが"
       }
     ],
     "confidence": "high"
