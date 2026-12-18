@@ -1,0 +1,76 @@
+{
+  "recruit": {
+    "commons": "Recruit Holdings logo.svg"
+  },
+  "rakuten": {
+    "commons": "Rakuten Global Brand Logo.svg"
+  },
+  "mixi": {
+    "commons": "Mixi logo.svg"
+  },
+  "line": {
+    "commons": "LINE logo.svg"
+  },
+  "mercari": {
+    "commons": "Mercari logo.svg"
+  },
+  "sansan": {
+    "commons": "Sansan logo.svg"
+  },
+  "yahoo-japan": {
+    "commons": "Yahoo Japan Logo.svg"
+  },
+  "gree": {
+    "commons": "GREE logo.svg"
+  },
+  "dena": {
+    "commons": "DeNA Co logo.svg"
+  },
+  "mckinsey-japan": {
+    "commons": "McKinsey and Company Logo 1.svg"
+  },
+  "google-japan": {
+    "commons": "Google \"G\" logo.svg"
+  },
+  "freee": {
+    "commons": "Freee logo.png"
+  },
+  "all-about-founded-as-recruit-about-com-japan": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "exawizards-founded-as-exaintelligence": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "rector": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "welby": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "lifull-formerly-next": {
+    "commons": "LIFULL LOGO.svg"
+  },
+  "livedoor": {
+    "url": "https://www.livedoor.com/img/logo/ld_pc.png"
+  },
+  "donuts": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "ms-japan": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "quipper": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  },
+  "trenders": {
+    "skip": true,
+    "why": "site image is not the company mark"
+  }
+}
