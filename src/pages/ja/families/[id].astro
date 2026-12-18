@@ -1,0 +1,8 @@
+---
+import V from '../../../views/Family.astro';
+import { families } from '../../../lib/data';
+export const getStaticPaths = () => families.map((family) => ({ params: { id: family.id }, props: { family } }));
+const { family } = Astro.props;
+---
+
+<V lang="ja" family={family} />

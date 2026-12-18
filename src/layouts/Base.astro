@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import { href, t, AS_OF, REPO, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** site-relative path of this page without the language prefix, e.g. "families/recruit/" */
+  path: string;
+  title?: string;
+  description?: string;
+}
+const { lang, path, title, description } = Astro.props;
+const other: Lang = lang === 'en' ? 'ja' : 'en';
+const fullTitle = title ? `${title} | mafia-jp` : `mafia-jp | ${t(lang, 'tagline')}`;
+const desc = description ?? t(lang, 'home_deck');
+const canonical = new URL(href(lang, path), Astro.site).href;
+const nav = [
+  ['', 'nav_ledger'],
+  ['lineage/', 'nav_lineage'],
+  ['timeline/', 'nav_timeline'],
+  ['roster/', 'nav_roster'],
+  ['about/', 'nav_about'],
+] as const;
+const current = (p: string) => (p === '' ? path === '' : path.startsWith(p));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), Astro.site).href} />
+    <link rel="alternate" hreflang="ja" href={new URL(href('ja', path), Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site).href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">{lang === 'ja' ? '本文へ' : 'Skip to content'}</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="mark" href={href(lang)} aria-label="mafia-jp">
+          <span class="mark-name">mafia-jp</span>
+          <span class="mark-sub">{t(lang, 'tagline')}</span>
+        </a>
+        <nav aria-label={lang === 'ja' ? 'サイト内' : 'Site'}>
+          <ul>
+            {
+              nav.map(([p, k]) => (
+                <li>
+                  <a href={href(lang, p)} aria-current={current(p) ? 'page' : undefined}>
+                    {t(lang, k)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <a class="lang-tab" href={href(other, path)} hreflang={other} lang={other}>{t(lang, 'lang_other')}</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>{t(lang, 'footer_note')}</p>
+        <p class="pencil">
+          {t(lang, 'as_of')} <span class="num">{AS_OF}</span>.
+          <a href={`${REPO}/issues/new`}>{t(lang, 'correction')}</a>.
+          <a href={REPO}>GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    background: var(--sheet);
+    padding: 8px 12px;
+    z-index: 10;
+  }
+  .masthead {
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--paper);
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px 28px;
+    padding-block: 14px;
+  }
+  .mark {
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    line-height: 1.1;
+  }
+  .mark-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: 0.01em;
+  }
+  .mark-sub {
+    font-size: 0.8rem;
+    color: var(--pencil);
+  }
+  nav ul {
+    display: flex;
+    gap: 4px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding-block: 10px;
+    display: inline-block;
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  /* a carbon interleaf tab, not a pill */
+  .lang-tab {
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    border-bottom: 0;
+    padding: 10px 14px 12px;
+    margin-bottom: -15px;
+    background: var(--sheet);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .lang-tab:hover {
+    background: var(--manila);
+  }
+  @media (max-width: 760px) {
+    .bar {
+      grid-template-columns: 1fr auto;
+    }
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .lang-tab {
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+  }
+  .foot {
+    border-top: 1px solid var(--rule-strong);
+    margin-top: 6rem;
+    padding-block: 2rem 3rem;
+    font-size: 0.9rem;
+  }
+</style>

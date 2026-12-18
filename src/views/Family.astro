@@ -1,0 +1,337 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Stamp from '../components/Stamp.astro';
+import { href, t, nameOf, personOf, type Lang } from '../i18n';
+import {
+  type Family,
+  membersOf,
+  chartLetter,
+  codeOf,
+  fileNo,
+  outcomeOf,
+  companyId,
+  companyAsFamily,
+  familyById,
+  ranking,
+  statusDetail,
+} from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  family: Family;
+}
+const { lang, family } = Astro.props;
+const ms = membersOf(family.id);
+const rank = ranking.find((r) => r.family.id === family.id)!;
+
+// one plate per (member, company that came after this family)
+type PlateT = { m: (typeof ms)[number]; c: (typeof ms)[number]['companies'][number] };
+const plates: PlateT[] = ms.flatMap((m) => m.companies.map((c) => ({ m, c })));
+const eraOf = (y: number | null) => (y == null ? 0 : y < 2000 ? 1990 : Math.floor(y / 10) * 10);
+const eras = [...new Set(plates.map((p) => eraOf(p.c.founded)))].sort((a, b) => a - b);
+const eraLabel = (e: number) =>
+  e === 0 ? (lang === 'ja' ? '年不明' : 'Year unknown') : e === 1990 ? (lang === 'ja' ? '〜1999年' : 'Up to 1999') : lang === 'ja' ? `${e}年代` : `${e}s`;
+const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en} family`;
+---
+
+<Base
+  lang={lang}
+  path={`families/${family.id}/`}
+  title={title}
+  description={lang === 'ja'
+    ? `${family.name_ja}出身の創業者${ms.length}人と、その会社。`
+    : `${ms.length} founders who came out of ${family.name_en}, and what they built.`}
+>
+  <section class="wrap head">
+    <p class="file num">
+      {t(lang, 'chart_of')} {chartLetter.get(family.id)} / {codeOf(family.id)}
+    </p>
+    <h1>{title}</h1>
+    <p class="pencil">
+      {ms.length}
+      {t(lang, 'members_n')}.
+      {lang === 'ja' ? `うち上場${rank.listed}社、買収${rank.acquired}社。` : `${rank.listed} listed, ${rank.acquired} acquired.`}
+    </p>
+  </section>
+
+  <section class="wrap chart-wrap" aria-label={lang === 'ja' ? '一家の相関図' : 'Family chart'}>
+    <div class="chart">
+      <div class="boss">
+        <Logo id={family.id} name={family.name_en} size={72} />
+        <div>
+          <p class="boss-name">{nameOf(lang, family)}</p>
+          <p class="typed">
+            {t(lang, 'founded_by')} <span class="num">{family.founded}</span>
+            {family.founder_en && (
+              <>
+                {', '}
+                {lang === 'ja' ? family.founder_ja : family.founder_en}
+              </>
+            )}
+          </p>
+          <p class="typed pencil">{statusDetail(lang, family.status)}</p>
+        </div>
+      </div>
+      <div class="trunk" aria-hidden="true"></div>
+      {
+        eras.map((e) => (
+          <section class="era" aria-labelledby={`era-${e}`}>
+            <h2 class="era-label" id={`era-${e}`}>
+              {eraLabel(e)}
+            </h2>
+            <ul class="plates">
+              {plates
+                .filter((p) => eraOf(p.c.founded) === e)
+                .map(({ m, c }) => {
+                  const fam2 = companyAsFamily(c);
+                  const others = m.origins.filter((o) => o.id !== family.id && familyById.has(o.id));
+                  return (
+                    <li class="plate">
+                      <a class="plate-link" href={href(lang, `people/${m.id}/`)}>
+                        <span class="plate-top">
+                          <Logo id={companyId(c)} name={c.name_en} size={40} />
+                          <span class="co">{nameOf(lang, c)}</span>
+                        </span>
+                        <span class="person">{personOf(lang, m)}</span>
+                        <span class="meta num">
+                          {c.founded ?? '----'} / {fileNo(m)}
+                        </span>
+                      </a>
+                      <span class="stamp-slot">
+                        <Stamp lang={lang} outcome={outcomeOf(c.status)} seed={fileNo(m) + c.name_en} size="s" />
+                      </span>
+                      {others.length > 0 && (
+                        <span class="also">
+                          {t(lang, 'also_in')}:{' '}
+                          {others.map((o, i) => (
+                            <>
+                              {i > 0 && ', '}
+                              <a href={href(lang, `families/${o.id}/`)}>{nameOf(lang, familyById.get(o.id)!)}</a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                      {fam2 && fam2.id !== family.id && (
+                        <a class="gen2" href={href(lang, `families/${fam2.id}/`)}>
+                          {t(lang, 'second_gen')}: {t(lang, 'chart_of')} {chartLetter.get(fam2.id)}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+    <aside class="key" aria-labelledby="key-h">
+      <h2 id="key-h">{t(lang, 'key_title')}</h2>
+      <ul>
+        {
+          (['listed', 'acquired', 'private', 'closed'] as const).map((o) => (
+            <li>
+              <Stamp lang={lang} outcome={o} seed={o} size="s" />
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </section>
+
+  <section class="wrap" aria-labelledby="sources-h">
+    <div class="exhibit">
+      <h2 id="sources-h">{lang === 'ja' ? `${family.name_ja}について` : `About ${family.name_en}`}</h2>
+    </div>
+    <ul class="src">
+      <li><a href={family.url}>{family.url}</a></li>
+      {family.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: 3rem;
+  }
+  .file {
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+  }
+  .chart-wrap {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+  .chart {
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    padding: clamp(16px, 3vw, 40px);
+    /* the fold of a fold-out exhibit */
+    background-image: linear-gradient(90deg, transparent calc(50% - 1px), rgb(0 0 0 / 0.05) 50%, transparent calc(50% + 6px));
+  }
+  .boss {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    width: fit-content;
+    margin-inline: auto;
+    border: 2px solid var(--rule-strong);
+    outline: 1px solid var(--rule-strong);
+    outline-offset: 3px;
+    padding: 14px 22px;
+    background: var(--paper);
+  }
+  .boss p {
+    margin: 0;
+  }
+  .boss-name {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .typed {
+    font-size: 0.9rem;
+  }
+  .trunk {
+    width: 2px;
+    height: 36px;
+    background: var(--rule-strong);
+    margin-inline: auto;
+  }
+  .era {
+    border-top: 2px solid var(--rule-strong);
+    position: relative;
+    padding-top: 22px;
+    margin-bottom: 26px;
+  }
+  .era + .era {
+    margin-top: 0;
+  }
+  .era-label {
+    position: absolute;
+    top: -0.85em;
+    left: 0;
+    background: var(--sheet);
+    padding-right: 10px;
+    font-family: var(--typed);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--red);
+  }
+  .plates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 26px 18px;
+  }
+  .plate {
+    position: relative;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    padding: 10px 12px 12px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  /* the hand-ruled tick up to the era line; overshoots by 2px */
+  .plate::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: -24px;
+    width: 1px;
+    height: 26px;
+    background: var(--rule-strong);
+  }
+  .plate-link {
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    gap: 4px;
+  }
+  .plate-top {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .co {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+  .person {
+    font-size: 0.98rem;
+  }
+  .plate-link:hover .person,
+  .plate-link:focus-visible .person {
+    color: var(--blue);
+    text-decoration: underline;
+    /* carbon-copy offset */
+    text-shadow: 1px 1px 0 color-mix(in srgb, var(--blue) 35%, transparent);
+  }
+  .meta {
+    font-size: 0.78rem;
+    color: var(--pencil);
+  }
+  .stamp-slot {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+  .also,
+  .gen2 {
+    font-size: 0.8rem;
+    color: var(--pencil);
+    padding-right: 80px;
+  }
+  .gen2 {
+    color: var(--red);
+  }
+  .key {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+  .key h2 {
+    font-family: var(--typed);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 1000px) {
+    .key {
+      position: absolute;
+      top: 24px;
+      right: calc(var(--gutter) + 24px);
+      display: grid;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      padding: 10px 14px 14px;
+      margin: 0;
+    }
+    .key ul {
+      display: grid;
+      gap: 10px;
+    }
+  }
+  .src {
+    padding-left: 1.2em;
+    overflow-wrap: anywhere;
+  }
+</style>

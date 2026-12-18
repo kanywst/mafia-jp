@@ -1,0 +1,341 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Stamp from '../components/Stamp.astro';
+import { href, t, nameOf, personOf, type Lang } from '../i18n';
+import { families, members, chartLetter, companyId, outcomeOf, logoOf, fileNo, familyById, type Member, type Company } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+type Ev = { m: Member; c: Company; year: number };
+const events: Ev[] = members.flatMap((m) =>
+  m.companies.filter((c) => c.founded != null).map((c) => ({ m, c, year: c.founded as number })),
+);
+const START = Math.min(1985, ...events.map((e) => e.year));
+const END = Math.max(...events.map((e) => e.year), 2026);
+const COL = 30; // px per year
+const LABEL = 170;
+const ICON = 22;
+const chartW = LABEL + (END - START + 1) * COL + 20;
+const xOf = (y: number) => LABEL + (y - START) * COL + COL / 2;
+
+// lanes: one per family; a founder with two families shows up in both lanes
+const lanes = families.map((f) => {
+  const evs = events.filter((e) => e.m.origins.some((o) => o.id === f.id)).sort((a, b) => a.year - b.year);
+  const stack = new Map<number, number>();
+  const placed = evs.map((e) => {
+    const k = stack.get(e.year) ?? 0;
+    stack.set(e.year, k + 1);
+    return { ...e, k };
+  });
+  const depth = Math.max(1, ...stack.values());
+  return { f, placed, depth };
+});
+let y = 40;
+const laneY = lanes.map((l) => {
+  const top = y;
+  y += l.depth * (ICON + 4) + 18;
+  return top;
+});
+const chartH = y + 10;
+const decades = [];
+for (let d = Math.ceil(START / 5) * 5; d <= END; d += 5) decades.push(d);
+
+const byYear = [...new Set(events.map((e) => e.year))].sort((a, b) => b - a);
+const base = import.meta.env.BASE_URL;
+---
+
+<Base lang={lang} path="timeline/" title={t(lang, 'timeline_title')} description={t(lang, 'timeline_deck')}>
+  <section class="wrap head">
+    <h1>{t(lang, 'timeline_title')}</h1>
+    <p class="deck">{t(lang, 'timeline_deck')}</p>
+  </section>
+
+  <section class="wrap" aria-label={t(lang, 'timeline_title')}>
+    <div class="lane-scroll" tabindex="0" aria-label={lang === 'ja' ? '年表 (横にスクロール)' : 'Timeline chart (scrolls sideways)'}>
+      <svg viewBox={`0 0 ${chartW} ${chartH}`} width={chartW} height={chartH} class="lanes" role="img" aria-labelledby="tl-t">
+        <title id="tl-t">{t(lang, 'timeline_deck')}</title>
+        {
+          decades.map((d) => (
+            <g>
+              <line x1={xOf(d) - COL / 2} x2={xOf(d) - COL / 2} y1="22" y2={chartH} class:list={['grid', d % 10 === 0 && 'grid-strong']} />
+              <text x={xOf(d) - COL / 2 + 3} y="16" class="yr">
+                {d}
+              </text>
+            </g>
+          ))
+        }
+        {
+          lanes.map((l, i) => {
+            const top = laneY[i];
+            const mid = top + (l.depth * (ICON + 4)) / 2;
+            const born = Math.max(l.f.founded, START);
+            return (
+              <g>
+                <line x1="0" x2={chartW} y1={top + l.depth * (ICON + 4) + 8} y2={top + l.depth * (ICON + 4) + 8} class="lane-rule" />
+                <a href={href(lang, `families/${l.f.id}/`)}>
+                  <text x="0" y={mid + 5} class="lane-name">
+                    {chartLetter.get(l.f.id)} {nameOf(lang, l.f)}
+                  </text>
+                </a>
+                <line x1={xOf(born) - COL / 2} x2={chartW - 20} y1={mid} y2={mid} class="life" />
+                {l.f.founded >= START ? (
+                  <rect x={xOf(l.f.founded) - 5} y={mid - 5} width="10" height="10" class="born">
+                    <title>{`${nameOf(lang, l.f)}: ${t(lang, 'family_born')} ${l.f.founded}`}</title>
+                  </rect>
+                ) : (
+                  <text x={xOf(START) - COL / 2 + 2} y={mid - 6} class="since">
+                    {lang === 'ja' ? `${l.f.founded}年〜` : `since ${l.f.founded}`}
+                  </text>
+                )}
+                {l.placed.map((e) => {
+                  const file = logoOf(companyId(e.c));
+                  const ix = xOf(e.year) - ICON / 2;
+                  const iy = top + e.k * (ICON + 4);
+                  const label = `${e.year} ${nameOf(lang, e.c)} / ${personOf(lang, e.m)}`;
+                  return (
+                    <a href={href(lang, `people/${e.m.id}/`)} aria-label={label}>
+                      <rect x={ix - 1} y={iy - 1} width={ICON + 2} height={ICON + 2} class:list={['chip', outcomeOf(e.c.status)]} />
+                      {file ? (
+                        <image href={`${base}logos/${file}`} x={ix + 2} y={iy + 2} width={ICON - 4} height={ICON - 4} preserveAspectRatio="xMidYMid meet" />
+                      ) : (
+                        <text x={ix + ICON / 2} y={iy + ICON / 2 + 4} text-anchor="middle" class="chip-mono">
+                          {[...e.c.name_en][0]}
+                        </text>
+                      )}
+                      <title>{label}</title>
+                    </a>
+                  );
+                })}
+              </g>
+            );
+          })
+        }
+      </svg>
+    </div>
+    <p class="legend pencil">
+      {lang === 'ja' ? '札の枠の色: ' : 'Plate border: '}
+      <span class="sw listed"></span>{t(lang, 'listed')}
+      <span class="sw acquired"></span>{t(lang, 'acquired')}
+      <span class="sw private"></span>{t(lang, 'private')}
+      <span class="sw closed"></span>{t(lang, 'closed')}
+      <span class="sw born-sw"></span>{t(lang, 'family_born')}
+    </p>
+  </section>
+
+  <section class="wrap" aria-labelledby="yy-h">
+    <div class="exhibit"><h2 id="yy-h">{t(lang, 'timeline_by_year')}</h2></div>
+    <ol class="years">
+      {
+        byYear.map((yr) => {
+          const born = families.filter((f) => f.founded === yr);
+          return (
+            <li class="year">
+              <h3 class="num">{yr}</h3>
+              <ul>
+                {born.map((f) => (
+                  <li class="ev born-ev">
+                    <Logo id={f.id} name={f.name_en} size={32} />
+                    <span>
+                      <a href={href(lang, `families/${f.id}/`)}>{nameOf(lang, f)}</a>
+                      <span class="pencil"> {t(lang, 'family_born')}</span>
+                    </span>
+                  </li>
+                ))}
+                {events
+                  .filter((e) => e.year === yr)
+                  .map((e) => (
+                    <li class="ev">
+                      <Logo id={companyId(e.c)} name={e.c.name_en} size={32} />
+                      <span class="ev-body">
+                        <span class="ev-co">{nameOf(lang, e.c)}</span>
+                        <span>
+                          <a href={href(lang, `people/${e.m.id}/`)}>{personOf(lang, e.m)}</a>
+                          <span class="pencil">
+                            {' '}
+                            {lang === 'ja' ? '(' : '(from '}
+                            {e.m.origins
+                              .filter((o) => familyById.has(o.id))
+                              .map((o) => nameOf(lang, familyById.get(o.id)!))
+                              .join(lang === 'ja' ? '・' : ', ')}
+                            {lang === 'ja' ? '出身)' : ')'}
+                          </span>
+                        </span>
+                      </span>
+                      <Stamp lang={lang} outcome={outcomeOf(e.c.status)} seed={fileNo(e.m) + e.c.name_en} size="s" />
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: 3rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    margin-bottom: 1rem;
+  }
+  .lane-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    margin-top: 2rem;
+  }
+  .lanes {
+    display: block;
+  }
+  .grid {
+    stroke: var(--rule);
+    stroke-width: 0.5;
+  }
+  .grid-strong {
+    stroke-width: 1;
+  }
+  .yr {
+    font-family: var(--typed);
+    font-size: 11px;
+    fill: var(--pencil);
+  }
+  .lane-rule {
+    stroke: var(--rule);
+    stroke-dasharray: 2 3;
+  }
+  .lane-name {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 15px;
+    fill: var(--ink);
+  }
+  a:hover .lane-name {
+    fill: var(--blue);
+    text-decoration: underline;
+  }
+  .life {
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+  }
+  .born {
+    fill: var(--ink);
+  }
+  .since {
+    font-family: var(--typed);
+    font-size: 10px;
+    fill: var(--pencil);
+  }
+  .chip {
+    fill: #fff;
+    stroke-width: 1.5;
+  }
+  .chip.listed {
+    stroke: var(--red);
+    stroke-width: 2.2;
+  }
+  .chip.acquired {
+    stroke: var(--blue);
+  }
+  .chip.private {
+    stroke: var(--green);
+  }
+  .chip.closed {
+    stroke: var(--pencil);
+    stroke-dasharray: 2 2;
+  }
+  .chip-mono {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    fill: #57544c;
+  }
+  a:hover .chip,
+  a:focus .chip {
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+  .sw {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border: 2px solid;
+    background: #fff;
+    margin-left: 10px;
+  }
+  .sw.listed {
+    border-color: var(--red);
+  }
+  .sw.acquired {
+    border-color: var(--blue);
+  }
+  .sw.private {
+    border-color: var(--green);
+  }
+  .sw.closed {
+    border-color: var(--pencil);
+    border-style: dashed;
+  }
+  .sw.born-sw {
+    background: var(--ink);
+    border-color: var(--ink);
+    width: 10px;
+    height: 10px;
+  }
+  .years {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0 18px;
+    border-top: 1px solid var(--rule);
+    padding: 14px 0;
+  }
+  .year h3 {
+    font-size: 1.8rem;
+    color: var(--red);
+  }
+  .year ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ev {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .ev-body {
+    display: grid;
+  }
+  .ev-co {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+  @media (max-width: 600px) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

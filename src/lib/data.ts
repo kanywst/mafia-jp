@@ -1,0 +1,186 @@
+import familiesJson from '../data/families.json';
+import membersJson from '../data/members.json';
+import logosJson from '../data/logos.json';
+import metaJson from '../data/families-meta.json';
+
+export type Source = { url: string; title: string; publisher?: string; quote?: string };
+export type Family = {
+  id: string;
+  name_en: string;
+  name_ja: string;
+  founded: number;
+  founder_en: string | null;
+  founder_ja: string | null;
+  url: string;
+  status: string;
+  sources: Source[];
+};
+export type Company = {
+  name_en: string;
+  name_ja: string;
+  founded: number | null;
+  url: string | null;
+  role: string | null;
+  category: string;
+  status: string;
+};
+export type Member = {
+  id: string;
+  person_en: string;
+  person_ja: string;
+  origins: { id: string; period: string | null; role: string | null }[];
+  companies: Company[];
+  sources: Source[];
+  confidence: 'high' | 'medium';
+};
+
+export type Outcome = 'listed' | 'acquired' | 'closed' | 'private';
+export const outcomeOf = (status: string): Outcome => {
+  const s = status.toLowerCase();
+  if (s.startsWith('listed')) return 'listed';
+  if (s.startsWith('acquired') || s.startsWith('merged')) return 'acquired';
+  if (s.startsWith('closed') || s.startsWith('dissolved') || s.startsWith('delisted')) return 'closed';
+  return 'private';
+};
+
+export const slug = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/\b(inc|co|ltd|corp|corporation|k\.?k|llc)\b\.?/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const companyId = (c: Pick<Company, 'name_en'>) => slug(c.name_en);
+
+const meta = metaJson as Record<string, { code: string }>;
+const logos = logosJson as Record<string, string>;
+export const logoOf = (id: string): string | null => logos[id] ?? null;
+
+export const families = (familiesJson as Family[]).slice().sort((a, b) => a.founded - b.founded || a.id.localeCompare(b.id));
+export const members = membersJson as Member[];
+
+/** Chart letter, in founding order, like the lettered exhibits of the 1963 hearings. */
+export const chartLetter = new Map(families.map((f, i) => [f.id, String.fromCharCode(65 + i)]));
+export const familyById = new Map(families.map((f) => [f.id, f]));
+export const codeOf = (familyId: string) => meta[familyId]?.code ?? familyId.slice(0, 3).toUpperCase();
+
+/** earliest founding year among a member's companies */
+export const firstYear = (m: Member) => Math.min(...m.companies.map((c) => c.founded ?? 9999));
+
+export const membersOf = (familyId: string) =>
+  members.filter((m) => m.origins.some((o) => o.id === familyId)).sort((a, b) => firstYear(a) - firstYear(b) || a.id.localeCompare(b.id));
+
+/** File number: home-family code + position in that family by founding year. Stable for a given dataset. */
+const fileNos = new Map<string, string>();
+for (const f of families) {
+  membersOf(f.id).forEach((m, i) => {
+    if (!fileNos.has(m.id) && m.origins[0]?.id === f.id) fileNos.set(m.id, `${codeOf(f.id)}-${String(i + 1).padStart(3, '0')}`);
+  });
+}
+for (const m of members) if (!fileNos.has(m.id)) fileNos.set(m.id, `${codeOf(m.origins[0].id)}-X${m.id.length}`);
+export const fileNo = (m: Member) => fileNos.get(m.id)!;
+
+export const bestOutcome = (m: Member): Outcome => {
+  const order: Outcome[] = ['listed', 'acquired', 'private', 'closed'];
+  const outs = m.companies.map((c) => outcomeOf(c.status));
+  return order.find((o) => outs.includes(o)) ?? 'private';
+};
+
+export type Rank = { family: Family; founders: number; listed: number; acquired: number; crossovers: number };
+export const ranking: Rank[] = families.map((family) => {
+  const ms = membersOf(family.id);
+  const comps = ms.flatMap((m) => m.companies);
+  return {
+    family,
+    founders: ms.length,
+    listed: comps.filter((c) => outcomeOf(c.status) === 'listed').length,
+    acquired: comps.filter((c) => outcomeOf(c.status) === 'acquired').length,
+    crossovers: ms.filter((m) => m.origins.length > 1).length,
+  };
+});
+
+/** Pairs of families that share members, for the crossover chart. */
+export const crossovers = (() => {
+  const pairs = new Map<string, { a: string; b: string; members: Member[] }>();
+  for (const m of members) {
+    const ids = [...new Set(m.origins.map((o) => o.id))].filter((id) => familyById.has(id));
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++) {
+        const [a, b] = [ids[i], ids[j]].sort();
+        const k = `${a}|${b}`;
+        if (!pairs.has(k)) pairs.set(k, { a, b, members: [] });
+        pairs.get(k)!.members.push(m);
+      }
+  }
+  return [...pairs.values()];
+})();
+
+/** A member's company that is itself a family in this project (second generation). */
+export const companyAsFamily = (c: Company) => families.find((f) => slug(f.name_en) === slug(c.name_en)) ?? null;
+
+export const years = (() => {
+  const ys = members.flatMap((m) => m.companies.map((c) => c.founded).filter((y): y is number => !!y));
+  return { min: Math.min(...ys, ...families.map((f) => f.founded)), max: Math.max(...ys) };
+})();
+
+const MARKETS_JA: [RegExp, string][] = [
+  [/TSE Prime/gi, '東証プライム'],
+  [/TSE Growth/gi, '東証グロース'],
+  [/TSE Standard/gi, '東証スタンダード'],
+  [/TSE Mothers|Mothers/gi, 'マザーズ'],
+  [/TSE First Section|TSE 1st/gi, '東証一部'],
+  [/acquired by/gi, '買収:'],
+  [/merged into/gi, '合併:'],
+  [/private/gi, '非上場'],
+  [/closed/gi, '解散'],
+];
+/** The part of a status after its outcome word, e.g. "TSE Prime 6098". */
+export const statusDetail = (lang: 'en' | 'ja', status: string) => {
+  let s = status.replace(/^(listed|private|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '').replace(/\)$/, '');
+  if (lang === 'ja') for (const [re, ja] of MARKETS_JA) s = s.replace(re, ja);
+  return s.trim();
+};
+
+/* ---------- lineage: family -> alumni companies -> (if that company is a family) its alumni ... ---------- */
+export type LNode =
+  | { kind: 'root'; children: LNode[] }
+  | { kind: 'family'; family: Family; children: LNode[] }
+  | { kind: 'company'; company: Company; member: Member; family: Family | null; ref: boolean; children: LNode[] };
+
+const familyOfCompany = (c: Company) =>
+  families.find((f) => slug(f.name_en) === slug(c.name_en) || f.name_ja.replace(/^株式会社|株式会社$/g, '') === c.name_ja.replace(/^株式会社|株式会社$/g, '')) ?? null;
+
+/** families that are not themselves a company founded by someone on file */
+export const rootFamilies = families.filter((f) => !members.some((m) => m.companies.some((c) => familyOfCompany(c)?.id === f.id)));
+
+export const lineage = (() => {
+  const expanded = new Set<string>();
+  const kids = (f: Family): LNode[] => {
+    expanded.add(f.id);
+    return membersOf(f.id).flatMap((m) =>
+      m.companies
+        .slice()
+        .sort((a, b) => (a.founded ?? 9999) - (b.founded ?? 9999))
+        .map((c): LNode => {
+          const g = familyOfCompany(c);
+          if (g && g.id !== f.id && !expanded.has(g.id)) return { kind: 'company', company: c, member: m, family: g, ref: false, children: kids(g) };
+          return { kind: 'company', company: c, member: m, family: g && g.id !== f.id ? g : null, ref: !!g && g.id !== f.id, children: [] };
+        }),
+    );
+  };
+  // expand roots by founding order; a family reachable from an earlier root is drawn under it, not again
+  const roots: LNode[] = [];
+  for (const f of [...rootFamilies, ...families.filter((x) => !rootFamilies.includes(x))]) {
+    if (expanded.has(f.id)) continue;
+    roots.push({ kind: 'family', family: f, children: kids(f) });
+  }
+  return { kind: 'root', children: roots } as LNode;
+})();
+
+export const generationCount = (() => {
+  const depth = (n: LNode): number => 1 + Math.max(0, ...n.children.map(depth));
+  return depth(lineage) - 1;
+})();

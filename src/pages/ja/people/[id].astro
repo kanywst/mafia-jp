@@ -1,0 +1,8 @@
+---
+import V from '../../../views/Person.astro';
+import { members } from '../../../lib/data';
+export const getStaticPaths = () => members.map((m) => ({ params: { id: m.id }, props: { m } }));
+const { m } = Astro.props;
+---
+
+<V lang="ja" m={m} />

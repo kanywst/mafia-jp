@@ -1,0 +1,285 @@
+---
+import { hierarchy, tree } from 'd3-hierarchy';
+import Base from '../layouts/Base.astro';
+import { href, t, nameOf, personOf, type Lang } from '../i18n';
+import { lineage, chartLetter, companyId, logoOf, outcomeOf, families, members, generationCount, type LNode } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const ROW = 58; // vertical distance between siblings
+const GEN = 330; // horizontal distance between generations
+const PW = 268; // plate width
+const PH = 48; // plate height
+const root = hierarchy<LNode>(lineage, (n) => n.children);
+tree<LNode>()
+  .nodeSize([ROW, GEN])
+  .separation((a, b) => (a.parent === b.parent ? 1 : 1.6))(root);
+const nodes = root.descendants().filter((d) => d.depth > 0);
+const links = root.links().filter((l) => l.source.depth > 0);
+const minX = Math.min(...nodes.map((d) => d.x!));
+const maxX = Math.max(...nodes.map((d) => d.x!));
+const maxY = Math.max(...nodes.map((d) => d.y!));
+const PAD = 30;
+const W = maxY - GEN + PW + PAD * 2 + 40;
+const H = maxX - minX + PH + PAD * 2 + 40;
+// tree x is the vertical axis here; y is the generation
+const px = (d: { y?: number }) => d.y! - GEN + PAD;
+const py = (d: { x?: number }) => d.x! - minX + PAD + 30;
+const gens = Array.from({ length: generationCount }, (_, i) => i);
+const genLabel = (i: number) =>
+  i === 0 ? (lang === 'ja' ? '一家' : 'Families') : lang === 'ja' ? `第${i}世代` : `Generation ${i}`;
+const trunc = (s: string, n: number) => ([...s].length > n ? [...s].slice(0, n - 1).join('') + '…' : s);
+const plateText = lang === 'ja' ? 13 : 16;
+---
+
+<Base
+  lang={lang}
+  path="lineage/"
+  title={lang === 'ja' ? '系譜' : 'Lineage'}
+  description={lang === 'ja'
+    ? '一家から出た創業者の会社が、また次の創業者を生む。その連なりを一枚の図にした。'
+    : 'Families produce founders, whose companies produce founders of their own. The whole line on one sheet.'}
+>
+  <section class="wrap head">
+    <h1>{lang === 'ja' ? '系譜' : 'Lineage'}</h1>
+    <p class="deck">
+      {
+        lang === 'ja'
+          ? `一家を出た人が会社を作り、その会社からまた人が出ていく。${families.length}の一家、${members.length}人の創業者、${generationCount - 1}世代分の連なりを一枚にまとめた。左が親、右が子。赤い札は上場した会社。`
+          : `People leave a family and found a company, and that company in turn loses people who found their own. ${families.length} families, ${members.length} founders, ${generationCount - 1} generations on one sheet. Parents on the left, children on the right. Red plates are listed companies.`
+      }
+    </p>
+    <div class="zoom" role="group" aria-label={lang === 'ja' ? '表示サイズ' : 'Zoom'}>
+      <button type="button" data-z="fit" aria-pressed="false">{lang === 'ja' ? '全体' : 'Whole sheet'}</button>
+      <button type="button" data-z="1" aria-pressed="true">{lang === 'ja' ? '原寸' : 'Actual size'}</button>
+    </div>
+  </section>
+
+  <div class="sheet-scroll" tabindex="0" aria-label={lang === 'ja' ? '系譜図 (スクロールできる)' : 'Lineage chart (scrollable)'}>
+    <svg class="tree" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-labelledby="lin-t">
+      <title id="lin-t">{lang === 'ja' ? '日本のネット企業の系譜図' : 'Lineage chart of Japanese internet companies'}</title>
+      {
+        gens.map((g) => (
+          <text x={PAD + g * GEN} y="20" class="gen">
+            {genLabel(g)}
+          </text>
+        ))
+      }
+      {
+        links.map((l) => {
+          const x1 = px(l.source) + PW;
+          const y1 = py(l.source) + PH / 2;
+          const x2 = px(l.target);
+          const y2 = py(l.target) + PH / 2;
+          const mx = x1 + (x2 - x1) / 2;
+          // hand-ruled: the vertical overshoots its corners by 2px
+          return (
+            <g class="edge">
+              <path d={`M${x1} ${y1} H${mx}`} />
+              <path d={`M${mx} ${Math.min(y1, y2) - 2} V${Math.max(y1, y2) + 2}`} />
+              <path d={`M${mx} ${y2} H${x2}`} />
+            </g>
+          );
+        })
+      }
+      {
+        nodes.map((d) => {
+          const n = d.data;
+          const x = px(d);
+          const y = py(d);
+          if (n.kind === 'family') {
+            const logo = logoOf(n.family.id);
+            return (
+              <a href={href(lang, `families/${n.family.id}/`)} class="node boss">
+                <rect x={x} y={y - 6} width={PW} height={PH + 12} class="boss-box" />
+                <rect x={x + 3} y={y - 3} width={PW - 6} height={PH + 6} class="boss-inner" />
+                <rect x={x + 10} y={y + 4} width="40" height="40" class="logo-bg" />
+                {logo && <image href={`${base}logos/${logo}`} x={x + 13} y={y + 7} width="34" height="34" preserveAspectRatio="xMidYMid meet" />}
+                <text x={x + 60} y={y + 20} class="letter">
+                  {t(lang, 'chart_of')} {chartLetter.get(n.family.id)} / {n.family.founded}
+                </text>
+                <text x={x + 60} y={y + 40} class="boss-name">
+                  {trunc(nameOf(lang, n.family), lang === 'ja' ? 12 : 20)}
+                </text>
+              </a>
+            );
+          }
+          if (n.kind === 'company') {
+            const out = outcomeOf(n.company.status);
+            const logo = logoOf(companyId(n.company));
+            const target = n.family ? `families/${n.family.id}/` : `people/${n.member.id}/`;
+            return (
+              <a href={href(lang, target)} class:list={['node', 'co', out, n.family && 'is-family']}>
+                <rect x={x} y={y} width={PW} height={PH} class="plate" />
+                <rect x={x + 6} y={y + 6} width="36" height="36" class="logo-bg" />
+                {logo ? (
+                  <image href={`${base}logos/${logo}`} x={x + 8} y={y + 8} width="32" height="32" preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <text x={x + 24} y={y + 30} text-anchor="middle" class="mono">
+                    {[...n.company.name_en][0]}
+                  </text>
+                )}
+                <text x={x + 50} y={y + 20} class="co-name" style={`font-size:${plateText}px`}>
+                  {trunc(nameOf(lang, n.company), lang === 'ja' ? 14 : 24)}
+                </text>
+                <text x={x + 50} y={y + 38} class="who">
+                  {n.company.founded ?? '----'} {trunc(personOf(lang, n.member), 18)}
+                  {n.ref && n.family ? ` / ${t(lang, 'chart_of')} ${chartLetter.get(n.family.id)}` : ''}
+                </text>
+                {out === 'listed' && <rect x={x + PW - 8} y={y} width="8" height={PH} class="listed-bar" />}
+                <title>
+                  {`${nameOf(lang, n.company)} (${n.company.founded ?? '?'}) / ${personOf(lang, n.member)} / ${t(lang, out)}`}
+                </title>
+              </a>
+            );
+          }
+          return null;
+        })
+      }
+    </svg>
+  </div>
+</Base>
+
+<script>
+  const scroll = document.querySelector<HTMLElement>('.sheet-scroll')!;
+  const svg = scroll.querySelector('svg')!;
+  const natural = svg.getAttribute('width')!;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.zoom button')) {
+    b.addEventListener('click', () => {
+      for (const x of document.querySelectorAll('.zoom button')) x.setAttribute('aria-pressed', String(x === b));
+      const fit = b.dataset.z === 'fit';
+      svg.setAttribute('width', fit ? String(scroll.clientWidth) : natural);
+      svg.removeAttribute('height');
+      svg.style.height = 'auto';
+    });
+  }
+</script>
+
+<style>
+  .head {
+    padding-top: 3rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    margin-bottom: 1rem;
+  }
+  .zoom {
+    display: inline-flex;
+    border: 1px solid var(--rule-strong);
+    margin-top: 0.5rem;
+  }
+  .zoom button {
+    font: inherit;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    padding: 8px 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .zoom button + button {
+    border-left: 1px solid var(--rule-strong);
+  }
+  .zoom button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .sheet-scroll {
+    margin: 1.5rem var(--gutter) 0;
+    overflow: auto;
+    max-height: 85vh;
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+  }
+  .tree {
+    display: block;
+  }
+  .gen {
+    font-family: var(--typed);
+    font-weight: 700;
+    font-size: 13px;
+    fill: var(--red);
+  }
+  .edge path {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 1.2;
+  }
+  .boss-box {
+    fill: var(--paper);
+    stroke: var(--rule-strong);
+    stroke-width: 2;
+  }
+  .boss-inner {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 0.8;
+  }
+  .logo-bg {
+    fill: #fff;
+    stroke: var(--rule);
+  }
+  .letter {
+    font-family: var(--typed);
+    font-size: 11px;
+    fill: var(--pencil);
+  }
+  .boss-name {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 20px;
+    fill: var(--ink);
+  }
+  .plate {
+    fill: var(--paper);
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+  }
+  .is-family .plate {
+    stroke-width: 2.4;
+  }
+  .listed .plate {
+    stroke: var(--red);
+    stroke-width: 1.6;
+  }
+  .listed-bar {
+    fill: var(--red);
+  }
+  .closed .plate {
+    stroke-dasharray: 3 2;
+  }
+  .co-name {
+    font-family: var(--plate);
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .who {
+    font-family: var(--typed);
+    font-size: 11px;
+    fill: var(--pencil);
+  }
+  .mono {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    fill: #57544c;
+  }
+  .node:hover .plate,
+  .node:focus .plate,
+  .node:hover .boss-box,
+  .node:focus .boss-box {
+    fill: var(--manila);
+  }
+  .node:focus {
+    outline: none;
+  }
+  .node:focus-visible .plate,
+  .node:focus-visible .boss-box {
+    stroke: var(--red);
+    stroke-width: 3;
+  }
+</style>

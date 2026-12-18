@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Stamp from '../components/Stamp.astro';
+import { href, t, nameOf, personOf, type Lang } from '../i18n';
+import { members, families, familyById, fileNo, outcomeOf, companyId } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const rows = members.slice().sort((a, b) => fileNo(a).localeCompare(fileNo(b)));
+---
+
+<Base lang={lang} path="roster/" title={t(lang, 'roster_title')} description={t(lang, 'roster_deck')}>
+  <section class="wrap head">
+    <h1>{t(lang, 'roster_title')}</h1>
+    <p class="deck">{t(lang, 'roster_deck')}</p>
+    <div class="filters">
+      <label>
+        <span>{t(lang, 'filter')}</span>
+        <input type="search" id="q" autocomplete="off" />
+      </label>
+      <label>
+        <span>{t(lang, 'col_family')}</span>
+        <select id="fam">
+          <option value="">{lang === 'ja' ? 'すべて' : 'All'}</option>
+          {families.map((f) => <option value={f.id}>{nameOf(lang, f)}</option>)}
+        </select>
+      </label>
+      <p class="count pencil" aria-live="polite"><span id="n">{rows.length}</span> / {rows.length}</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="scroll">
+      <table class="roster">
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, 'file_no')}</th>
+            <th scope="col">{t(lang, 'name')}</th>
+            <th scope="col">{t(lang, 'origins')}</th>
+            <th scope="col">{t(lang, 'companies')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((m) => (
+              <tr
+                data-fam={m.origins.map((o) => o.id).join(' ')}
+                data-text={[
+                  m.person_en,
+                  m.person_ja,
+                  ...m.companies.flatMap((c) => [c.name_en, c.name_ja]),
+                  ...m.origins.flatMap((o) => {
+                    const f = familyById.get(o.id);
+                    return f ? [f.name_en, f.name_ja] : [];
+                  }),
+                ]
+                  .join(' ')
+                  .toLowerCase()}
+              >
+                <td class="num file">{fileNo(m)}</td>
+                <th scope="row">
+                  <a href={href(lang, `people/${m.id}/`)}>{personOf(lang, m)}</a>
+                </th>
+                <td>
+                  {m.origins
+                    .filter((o) => familyById.has(o.id))
+                    .map((o, i) => (
+                      <>
+                        {i > 0 && <br />}
+                        <a class="fam" href={href(lang, `families/${o.id}/`)}>
+                          {nameOf(lang, familyById.get(o.id)!)}
+                        </a>
+                      </>
+                    ))}
+                </td>
+                <td>
+                  <ul class="cos">
+                    {m.companies.map((c) => (
+                      <li>
+                        <Logo id={companyId(c)} name={c.name_en} size={28} />
+                        <span class="co">
+                          {nameOf(lang, c)} <span class="num pencil">{c.founded}</span>
+                        </span>
+                        <Stamp lang={lang} outcome={outcomeOf(c.status)} seed={fileNo(m) + c.name_en} size="s" />
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="empty" id="empty" hidden>{t(lang, 'no_match')}</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const fam = document.getElementById('fam') as HTMLSelectElement;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.roster tbody tr')];
+  const n = document.getElementById('n')!;
+  const empty = document.getElementById('empty')!;
+  const params = new URLSearchParams(location.search);
+  if (params.get('family')) fam.value = params.get('family')!;
+  const apply = () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!fam.value || r.dataset.fam!.split(' ').includes(fam.value)) && words.every((w) => r.dataset.text!.includes(w));
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    n.textContent = String(shown);
+    empty.hidden = shown > 0;
+  };
+  q.addEventListener('input', apply);
+  fam.addEventListener('change', apply);
+  apply();
+</script>
+
+<style>
+  .head {
+    padding-top: 3rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    margin-bottom: 1rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    align-items: end;
+    margin-top: 1.5rem;
+  }
+  .filters label {
+    display: grid;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--pencil);
+  }
+  input,
+  select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-radius: 0;
+    padding: 8px 10px;
+    min-height: 44px;
+    min-width: 16rem;
+  }
+  .count {
+    margin: 0 0 10px;
+  }
+  .scroll {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+  .roster {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .roster th,
+  .roster td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+  }
+  .roster thead th {
+    color: var(--pencil);
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .roster tbody th a {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .file {
+    color: var(--red);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .fam {
+    color: var(--ink);
+  }
+  .cos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .cos li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .co {
+    font-family: var(--plate);
+    font-weight: 700;
+    font-size: 1.05rem;
+    min-width: 10em;
+  }
+  .empty {
+    padding: 2rem 0;
+  }
+  @media (max-width: 700px) {
+    .roster thead {
+      display: none;
+    }
+    .roster tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 12px;
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+    }
+    .roster td,
+    .roster th {
+      border: 0;
+      padding: 0;
+    }
+    .roster td:nth-child(3) {
+      grid-column: 2;
+    }
+    .roster td:nth-child(4) {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+    }
+    .roster tr[hidden] {
+      display: none;
+    }
+    input,
+    select {
+      min-width: 0;
+      width: 100%;
+    }
+    .filters label {
+      flex: 1 1 100%;
+    }
+  }
+</style>
