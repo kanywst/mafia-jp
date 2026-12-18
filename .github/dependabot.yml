@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    ignore:
+      # @astrojs/check 0.9.x has a peer range of `typescript ^5.0.0 || ^6.0.0`,
+      # so a TypeScript 7 bump fails `npm ci` with ERESOLVE.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+    groups:
+      all:
+        patterns: ['*']
+    labels:
+      - dependencies
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies
+      - ci
