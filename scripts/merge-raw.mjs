@@ -1,11 +1,11 @@
 // One-off importer: merges research batches (JSON files in the given directory)
 // into src/data/families.json and src/data/members.json.
-// Usage: node scripts/merge-raw.mjs <dir-with-batches>
+// Usage: node scripts/merge-raw.mjs <dir-with-batches> [more dirs...]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = process.argv[2];
-if (!dir) throw new Error('usage: node scripts/merge-raw.mjs <dir>');
+const dirs = process.argv.slice(2);
+if (!dirs.length) throw new Error('usage: node scripts/merge-raw.mjs <dir> [dir...]');
 
 const slug = (s) =>
   s
@@ -35,7 +35,7 @@ const dedupeSources = (arr) => {
   return [...by.values()];
 };
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+for (const [dir, file] of dirs.flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.json')).sort().map((f) => [d, f]))) {
   const batch = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   for (const o of batch.origins ?? []) {
     const prev = families.get(o.id);

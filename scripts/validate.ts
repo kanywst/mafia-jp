@@ -40,11 +40,12 @@ for (const f of families) {
   if (!f.name_en?.trim() || !f.name_ja?.trim()) fail(w, 'missing name');
   if (!(f.founded >= 1850 && f.founded <= THIS_YEAR)) fail(w, `implausible founded ${f.founded}`);
   if (!URL_RE.test(f.url)) fail(w, 'bad url');
-  if (!(f.id in meta)) fail(w, 'no code in families-meta.json');
   checkSources(w, f.sources, false);
 }
-const codes = Object.values(meta).map((m) => m.code);
-if (new Set(codes).size !== codes.length) fail('families-meta.json', 'duplicate family code');
+// codes come from families-meta.json or are derived from the id; either way they must not collide
+const codeOf = (id: string) => (meta as Record<string, { code: string }>)[id]?.code ?? id.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
+const codes = families.map((f) => codeOf(f.id));
+for (const c of new Set(codes)) if (codes.filter((x) => x === c).length > 1) fail('families', `code ${c} is used by ${families.filter((f) => codeOf(f.id) === c).map((f) => f.id).join(', ')}`);
 
 const memIds = new Set<string>();
 const names = new Set<string>();

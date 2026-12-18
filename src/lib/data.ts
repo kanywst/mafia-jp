@@ -74,7 +74,8 @@ const trim = (s: string) =>
     .trim();
 export const shortName = (lang: 'en' | 'ja', f: Family) =>
   (lang === 'ja' ? meta[f.id]?.short_ja : meta[f.id]?.short_en) ?? trim(lang === 'ja' ? f.name_ja : f.name_en);
-export const codeOf = (familyId: string) => meta[familyId]?.code ?? familyId.slice(0, 3).toUpperCase();
+const autoCode = (id: string) => id.replace(/[^a-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
+export const codeOf = (familyId: string) => meta[familyId]?.code ?? autoCode(familyId);
 
 /** earliest founding year among a member's companies */
 export const firstYear = (m: Member) => Math.min(...m.companies.map((c) => c.founded ?? 9999));

@@ -24,6 +24,54 @@
     ]
   },
   {
+    "id": "ibj",
+    "name_en": "Industrial Bank of Japan",
+    "name_ja": "日本興業銀行",
+    "founded": 1902,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.mizuhobank.co.jp/",
+    "status": "merged into Mizuho (2002)",
+    "sources": [
+      {
+        "url": "https://nikkeiforum.com/ngmf2013jp/speakers14.html",
+        "title": "三木谷浩史 (日経フォーラム 世界経営者会議 2013)"
+      }
+    ]
+  },
+  {
+    "id": "sony",
+    "name_en": "Sony",
+    "name_ja": "ソニー",
+    "founded": 1946,
+    "founder_en": "Masaru Ibuka, Akio Morita",
+    "founder_ja": "井深大, 盛田昭夫",
+    "url": "https://www.sony.com/",
+    "status": "listed: TSE Prime 6758 (Sony Group)",
+    "sources": [
+      {
+        "url": "https://rikeinavi.com/guide/careerguide_topint_17a",
+        "title": "トップインタビュー（マネーフォワード 辻庸介）理系ナビ"
+      }
+    ]
+  },
+  {
+    "id": "mitsui-and-co",
+    "name_en": "Mitsui & Co.",
+    "name_ja": "三井物産",
+    "founded": 1947,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.mitsui.com/",
+    "status": "listed: TSE Prime 8031",
+    "sources": [
+      {
+        "url": "https://irbank.net/E34960/officer?m=%E5%AF%BA%E7%94%B0%E8%A6%AA%E5%BC%98",
+        "title": "Sansan 寺田親弘 役員略歴 (IR BANK, from 有価証券報告書)"
+      }
+    ]
+  },
+  {
     "id": "recruit",
     "name_en": "Recruit",
     "name_ja": "リクルート",
@@ -36,6 +84,42 @@
       {
         "url": "https://recruit-holdings.com/ja/about/history/",
         "title": "Recruit Holdings 沿革 (大学新聞広告社として創業, 1960)"
+      }
+    ]
+  },
+  {
+    "id": "intelligence",
+    "name_en": "Intelligence (now PERSOL CAREER)",
+    "name_ja": "インテリジェンス（現パーソルキャリア）",
+    "founded": 1989,
+    "founder_en": "Yasuhide Uno",
+    "founder_ja": "宇野康秀",
+    "url": "https://www.persol-career.co.jp/",
+    "status": "subsidiary of PERSOL HOLDINGS (TSE Prime 2181); renamed PERSOL CAREER in 2017",
+    "sources": [
+      {
+        "url": "https://blog.inst-inc.com/intelligencemafia/",
+        "title": "要望にお応えしてインテリジェンスマフィアを調べてみた"
+      },
+      {
+        "url": "https://diamond.jp/ud/authors/58abbd6f7765611bd0a30300",
+        "title": "藤田晋 (Diamond Online author profile)"
+      }
+    ]
+  },
+  {
+    "id": "sony-communication-network",
+    "name_en": "Sony Communication Network (So-net)",
+    "name_ja": "ソニーコミュニケーションネットワーク",
+    "founded": 1995,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.sonynetwork.co.jp/",
+    "status": "subsidiary of Sony Group; now Sony Network Communications",
+    "sources": [
+      {
+        "url": "https://hd.gree.net/jp/ja/corporate/officer/",
+        "title": "役員一覧 | グリーホールディングス"
       }
     ]
   },
@@ -112,6 +196,26 @@
     ]
   },
   {
+    "id": "hangame-communications",
+    "name_en": "Hangame Communications (Korea)",
+    "name_ja": "ハンゲーム・コミュニケーション",
+    "founded": 1998,
+    "founder_en": "Kim Beom-su",
+    "founder_ja": "金範洙",
+    "url": "https://www.navercorp.com/",
+    "status": "merged with Naver Com in 2000 to form NHN (split 2013 into Naver and NHN)",
+    "sources": [
+      {
+        "url": "https://www.koreaherald.com/article/1004746",
+        "title": "[DECODED: NAVER] The brains behind Naver's dizzying success (Korea Herald)"
+      },
+      {
+        "url": "https://www.4gamer.net/games/008/G000868/20191125055/",
+        "title": "ハンゲームの創業者，千 良鉉氏が語る (4Gamer)"
+      }
+    ]
+  },
+  {
     "id": "dena",
     "name_en": "DeNA",
     "name_ja": "ディー・エヌ・エー",
@@ -148,6 +252,22 @@
       {
         "url": "https://the-shashi.com/tse/2121/executives/ceo/kasahara-kenji/",
         "title": "MIXI創業者・笠原健治氏の経歴 (1999年6月 有限会社イー・マーキュリー設立)"
+      }
+    ]
+  },
+  {
+    "id": "monex",
+    "name_en": "Monex Securities",
+    "name_ja": "マネックス証券",
+    "founded": 1999,
+    "founder_en": "Oki Matsumoto",
+    "founder_ja": "松本大",
+    "url": "https://www.monex.co.jp/",
+    "status": "private: JV of Monex Group (TSE Prime 8698) and NTT Docomo since 2024",
+    "sources": [
+      {
+        "url": "https://rikeinavi.com/guide/careerguide_topint_17a",
+        "title": "トップインタビュー（マネーフォワード 辻庸介）理系ナビ"
       }
     ]
   },
@@ -204,6 +324,22 @@
     ]
   },
   {
+    "id": "albert",
+    "name_en": "ALBERT",
+    "name_ja": "ALBERT",
+    "founded": 2005,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.albert2005.co.jp/",
+    "status": "acquired by Accenture (2022)",
+    "sources": [
+      {
+        "url": "https://superceo.jp/tokusyu/manga/100716",
+        "title": "freee 佐々木大輔 | SUPER CEO"
+      }
+    ]
+  },
+  {
     "id": "sansan",
     "name_en": "Sansan",
     "name_ja": "Sansan",
@@ -216,6 +352,22 @@
       {
         "url": "https://speakerdeck.com/sansan33/sansan-company-profile",
         "title": "Sansan 会社紹介資料"
+      }
+    ]
+  },
+  {
+    "id": "zynga-japan",
+    "name_en": "Zynga Japan",
+    "name_ja": "Zynga Japan",
+    "founded": 2010,
+    "founder_en": null,
+    "founder_ja": null,
+    "url": "https://www.zynga.com/",
+    "status": "closed (Zynga exited Japan in 2012)",
+    "sources": [
+      {
+        "url": "https://irbank.net/E34064/notes/InformationAboutOfficersTextBlock?f=S100UEYZ",
+        "title": "メルカリ 役員の状況 (IR BANK, 有価証券報告書 第12期)"
       }
     ]
   },

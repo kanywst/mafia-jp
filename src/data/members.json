@@ -236,6 +236,81 @@
     "confidence": "medium"
   },
   {
+    "id": "chikahiro-terada",
+    "person_en": "Chikahiro Terada",
+    "person_ja": "寺田親弘",
+    "origins": [
+      {
+        "id": "mitsui-and-co",
+        "period": "1999-2007",
+        "role": "IT business; seconded to Mitsui Bussan Secure Directions"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Sansan, Inc.",
+        "name_ja": "Sansan株式会社",
+        "founded": 2007,
+        "url": "https://jp.corp-sansan.com/",
+        "role": "founder & CEO",
+        "category": "SaaS",
+        "status": "listed: TSE Prime 4443"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E34960/officer?m=%E5%AF%BA%E7%94%B0%E8%A6%AA%E5%BC%98",
+        "title": "寺田親弘 役員略歴 (有価証券報告書)",
+        "publisher": "IR BANK",
+        "quote": "1999年4月 三井物産㈱入社"
+      },
+      {
+        "url": "https://bizpow.bizocean.jp/edge/18/",
+        "title": "【業界に革命を起こす！エッジな社長】Sansan社長寺田親弘",
+        "publisher": "bizocean"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "chun-yang-hyun",
+    "person_en": "Chun Yang-hyun",
+    "person_ja": "千良鉉",
+    "origins": [
+      {
+        "id": "hangame-communications",
+        "period": null,
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "LINE Corporation (founded as Hangame Japan)",
+        "name_ja": "LINE株式会社（設立時 ハンゲームジャパン株式会社）",
+        "founded": 2000,
+        "url": "https://www.lycorp.co.jp/",
+        "role": "founder & CEO",
+        "category": "other",
+        "status": "merged into LY Corporation (2023; TSE Prime 4689)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.4gamer.net/games/008/G000868/20191125055/",
+        "title": "古巣であるハンゲームを買収した後の次なる一手とは。ハンゲームの創業者，千 良鉉氏が語る",
+        "publisher": "4Gamer.net",
+        "quote": "その後母国に戻り，子供の頃からの友人である金 範洙（キム・ボムス）氏が創業したハンゲーム・コミュニケーションに入社。"
+      },
+      {
+        "url": "https://www.lycorp.co.jp/news/archive/L/ja/ja20031001_A.pdf",
+        "title": "NHN Japan 合併プレスリリース (2003-10-01)",
+        "publisher": "NHN Japan",
+        "quote": "代表取締役兼 CEO には千良鉉（旧ハンゲームジャパンの代表取締役兼 CEO）… 設立 2000 年 9 月 4 日"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "daichi-hiroki",
     "person_en": "Daichi Hiroki",
     "person_ja": "広木大地",
@@ -282,6 +357,11 @@
         "id": "google-japan",
         "period": null,
         "role": "led SMB marketing for Japan and APAC"
+      },
+      {
+        "id": "albert",
+        "period": null,
+        "role": "CFO and head of recommendation engine development"
       }
     ],
     "companies": [
@@ -301,6 +381,18 @@
         "title": "会社概要",
         "publisher": "freee",
         "quote": "Googleで、日本およびアジア・パシフィック地域での中小企業向けのマーケティングチームを統括。"
+      },
+      {
+        "url": "https://www.jmca.jp/prod/teacher/10839",
+        "title": "佐々木大輔 講師プロフィール",
+        "publisher": "日本経営合理化協会",
+        "quote": "博報堂、CLSAキャピタルパートナーズにての投資アナリスト、レコメンドエンジンのスタートアップであるALBERTでのCFO兼レコメンドエンジン開発責任者を経て"
+      },
+      {
+        "url": "https://superceo.jp/tokusyu/manga/100716",
+        "title": "中小企業の伸びしろを最大化｜freee株式会社 佐々木 大輔",
+        "publisher": "SUPER CEO",
+        "quote": "投資ファンドのCLSAキャピタルパートナーズにて投資アナリストを経て、レコメンドエンジンのスタートアップであるALBERTにてCFOと新規レコメンドエンジンの開発を兼任。"
       }
     ],
     "confidence": "high"
@@ -452,6 +544,38 @@
     "confidence": "high"
   },
   {
+    "id": "hidetoshi-takano",
+    "person_en": "Hidetoshi Takano",
+    "person_ja": "高野秀敏",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "1999-2005",
+        "role": "recruitment-agency launch, career consultant"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Key Players Inc.",
+        "name_ja": "株式会社キープレイヤーズ",
+        "founded": 2005,
+        "url": "https://keyplayers.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.i-u.ac.jp/academics/faculty/hidetoshitakano/",
+        "title": "高野 秀敏 教員紹介",
+        "publisher": "iU 情報経営イノベーション専門職大学",
+        "quote": "1999年 株式会社インテリジェンスへ入社。2005年 株式会社キープレイヤーズを設立。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "hiroaki-nishimura",
     "person_en": "Hiroaki Nishimura",
     "person_ja": "西村啓成",
@@ -595,6 +719,38 @@
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "hiroshi-mikitani",
+    "person_en": "Hiroshi Mikitani",
+    "person_ja": "三木谷浩史",
+    "origins": [
+      {
+        "id": "ibj",
+        "period": "from 1988 (left 1995/1996; sources differ)",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Rakuten Group, Inc. (founded as MDM, Inc.)",
+        "name_ja": "楽天グループ株式会社（設立時 株式会社エム・ディー・エム）",
+        "founded": 1997,
+        "url": "https://corp.rakuten.co.jp/",
+        "role": "founder, chairman & CEO",
+        "category": "e-commerce",
+        "status": "listed: TSE Prime 4755"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://nikkeiforum.com/ngmf2013jp/speakers14.html",
+        "title": "三木谷浩史 講師略歴",
+        "publisher": "日経フォーラム 世界経営者会議 (Nikkei)",
+        "quote": "1988年一橋大学卒業後、日本興業銀行に入行。"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "ichiro-shoda",
@@ -1556,6 +1712,38 @@
     "confidence": "high"
   },
   {
+    "id": "kunihiko-mihara",
+    "person_en": "Kunihiko Mihara",
+    "person_ja": "三原邦彦",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "1995-2002",
+        "role": null
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "b-style Inc.",
+        "name_ja": "株式会社ビー・スタイル",
+        "founded": 2002,
+        "url": "https://www.b-style.net/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "private"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kikaku-keiei.com/seminar/interview001-1.html",
+        "title": "起業家インタビュー 株式会社ビー・スタイル 三原邦彦社長",
+        "publisher": "企画経営",
+        "quote": "1995年株式会社インテリジェンス入社。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "kunio-hara",
     "person_en": "Kunio Hara",
     "person_ja": "原邦雄",
@@ -2048,6 +2236,38 @@
         "title": "THECOO株式会社 代表取締役CEO 平良 真人氏 インタビュー",
         "publisher": "経営ノート",
         "quote": "その後、Google Japan株式会社を経て、2014年にルビー・マーケティング株式会社（現・THECOO株式会社）を設立されます。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "masatoshi-kubota",
+    "person_en": "Masatoshi Kubota",
+    "person_ja": "久保田雅俊",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "2005-2014",
+        "role": "IT recruiting consultant, youngest department head, in-house venture company president"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Circulation Co., Ltd.",
+        "name_ja": "株式会社サーキュレーション",
+        "founded": 2014,
+        "url": "https://circu.co.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 7379"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://circu.co.jp/news/20170203-567/",
+        "title": "【メディア掲載情報】本日の日経産業新聞一面にて弊社久保田が掲載されました。",
+        "publisher": "Circulation (quoting Nikkei Sangyo Shimbun)",
+        "quote": "久保田雅俊社長（34）もインテリジェンスを経て14年にサーキュレーションを創業した。"
       }
     ],
     "confidence": "high"
@@ -2829,6 +3049,38 @@
     "confidence": "high"
   },
   {
+    "id": "shintaro-yamada",
+    "person_en": "Shintaro Yamada",
+    "person_ja": "山田進太郎",
+    "origins": [
+      {
+        "id": "zynga-japan",
+        "period": "2010-2012",
+        "role": "General Manager (after Zynga acquired his company Unoh)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Mercari, Inc. (founded as Kouzoh)",
+        "name_ja": "株式会社メルカリ（設立時 株式会社コウゾウ）",
+        "founded": 2013,
+        "url": "https://about.mercari.com/",
+        "role": "founder & CEO",
+        "category": "marketplace",
+        "status": "listed: TSE Prime 4385"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://irbank.net/E34064/notes/InformationAboutOfficersTextBlock?f=S100UEYZ",
+        "title": "メルカリ 役員の状況 (有価証券報告書 第12期)",
+        "publisher": "IR BANK",
+        "quote": "2010年 9月 Zynga Japan株式会社ゼネラルマネージャー"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "shirabe-ogino",
     "person_en": "Shirabe Ogino",
     "person_ja": "荻野調",
@@ -2999,6 +3251,44 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "susumu-fujita",
+    "person_en": "Susumu Fujita",
+    "person_ja": "藤田晋",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "1997-1998",
+        "role": "sales"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "CyberAgent, Inc.",
+        "name_ja": "株式会社サイバーエージェント",
+        "founded": 1998,
+        "url": "https://www.cyberagent.co.jp/",
+        "category": "adtech",
+        "status": "listed: TSE Prime 4751",
+        "role": "founder & CEO (chairman since 2025)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.tech-tsushin.jp/interview/cyberagent/",
+        "title": "サイバーエージェント 代表取締役社長 藤田晋 Special Interview",
+        "publisher": "Tech通信",
+        "quote": "1997年に青山学院大学経営学部を卒業後、株式会社インテリジェンスに入社し、営業を担当。"
+      },
+      {
+        "url": "https://diamond.jp/ud/authors/58abbd6f7765611bd0a30300",
+        "title": "藤田晋 著者プロフィール",
+        "publisher": "Diamond Online",
+        "quote": "1997年に青山学院大学を卒業後、インテリジェンス（現パーソルキャリア）に入社。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "taisei-yoshida",
@@ -3766,6 +4056,38 @@
     "confidence": "high"
   },
   {
+    "id": "tomoya-nakano",
+    "person_en": "Tomoya Nakano",
+    "person_ja": "中野智哉",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "2002-2012",
+        "role": "job-ad corporate sales (DODA, an)"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "i-plug, Inc.",
+        "name_ja": "株式会社i-plug",
+        "founded": 2012,
+        "url": "https://i-plug.co.jp/",
+        "role": "founder & CEO (chairman since June 2026)",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 4177"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://i-plug.co.jp/company/officer/",
+        "title": "役員紹介",
+        "publisher": "i-plug",
+        "quote": "株式会社インテリジェンス（現パーソルグループ）に入社し、求人広告市場の法人営業を経験。2012年4月に株式会社i-plugを設立"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "toru-shimada",
     "person_en": "Toru Shimada",
     "person_ja": "島田亨",
@@ -4027,6 +4349,38 @@
     "confidence": "high"
   },
   {
+    "id": "yoshihide-arai",
+    "person_en": "Yoshihide Arai",
+    "person_ja": "新居佳英",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "1998-2003",
+        "role": "launched recruitment-agency business; head of subsidiary"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Atrae, Inc. (founded as I&G Partners)",
+        "name_ja": "株式会社アトラエ（設立時 株式会社I&Gパートナーズ）",
+        "founded": 2003,
+        "url": "https://atrae.co.jp/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Prime 6194"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.goodfind.jp/articles/576",
+        "title": "「誰かに感謝されるような価値あるサービスを創りたい」想いある事業を創り続けるテクノロジーカンパニー",
+        "publisher": "Goodfind",
+        "quote": "2003年9月に株式会社インテリジェンスを退社し、株式会社I&Gパートナーズ（現・アトラエ）を設立、代表取締役に就任。"
+      }
+    ],
+    "confidence": "medium"
+  },
+  {
     "id": "yoshihiro-nakahashi",
     "person_en": "Yoshihiro Nakahashi",
     "person_ja": "中橋義博",
@@ -4108,12 +4462,26 @@
         "id": "rakuten",
         "period": "2000-2004",
         "role": null
+      },
+      {
+        "id": "sony-communication-network",
+        "period": "1999-2000",
+        "role": null
       }
     ],
     "companies": [
       {
         "name_en": "GREE",
         "name_ja": "グリー株式会社（現グリーホールディングス）",
+        "founded": 2004,
+        "url": "https://hd.gree.net/",
+        "role": "founder & CEO",
+        "category": "gaming",
+        "status": "listed: TSE Prime 3632"
+      },
+      {
+        "name_en": "GREE Holdings, Inc. (founded as GREE, Inc.)",
+        "name_ja": "グリーホールディングス株式会社（設立時 グリー株式会社）",
         "founded": 2004,
         "url": "https://hd.gree.net/",
         "role": "founder & CEO",
@@ -4207,6 +4575,43 @@
     "confidence": "high"
   },
   {
+    "id": "yosuke-tsuji",
+    "person_en": "Yosuke Tsuji",
+    "person_ja": "辻庸介",
+    "origins": [
+      {
+        "id": "sony",
+        "period": "2001-2007",
+        "role": "accounting (headquarters)"
+      },
+      {
+        "id": "monex",
+        "period": "2004-2012",
+        "role": "seconded from Sony 2004, transferred 2007; CEO office"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "Money Forward, Inc.",
+        "name_ja": "株式会社マネーフォワード",
+        "founded": 2012,
+        "url": "https://corp.moneyforward.com/",
+        "role": "founder & CEO",
+        "category": "fintech",
+        "status": "listed: TSE Prime 3994"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://rikeinavi.com/guide/careerguide_topint_17a",
+        "title": "トップインタビュー（株式会社マネーフォワード 代表取締役社長 CEO 辻 庸介）",
+        "publisher": "理系ナビ",
+        "quote": "2001年京都大学農学部を卒業し、ソニー株式会社に入社。2004年マネックス証券に出向（その後転籍）。"
+      }
+    ],
+    "confidence": "high"
+  },
+  {
     "id": "yuichiro-fujita",
     "person_en": "Yuichiro Fujita",
     "person_ja": "藤田雄一郎",
@@ -4237,6 +4642,38 @@
       }
     ],
     "confidence": "medium"
+  },
+  {
+    "id": "yuichiro-shimizu",
+    "person_en": "Yuichiro Shimizu",
+    "person_ja": "志水雄一郎",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "from 1996",
+        "role": "launched doda"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "for Startups, Inc. (founded as Netjinzai Bank)",
+        "name_ja": "フォースタートアップス株式会社（設立時 ネットジンザイバンク）",
+        "founded": 2016,
+        "url": "https://www.forstartups.com/",
+        "role": "founder & CEO",
+        "category": "HR tech",
+        "status": "listed: TSE Growth 7089"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://business.nikkei.com/atcl/NBD/19/00119/00224/",
+        "title": "フォースタートアップス志水社長、日本を再び起業大国に",
+        "publisher": "日経ビジネス",
+        "quote": "96年慶応義塾大学環境情報学部卒、インテリジェンス（現パーソルキャリア）入社。"
+      }
+    ],
+    "confidence": "high"
   },
   {
     "id": "yuji-maeda",
@@ -4531,6 +4968,43 @@
       }
     ],
     "confidence": "high"
+  },
+  {
+    "id": "yusuke-hidaka",
+    "person_en": "Yusuke Hidaka",
+    "person_ja": "日高裕介",
+    "origins": [
+      {
+        "id": "intelligence",
+        "period": "1997-1998",
+        "role": "new-grad hire"
+      }
+    ],
+    "companies": [
+      {
+        "name_en": "CyberAgent, Inc.",
+        "name_ja": "株式会社サイバーエージェント",
+        "founded": 1998,
+        "url": "https://www.cyberagent.co.jp/",
+        "category": "adtech",
+        "status": "listed: TSE Prime 4751",
+        "role": "co-founder; director & executive vice president"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://next.rikunabi.com/journal/20171101_p/",
+        "title": "「フラグを立てる」感覚を持つとビジネスはもっと楽しくなる｜サイバーエージェント副社長 日高裕介さん",
+        "publisher": "リクナビNEXTジャーナル",
+        "quote": "慶應義塾大学卒業後、株式会社インテリジェンス（現・パーソルキャリア）に入社。同期入社だった藤田晋氏とともに1998年に株式会社サイバーエージェントを設立。"
+      },
+      {
+        "url": "https://blog.inst-inc.com/intelligencemafia/",
+        "title": "要望にお応えしてインテリジェンスマフィアを調べてみた",
+        "publisher": "inst-inc blog"
+      }
+    ],
+    "confidence": "medium"
   },
   {
     "id": "yusuke-kishida",

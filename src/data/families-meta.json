@@ -55,5 +55,10 @@
     "code": "MKJ",
     "short_en": "McKinsey Japan",
     "short_ja": "マッキンゼー日本支社"
+  },
+  "sony-communication-network": {
+    "code": "SCN",
+    "short_en": "So-net",
+    "short_ja": "ソネット"
   }
 }
