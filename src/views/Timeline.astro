@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Stamp from '../components/Stamp.astro';
-import { href, t, nameOf, personOf, type Lang } from '../i18n';
-import { families, members, chartLetter, companyId, outcomeOf, logoOf, fileNo, familyById, type Member, type Company } from '../lib/data';
+import { href, t, coName, personOf, type Lang } from '../i18n';
+import { families, members, chartLetter, companyId, outcomeOf, logoOf, fileNo, familyById, type Member, type Company, shortName } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -78,13 +78,13 @@ const base = import.meta.env.BASE_URL;
                 <line x1="0" x2={chartW} y1={top + l.depth * (ICON + 4) + 8} y2={top + l.depth * (ICON + 4) + 8} class="lane-rule" />
                 <a href={href(lang, `families/${l.f.id}/`)}>
                   <text x="0" y={mid + 5} class="lane-name">
-                    {chartLetter.get(l.f.id)} {nameOf(lang, l.f)}
+                    {chartLetter.get(l.f.id)} {shortName(lang, l.f)}
                   </text>
                 </a>
                 <line x1={xOf(born) - COL / 2} x2={chartW - 20} y1={mid} y2={mid} class="life" />
                 {l.f.founded >= START ? (
                   <rect x={xOf(l.f.founded) - 5} y={mid - 5} width="10" height="10" class="born">
-                    <title>{`${nameOf(lang, l.f)}: ${t(lang, 'family_born')} ${l.f.founded}`}</title>
+                    <title>{`${shortName(lang, l.f)}: ${t(lang, 'family_born')} ${l.f.founded}`}</title>
                   </rect>
                 ) : (
                   <text x={xOf(START) - COL / 2 + 2} y={mid - 6} class="since">
@@ -95,7 +95,7 @@ const base = import.meta.env.BASE_URL;
                   const file = logoOf(companyId(e.c));
                   const ix = xOf(e.year) - ICON / 2;
                   const iy = top + e.k * (ICON + 4);
-                  const label = `${e.year} ${nameOf(lang, e.c)} / ${personOf(lang, e.m)}`;
+                  const label = `${e.year} ${coName(lang, e.c)} / ${personOf(lang, e.m)}`;
                   return (
                     <a href={href(lang, `people/${e.m.id}/`)} aria-label={label}>
                       <rect x={ix - 1} y={iy - 1} width={ICON + 2} height={ICON + 2} class:list={['chip', outcomeOf(e.c.status)]} />
@@ -140,7 +140,7 @@ const base = import.meta.env.BASE_URL;
                   <li class="ev born-ev">
                     <Logo id={f.id} name={f.name_en} size={32} />
                     <span>
-                      <a href={href(lang, `families/${f.id}/`)}>{nameOf(lang, f)}</a>
+                      <a href={href(lang, `families/${f.id}/`)}>{shortName(lang, f)}</a>
                       <span class="pencil"> {t(lang, 'family_born')}</span>
                     </span>
                   </li>
@@ -151,7 +151,7 @@ const base = import.meta.env.BASE_URL;
                     <li class="ev">
                       <Logo id={companyId(e.c)} name={e.c.name_en} size={32} />
                       <span class="ev-body">
-                        <span class="ev-co">{nameOf(lang, e.c)}</span>
+                        <span class="ev-co">{coName(lang, e.c)}</span>
                         <span>
                           <a href={href(lang, `people/${e.m.id}/`)}>{personOf(lang, e.m)}</a>
                           <span class="pencil">
@@ -159,7 +159,7 @@ const base = import.meta.env.BASE_URL;
                             {lang === 'ja' ? '(' : '(from '}
                             {e.m.origins
                               .filter((o) => familyById.has(o.id))
-                              .map((o) => nameOf(lang, familyById.get(o.id)!))
+                              .map((o) => shortName(lang, familyById.get(o.id)!))
                               .join(lang === 'ja' ? '・' : ', ')}
                             {lang === 'ja' ? '出身)' : ')'}
                           </span>

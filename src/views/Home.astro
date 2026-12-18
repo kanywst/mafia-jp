@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Tally from '../components/Tally.astro';
-import { href, t, nameOf, personOf, AS_OF, type Lang } from '../i18n';
+import { href, t, personOf, AS_OF, type Lang } from '../i18n';
 import {
   ranking,
   families,
@@ -13,6 +13,7 @@ import {
   bestOutcome,
   members,
   slug,
+  shortName,
 } from '../lib/data';
 
 interface Props {
@@ -88,7 +89,7 @@ const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.membe
                         <span class="letter">
                           {t(lang, 'chart_of')} {chartLetter.get(r.family.id)}
                         </span>
-                        <span class="fname">{nameOf(lang, r.family)}</span>
+                        <span class="fname">{shortName(lang, r.family)}</span>
                       </span>
                     </a>
                   </th>
@@ -126,9 +127,9 @@ const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.membe
         <div class="arc-scroll">
           <svg
             class="arcs"
-            viewBox={`0 0 ${arcW} ${arcH + 70}`}
+            viewBox={`0 0 ${arcW} ${arcH + 80}`}
             width={arcW}
-            height={arcH + 70}
+            height={arcH + 80}
             role="img"
             aria-labelledby="arc-t"
           >
@@ -141,20 +142,21 @@ const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.membe
               return c.members.map((m, k) => (
                 <a href={href(lang, `people/${m.id}/`)}>
                   <path d={`M${x1} ${baseY} A ${r} ${r - k * 4} 0 0 1 ${x2} ${baseY}`} class="arc">
-                    <title>{`${personOf(lang, m)}: ${nameOf(lang, familyById.get(c.a)!)} / ${nameOf(lang, familyById.get(c.b)!)}`}</title>
+                    <title>{`${personOf(lang, m)}: ${shortName(lang, familyById.get(c.a)!)} / ${shortName(lang, familyById.get(c.b)!)}`}</title>
                   </path>
                 </a>
               ));
             })}
-            {arcFamilies.map((f) => (
+            {arcFamilies.map((f, i) => (
               <a href={href(lang, `families/${f.id}/`)}>
                 <g transform={`translate(${xOf.get(f.id)} ${baseY})`}>
                   <rect x="-5" y="-5" width="10" height="10" class="node" />
                   <text y="26" text-anchor="middle" class="nlabel">
                     {chartLetter.get(f.id)}
                   </text>
-                  <text y="44" text-anchor="middle" class="nname">
-                    {nameOf(lang, f)}
+                  {/* stagger names so neighbours never collide */}
+                  <text y={i % 2 ? 60 : 42} text-anchor="middle" class="nname">
+                    {shortName(lang, f)}
                   </text>
                 </g>
               </a>
@@ -165,7 +167,7 @@ const sortedCross = crossovers.slice().sort((x, y) => y.members.length - x.membe
           {sortedCross.map((c) => (
             <li>
               <span class="pair">
-                {nameOf(lang, familyById.get(c.a)!)} / {nameOf(lang, familyById.get(c.b)!)}
+                {shortName(lang, familyById.get(c.a)!)} / {shortName(lang, familyById.get(c.b)!)}
               </span>
               <span class="who">
                 {c.members.map((m, i) => (

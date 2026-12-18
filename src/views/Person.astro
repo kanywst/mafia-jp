@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Stamp from '../components/Stamp.astro';
-import { href, t, nameOf, personOf, AS_OF, REPO, type Lang } from '../i18n';
+import { href, t, coName, personOf, AS_OF, REPO, type Lang } from '../i18n';
 import {
   type Member,
   familyById,
@@ -13,6 +13,7 @@ import {
   membersOf,
   statusDetail,
   companyAsFamily,
+  shortName,
 } from '../lib/data';
 
 interface Props {
@@ -62,7 +63,7 @@ const altName = lang === 'ja' ? m.person_en : m.person_ja;
                     <li class="origin">
                       <Logo id={f.id} name={f.name_en} size={28} />
                       <span>
-                        <a href={href(lang, `families/${f.id}/`)}>{nameOf(lang, f)}</a>
+                        <a href={href(lang, `families/${f.id}/`)}>{shortName(lang, f)}</a>
                         <span class="pencil">
                           {' '}
                           ({t(lang, 'chart_of')} {chartLetter.get(f.id)})
@@ -90,7 +91,7 @@ const altName = lang === 'ja' ? m.person_en : m.person_ja;
                       <Logo id={companyId(c)} name={c.name_en} size={48} />
                       <span class="co-body">
                         <span class="co-name">
-                          {c.url ? <a href={c.url}>{nameOf(lang, c)}</a> : nameOf(lang, c)}
+                          {c.url ? <a href={c.url}>{coName(lang, c)}</a> : coName(lang, c)}
                         </span>
                         <span class="sub num">
                           {[c.founded, c.role, c.category].filter(Boolean).join(' / ')}
@@ -139,7 +140,7 @@ const altName = lang === 'ja' ? m.person_en : m.person_ja;
         <section aria-labelledby="rel-h">
           <div class="exhibit">
             <h2 id="rel-h">
-              {t(lang, 'related')}: {nameOf(lang, familyById.get(home.id)!)}
+              {t(lang, 'related')}: {shortName(lang, familyById.get(home.id)!)}
             </h2>
           </div>
           <ul class="related">
@@ -148,7 +149,7 @@ const altName = lang === 'ja' ? m.person_en : m.person_ja;
                 <a href={href(lang, `people/${x.id}/`)}>
                   <span class="fileno-s num">{fileNo(x)}</span>
                   <span class="r-name">{personOf(lang, x)}</span>
-                  <span class="pencil r-co">{x.companies.map((c) => nameOf(lang, c)).join(', ')}</span>
+                  <span class="pencil r-co">{x.companies.map((c) => coName(lang, c)).join(', ')}</span>
                 </a>
               </li>
             ))}

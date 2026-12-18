@@ -69,3 +69,10 @@ test('lineage draws every family once and every member at least once', () => {
   assert.deepEqual(new Set(famSeen), new Set(families.map((f) => f.id)));
   for (const m of members) assert.ok(memSeen.has(m.id), m.id);
 });
+
+test('shortName drops parentheticals and honours overrides', async () => {
+  const { shortName, families: fs } = await import('../src/lib/data');
+  const line = fs.find((f) => f.id === 'line');
+  if (line) assert.equal(shortName('en', line), 'LINE');
+  for (const f of fs) assert.ok(!/[(（]/.test(shortName('en', f)), `${f.id}: ${shortName('en', f)}`);
+});

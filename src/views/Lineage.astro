@@ -1,8 +1,8 @@
 ---
 import { hierarchy, tree } from 'd3-hierarchy';
 import Base from '../layouts/Base.astro';
-import { href, t, nameOf, personOf, type Lang } from '../i18n';
-import { lineage, chartLetter, companyId, logoOf, outcomeOf, families, members, generationCount, type LNode } from '../lib/data';
+import { href, t, coName, personOf, type Lang } from '../i18n';
+import { lineage, chartLetter, companyId, logoOf, outcomeOf, families, members, generationCount, type LNode, shortName } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -103,7 +103,7 @@ const plateText = lang === 'ja' ? 13 : 16;
                   {t(lang, 'chart_of')} {chartLetter.get(n.family.id)} / {n.family.founded}
                 </text>
                 <text x={x + 60} y={y + 40} class="boss-name">
-                  {trunc(nameOf(lang, n.family), lang === 'ja' ? 12 : 20)}
+                  {trunc(shortName(lang, n.family), lang === 'ja' ? 12 : 20)}
                 </text>
               </a>
             );
@@ -124,7 +124,7 @@ const plateText = lang === 'ja' ? 13 : 16;
                   </text>
                 )}
                 <text x={x + 50} y={y + 20} class="co-name" style={`font-size:${plateText}px`}>
-                  {trunc(nameOf(lang, n.company), lang === 'ja' ? 14 : 24)}
+                  {trunc(coName(lang, n.company), lang === 'ja' ? 14 : 24)}
                 </text>
                 <text x={x + 50} y={y + 38} class="who">
                   {n.company.founded ?? '----'} {trunc(personOf(lang, n.member), 18)}
@@ -132,7 +132,7 @@ const plateText = lang === 'ja' ? 13 : 16;
                 </text>
                 {out === 'listed' && <rect x={x + PW - 8} y={y} width="8" height={PH} class="listed-bar" />}
                 <title>
-                  {`${nameOf(lang, n.company)} (${n.company.founded ?? '?'}) / ${personOf(lang, n.member)} / ${t(lang, out)}`}
+                  {`${coName(lang, n.company)} (${n.company.founded ?? '?'}) / ${personOf(lang, n.member)} / ${t(lang, out)}`}
                 </title>
               </a>
             );

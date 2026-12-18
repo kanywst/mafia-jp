@@ -111,6 +111,8 @@ h3 {
 }
 
 :lang(ja) :is(h1, h2, h3) {
+  /* break between phrases, never inside a katakana word */
+  word-break: auto-phrase;
   line-height: 1.35;
   font-feature-settings: 'palt';
   letter-spacing: 0.02em;

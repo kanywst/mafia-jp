@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Stamp from '../components/Stamp.astro';
-import { href, t, nameOf, personOf, type Lang } from '../i18n';
-import { members, families, familyById, fileNo, outcomeOf, companyId } from '../lib/data';
+import { href, t, coName, personOf, type Lang } from '../i18n';
+import { members, families, familyById, fileNo, outcomeOf, companyId, shortName } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -25,7 +25,7 @@ const rows = members.slice().sort((a, b) => fileNo(a).localeCompare(fileNo(b)));
         <span>{t(lang, 'col_family')}</span>
         <select id="fam">
           <option value="">{lang === 'ja' ? 'すべて' : 'All'}</option>
-          {families.map((f) => <option value={f.id}>{nameOf(lang, f)}</option>)}
+          {families.map((f) => <option value={f.id}>{shortName(lang, f)}</option>)}
         </select>
       </label>
       <p class="count pencil" aria-live="polite"><span id="n">{rows.length}</span> / {rows.length}</p>
@@ -71,7 +71,7 @@ const rows = members.slice().sort((a, b) => fileNo(a).localeCompare(fileNo(b)));
                       <>
                         {i > 0 && <br />}
                         <a class="fam" href={href(lang, `families/${o.id}/`)}>
-                          {nameOf(lang, familyById.get(o.id)!)}
+                          {shortName(lang, familyById.get(o.id)!)}
                         </a>
                       </>
                     ))}
@@ -82,7 +82,7 @@ const rows = members.slice().sort((a, b) => fileNo(a).localeCompare(fileNo(b)));
                       <li>
                         <Logo id={companyId(c)} name={c.name_en} size={28} />
                         <span class="co">
-                          {nameOf(lang, c)} <span class="num pencil">{c.founded}</span>
+                          {coName(lang, c)} <span class="num pencil">{c.founded}</span>
                         </span>
                         <Stamp lang={lang} outcome={outcomeOf(c.status)} seed={fileNo(m) + c.name_en} size="s" />
                       </li>

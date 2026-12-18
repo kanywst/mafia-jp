@@ -55,7 +55,7 @@ export const slug = (s: string) =>
 
 export const companyId = (c: Pick<Company, 'name_en'>) => slug(c.name_en);
 
-const meta = metaJson as Record<string, { code: string }>;
+const meta = metaJson as Record<string, { code: string; short_en?: string; short_ja?: string }>;
 const logos = logosJson as Record<string, string>;
 export const logoOf = (id: string): string | null => logos[id] ?? null;
 
@@ -65,6 +65,15 @@ export const members = membersJson as Member[];
 /** Chart letter, in founding order, like the lettered exhibits of the 1963 hearings. */
 export const chartLetter = new Map(families.map((f, i) => [f.id, String.fromCharCode(65 + i)]));
 export const familyById = new Map(families.map((f) => [f.id, f]));
+/** Display name for a family: the meta override, else the name without its parenthetical and legal suffix. */
+const trim = (s: string) =>
+  s
+    .replace(/\s*[(（].*?[)）]\s*/g, ' ')
+    .replace(/,?\s*(Inc\.|Co\.,? Ltd\.|Ltd\.|Corporation|Holdings)$/i, '')
+    .replace(/^株式会社|株式会社$/g, '')
+    .trim();
+export const shortName = (lang: 'en' | 'ja', f: Family) =>
+  (lang === 'ja' ? meta[f.id]?.short_ja : meta[f.id]?.short_en) ?? trim(lang === 'ja' ? f.name_ja : f.name_en);
 export const codeOf = (familyId: string) => meta[familyId]?.code ?? familyId.slice(0, 3).toUpperCase();
 
 /** earliest founding year among a member's companies */
@@ -139,7 +148,7 @@ const MARKETS_JA: [RegExp, string][] = [
 ];
 /** The part of a status after its outcome word, e.g. "TSE Prime 6098". */
 export const statusDetail = (lang: 'en' | 'ja', status: string) => {
-  let s = status.replace(/^(listed|private|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '').replace(/\)$/, '');
+  let s = status.replace(/^(listed|private|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '');
   if (lang === 'ja') for (const [re, ja] of MARKETS_JA) s = s.replace(re, ja);
   return s.trim();
 };

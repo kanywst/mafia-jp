@@ -1,5 +1,6 @@
 export type Lang = 'en' | 'ja';
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+// import.meta.env only exists under Vite; unit tests import this file directly
+const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 
 /** path is site-relative without the base, e.g. "families/recruit/" or "" */
 export const href = (lang: Lang, path = '') => `${BASE}/${lang === 'ja' ? 'ja/' : ''}${path}`;
@@ -95,6 +96,12 @@ export type Key = keyof typeof dict;
 export const t = (lang: Lang, key: Key) => dict[key][lang];
 
 export const nameOf = (lang: Lang, x: { name_en: string; name_ja: string }) => (lang === 'ja' ? x.name_ja : x.name_en);
+/** A company name without its legal form, for plates and lists. */
+export const coName = (lang: Lang, x: { name_en: string; name_ja: string }) =>
+  nameOf(lang, x)
+    .replace(/^(株式会社|合同会社)\s*|\s*(株式会社|合同会社)(?=\s*[(（]|$)/g, '')
+    .replace(/,?\s+(Inc\.|Co\.,?\s*Ltd\.|Ltd\.|K\.K\.)(?=\s*\(|$)/g, '')
+    .trim();
 export const personOf = (lang: Lang, x: { person_en: string; person_ja: string }) => (lang === 'ja' ? x.person_ja : x.person_en);
 
 export const AS_OF = '2026-12-19';

@@ -9,28 +9,38 @@
     "code": "GRE"
   },
   "mixi": {
-    "code": "MXI"
+    "code": "MXI",
+    "short_en": "mixi",
+    "short_ja": "ミクシィ"
   },
   "cyberagent": {
     "code": "CYA"
   },
   "livedoor": {
-    "code": "LVD"
+    "code": "LVD",
+    "short_en": "Livedoor",
+    "short_ja": "ライブドア"
   },
   "rakuten": {
     "code": "RKT"
   },
   "yahoo-japan": {
-    "code": "YHJ"
+    "code": "YHJ",
+    "short_en": "Yahoo! JAPAN",
+    "short_ja": "ヤフー"
   },
   "google-japan": {
-    "code": "GGJ"
+    "code": "GGJ",
+    "short_en": "Google Japan",
+    "short_ja": "グーグル日本法人"
   },
   "mercari": {
     "code": "MRC"
   },
   "line": {
-    "code": "LIN"
+    "code": "LIN",
+    "short_en": "LINE",
+    "short_ja": "LINE"
   },
   "smartnews": {
     "code": "SMN"
@@ -42,6 +52,8 @@
     "code": "MFW"
   },
   "mckinsey-japan": {
-    "code": "MKJ"
+    "code": "MKJ",
+    "short_en": "McKinsey Japan",
+    "short_ja": "マッキンゼー日本支社"
   }
 }

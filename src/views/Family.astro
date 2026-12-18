@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Stamp from '../components/Stamp.astro';
-import { href, t, nameOf, personOf, type Lang } from '../i18n';
+import { href, t, nameOf, coName, personOf, type Lang } from '../i18n';
 import {
   type Family,
   membersOf,
@@ -15,6 +15,7 @@ import {
   familyById,
   ranking,
   statusDetail,
+  shortName,
 } from '../lib/data';
 
 interface Props {
@@ -29,10 +30,11 @@ const rank = ranking.find((r) => r.family.id === family.id)!;
 type PlateT = { m: (typeof ms)[number]; c: (typeof ms)[number]['companies'][number] };
 const plates: PlateT[] = ms.flatMap((m) => m.companies.map((c) => ({ m, c })));
 const eraOf = (y: number | null) => (y == null ? 0 : y < 2000 ? 1990 : Math.floor(y / 10) * 10);
-const eras = [...new Set(plates.map((p) => eraOf(p.c.founded)))].sort((a, b) => a - b);
+// unknown years (0) go last
+const eras = [...new Set(plates.map((p) => eraOf(p.c.founded)))].sort((a, b) => (a || 9999) - (b || 9999));
 const eraLabel = (e: number) =>
   e === 0 ? (lang === 'ja' ? '年不明' : 'Year unknown') : e === 1990 ? (lang === 'ja' ? '〜1999年' : 'Up to 1999') : lang === 'ja' ? `${e}年代` : `${e}s`;
-const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en} family`;
+const title = lang === 'ja' ? `${shortName(lang, family)}一家` : `The ${shortName(lang, family)} family`;
 ---
 
 <Base
@@ -40,8 +42,8 @@ const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en}
   path={`families/${family.id}/`}
   title={title}
   description={lang === 'ja'
-    ? `${family.name_ja}出身の創業者${ms.length}人と、その会社。`
-    : `${ms.length} founders who came out of ${family.name_en}, and what they built.`}
+    ? `${shortName(lang, family)}出身の創業者${ms.length}人と、その会社。`
+    : `${ms.length} founders who came out of ${shortName(lang, family)}, and what they built.`}
 >
   <section class="wrap head">
     <p class="file num">
@@ -49,9 +51,11 @@ const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en}
     </p>
     <h1>{title}</h1>
     <p class="pencil">
-      {ms.length}
-      {t(lang, 'members_n')}.
-      {lang === 'ja' ? `うち上場${rank.listed}社、買収${rank.acquired}社。` : `${rank.listed} listed, ${rank.acquired} acquired.`}
+      {
+        lang === 'ja'
+          ? `${ms.length}人の創業者を収録。うち上場${rank.listed}社、買収${rank.acquired}社。`
+          : `${ms.length} founders on file. ${rank.listed} listed, ${rank.acquired} acquired.`
+      }
     </p>
   </section>
 
@@ -91,7 +95,7 @@ const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en}
                       <a class="plate-link" href={href(lang, `people/${m.id}/`)}>
                         <span class="plate-top">
                           <Logo id={companyId(c)} name={c.name_en} size={40} />
-                          <span class="co">{nameOf(lang, c)}</span>
+                          <span class="co">{coName(lang, c)}</span>
                         </span>
                         <span class="person">{personOf(lang, m)}</span>
                         <span class="meta num">
@@ -107,7 +111,7 @@ const title = lang === 'ja' ? `${family.name_ja}一家` : `The ${family.name_en}
                           {others.map((o, i) => (
                             <>
                               {i > 0 && ', '}
-                              <a href={href(lang, `families/${o.id}/`)}>{nameOf(lang, familyById.get(o.id)!)}</a>
+                              <a href={href(lang, `families/${o.id}/`)}>{shortName(lang, familyById.get(o.id)!)}</a>
                             </>
                           ))}
                         </span>
