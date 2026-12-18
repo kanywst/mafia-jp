@@ -1,0 +1,47 @@
+{
+  "recruit": {
+    "code": "RCT"
+  },
+  "dena": {
+    "code": "DNA"
+  },
+  "gree": {
+    "code": "GRE"
+  },
+  "mixi": {
+    "code": "MXI"
+  },
+  "cyberagent": {
+    "code": "CYA"
+  },
+  "livedoor": {
+    "code": "LVD"
+  },
+  "rakuten": {
+    "code": "RKT"
+  },
+  "yahoo-japan": {
+    "code": "YHJ"
+  },
+  "google-japan": {
+    "code": "GGJ"
+  },
+  "mercari": {
+    "code": "MRC"
+  },
+  "line": {
+    "code": "LIN"
+  },
+  "smartnews": {
+    "code": "SMN"
+  },
+  "sansan": {
+    "code": "SNS"
+  },
+  "money-forward": {
+    "code": "MFW"
+  },
+  "mckinsey-japan": {
+    "code": "MKJ"
+  }
+}
