@@ -117,7 +117,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
                   </text>
                 )}
                 <text x={x + 50} y={y + 20} class="co-name" style={`font-size:${plateText}px`}>
-                  {trunc(coName(lang, n.company), lang === 'ja' ? 14 : 24)}
+                  {trunc(coName(lang, n.company).replace(/\s*[(（].*?[)）]/g, ''), lang === 'ja' ? 14 : 24)}
                 </text>
                 <text x={x + 50} y={y + 38} class="who">
                   {n.company.founded ?? '?'} {trunc(personOf(lang, n.member), 20)}

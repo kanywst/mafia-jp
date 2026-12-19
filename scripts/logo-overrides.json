@@ -114,5 +114,29 @@
   },
   "monex": {
     "commons": "Monex Group logo.svg"
+  },
+  "ricksoft": {
+    "skip": true
+  },
+  "splink": {
+    "skip": true
+  },
+  "mistwalker": {
+    "skip": true
+  },
+  "trys-founded-as-tryon": {
+    "skip": true
+  },
+  "voyage-capital": {
+    "skip": true
+  },
+  "lpixel": {
+    "skip": true
+  },
+  "monolith-soft": {
+    "skip": true
+  },
+  "zynga-japan": {
+    "skip": true
   }
 }
