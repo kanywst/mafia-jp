@@ -252,3 +252,9 @@ select {
   max-width: 100%;
   min-height: 44px;
 }
+
+main :is(p, li, td, .ev-body) a:not(.node, .fam-id, .tag, .who, .more, .ev-co) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+main :is(p, li, td) a:hover { text-decoration-thickness: 2px; }

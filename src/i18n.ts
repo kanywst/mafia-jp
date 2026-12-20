@@ -25,12 +25,12 @@ const dict = {
   search_label: { en: 'Find a person or company', ja: '人物・会社を探す' },
   search_ph: { en: 'e.g. Mercari, 山田進太郎', ja: '例: メルカリ、山田進太郎' },
   search_go: { en: 'Search', ja: '探す' },
-  chain_title: { en: 'Families that came out of families', ja: '一家から生まれた一家' },
+  chain_title: { en: 'Families that came out of families', ja: '起業家を輩出した企業の系譜' },
   chain_deck: {
     en: 'Each company was founded by someone from the one on its left, and has produced founders of its own.',
     ja: '右の会社は左の会社の出身者が作り、そこからも起業家が出ている。',
   },
-  families_title: { en: 'Families', ja: '一家' },
+  families_title: { en: 'Families', ja: '出身企業' },
   families_deck: {
     en: 'Companies whose former employees founded at least one company. The bar is the number of founders on file.',
     ja: '出身者が会社を作った企業。棒の長さは収録した創業者の数。',
@@ -38,10 +38,10 @@ const dict = {
   sort_founders: { en: 'Most founders', ja: '創業者が多い順' },
   sort_listed: { en: 'Most listed', ja: '上場が多い順' },
   sort_oldest: { en: 'Oldest', ja: '古い順' },
-  cross_title: { en: 'People who passed through two families', ja: '二つの一家を渡った人' },
+  cross_title: { en: 'People who passed through two families', ja: '複数の企業に在籍した起業家' },
   cross_deck: {
     en: 'Founders whose careers ran through more than one company on this site.',
-    ja: '経歴の中に、このサイトの一家が二つ以上ある創業者。',
+    ja: '経歴の中に、この名鑑の出身企業が複数ある人。',
   },
   family_of: { en: 'Alumni of', ja: '出身' },
   founded_by: { en: 'Founded', ja: '設立' },

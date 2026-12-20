@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { href, t, personOf, coName, type Lang } from '../i18n';
+import { href, AS_OF, t, personOf, coName, type Lang } from '../i18n';
 import { ranking, members, slug, shortName, colorOf, chains, alumniCompanies, familyById, companyId, outcomeOf, families } from '../lib/data';
 
 interface Props {
@@ -31,7 +31,7 @@ const crossers = members
 <Base lang={lang} path="">
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="eyebrow"><span>{ja ? '独立系データガイド' : 'An independent field guide'}</span><span>Japan · 01</span></p>
+      <p class="eyebrow"><span>{ja ? '日本の起業家名鑑' : 'Founder directory'}</span><span>{AS_OF}</span></p>
       <h1>{t(lang, 'home_title')}</h1>
       <p class="deck">{t(lang, 'home_deck')}</p>
       <form class="search" action={href(lang, 'roster/')} method="get" role="search">
@@ -194,7 +194,7 @@ const crossers = members
     grid-template-columns: minmax(0, 1fr) minmax(190px, 245px);
     align-items: end;
     gap: clamp(2rem, 8vw, 8rem);
-    padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
     border-bottom: 1px solid var(--line-strong);
   }
   .hero-copy { max-width: 760px; }
@@ -293,7 +293,7 @@ const crossers = members
     border: 0;
     border-radius: 0;
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
     cursor: pointer;
   }
   .search button:hover { background: var(--ink); }
@@ -493,8 +493,8 @@ const crossers = members
     font-size: 0.8rem;
     font-weight: 500;
     padding: 1px 10px;
-    border-radius: 999px;
-    border: 1.5px solid var(--c);
+    border-radius: 0;
+    border-left: 3px solid var(--c);
   }
   .then {
     font-size: 0.85rem;

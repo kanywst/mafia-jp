@@ -48,6 +48,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
           : `${families.length} families, ${members.length} founders, ${generationCount - 1} generations. ${t(lang, 'lineage_deck')}`
       }
     </p>
+    <div class="tools">
     <label>{lang === 'ja' ? '企業へ移動 ' : 'Jump to employer '}
       <select id="jump"><option value="">—</option>
         {families.map(f => <option value={f.id}>{shortName(lang,f)}</option>)}
@@ -58,6 +59,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
     </label>
     <button id="next">{lang === 'ja' ? '次の一致' : 'Next match'}</button>
     <output id="matches" aria-live="polite"></output>
+    </div>
     <div class="seg zoom" role="group" aria-label={lang === 'ja' ? '表示サイズ' : 'Zoom'}>
       <button type="button" data-z="fit" aria-pressed="false">{lang === 'ja' ? '幅に合わせる' : 'Fit width'}</button>
       <button type="button" data-z="1" aria-pressed="true">{lang === 'ja' ? '原寸' : 'Actual size'}</button>
@@ -196,6 +198,9 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
 </script>
 
 <style>
+  .tools {display:flex; flex-wrap:wrap; align-items:center}
+  .tools input {width:14rem}
+  .tools select {width:15rem}
   .zoom, label { margin:4px; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; max-width:95%; }
   input, #next { font:inherit; padding:.5rem; max-width:100%; color:var(--ink); background:var(--bg); border:1px solid var(--line-strong); }
   #next {cursor:pointer}
@@ -215,7 +220,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
   .sheet-scroll {
     margin: 1.25rem var(--gutter) 0;
     overflow: auto;
-    max-height: 85vh;
+    height: 70vh;
     border: 1px solid var(--line);
     border-radius: 2px;
     background: var(--panel);

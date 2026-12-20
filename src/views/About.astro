@@ -28,7 +28,7 @@ const sources = members.reduce((n, m) => n + m.sources.length, 0);
             company's press release, a long interview with the founder in an established outlet. Wikipedia is used to find leads, never as the source.
           </p>
           <p>
-            Pages marked "from the person or the company" rest on the company, its filings, or the founder's own words. The rest rest on press
+            Pages marked "from the person or the company" rest on the company, its filings, or the founder's own words. Other entries rely on press
             reports. Founding years come from the company's corporate profile where it gives one. Outcomes (listed, acquired, private, closed) are as
             of {AS_OF}.
           </p>
@@ -54,19 +54,19 @@ const sources = members.reduce((n, m) => n + m.sources.length, 0);
         <>
           <h2>載せる条件</h2>
           <p>
-            {families.length}の一家のどこかに社員か役員として在籍し(インターンは数えない)、その後に別の会社を創業・共同創業した人を載せている。他人が作った会社の社長になった人は載せていない。
+            {families.length}社の出身企業のどこかに社員か役員として在籍し(インターンは数えない)、その後に別の会社を創業・共同創業した人を載せている。他人が作った会社の社長になった人は載せていない。
           </p>
           <h2>根拠</h2>
           <p>
-            各人物のページには根拠にしたページを並べている(全部で{sources}件)。そのうち少なくとも1件は、その人が一家に在籍していたことを明記しており、ページにはその一文を引用している。ページはすべて実際に開いて確認した。優先順は、会社の公式サイトや有価証券報告書、会社のプレスリリース、信頼できる媒体での本人の長いインタビュー。Wikipedia
+            各人物のページには根拠にしたページを並べている(全部で{sources}件)。そのうち少なくとも1件は、その人が出身企業に在籍していたことを明記しており、ページにはその一文を引用している。ページはすべて実際に開いて確認した。優先順は、会社の公式サイトや有価証券報告書、会社のプレスリリース、信頼できる媒体での本人の長いインタビュー。Wikipedia
             は手がかりを探すのに使っただけで、根拠にはしていない。
           </p>
           <p>
             「本人・会社の発信」と書かれたページは、会社、届出書類、本人の発言に基づく。それ以外は報道に基づく。設立年は、会社概要に記載があればそれに従った。上場・買収・非上場・解散の区分は{AS_OF}時点。
           </p>
-          <h2>これは何ではないか</h2>
+          <h2>集計の範囲</h2>
           <p>
-            網羅的な名簿ではない。開けるページで一家とのつながりを確認できなかった人は外したので、数字は下限と考えてほしい。ランキングは創業者を何人出したかを数えたもので、働きやすさの評価ではない。
+            網羅的な名簿ではない。開けるページで出身企業とのつながりを確認できなかった人は外したので、数字は下限と考えてほしい。ランキングは創業者を何人出したかを数えたもので、働きやすさの評価ではない。
           </p>
           <h2>これから増やす方法</h2>
           <p>
