@@ -26,6 +26,7 @@ export type Company = {
 };
 export type Member = {
   id: string;
+  aliases?: string[];
   person_en: string;
   person_ja: string;
   origins: { id: string; period: string | null; role: string | null }[];
@@ -167,7 +168,7 @@ export const statusDetail = (lang: 'en' | 'ja', status: string) => {
   const merged = status.match(/^merged\s+into\s+(.+)$/i);
   if (acquired) return lang === 'ja' ? `買収: ${acquired[1]}` : `by ${acquired[1]}`;
   if (merged) return lang === 'ja' ? `合併: ${merged[1]}` : `into ${merged[1]}`;
-  let s = status.replace(/^(listed|private|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '');
+  let s = status.replace(/^(listed|private|acquired|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '');
   if (lang === 'ja') for (const [re, ja] of MARKETS_JA) s = s.replace(re, ja);
   return s.trim();
 };

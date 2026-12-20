@@ -50,7 +50,7 @@ STATUS={
  'active':'private',
  'not verified':'private',
  '30min. business sold to IID, Inc. in 2014':'private (its 30min. business was sold to IID, Inc. in 2014)',
- 'taken private (Carlyle tender offer, delisted 2023)':'delisted: taken private after a Carlyle tender offer (2023)',
+ 'taken private (Carlyle tender offer, delisted 2023)':'private: taken private after a Carlyle tender offer (2023)',
  'sold 2019 (as Xevo)':'acquired 2019 (as Xevo)',
  'subsidiary of IG Port (TSE Standard 3791)':'acquired: subsidiary of IG Port (TSE Standard 3791)',
 }

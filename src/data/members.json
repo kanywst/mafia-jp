@@ -2872,6 +2872,11 @@
         "id": "recruit",
         "period": "2006-2009",
         "role": "new business development (事業開発室)"
+      },
+      {
+        "id": "livedoor",
+        "period": null,
+        "role": "joined after Livedoor acquired his message-board business (Shitaraba)"
       }
     ],
     "companies": [
@@ -2900,46 +2905,29 @@
         "title": "古川 健介先生の授業・動画",
         "publisher": "Schoo",
         "quote": "2006年、株式会社リクルートに入社、事業開発室にて新規事業立ち上げを担当。2009年6月リクルートを退職"
-      }
-    ],
-    "confidence": "high"
-  },
-  {
-    "id": "kensuke-furukawa-kensuu",
-    "person_en": "Kensuke Furukawa (kensuu)",
-    "person_ja": "古川健介（けんすう）",
-    "origins": [
-      {
-        "id": "livedoor",
-        "period": null,
-        "role": "joined after Livedoor acquired his message-board business (Shitaraba)"
       },
-      {
-        "id": "recruit",
-        "period": null,
-        "role": null
-      }
-    ],
-    "companies": [
-      {
-        "name_en": "nanapi (founded as Rocket Start)",
-        "name_ja": "株式会社nanapi（旧ロケットスタート）",
-        "founded": 2009,
-        "url": null,
-        "role": "co-founder & CEO",
-        "category": "media",
-        "status": "acquired by KDDI group (2014); merged into Supership (2015)"
-      }
-    ],
-    "sources": [
       {
         "url": "https://www.globiscapital.co.jp/ja/articles/finance_kensuu",
         "title": "ファイナンスに苦手意識のある起業家は多い？―nanapi・古川健介",
         "publisher": "Globis Capital Partners",
         "quote": "その後ライブドア、リクルートなどを経て、2009年、ハウツーサイト「nanapi」を運営するロケットスタート（後のnanapi）を共同創業。"
+      },
+      {
+        "url": "https://www.globiscapital.co.jp/ja/companies/nanapi",
+        "title": "株式会社nanapi（会社設立・M&A）",
+        "publisher": "Globis Capital Partners"
+      },
+      {
+        "url": "https://www.atpress.ne.jp/news/12058",
+        "title": "nanapi サービス開始（2009年）",
+        "publisher": "株式会社ロケットスタート"
       }
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "aliases": [
+      "けんすう",
+      "kensuu"
+    ]
   },
   {
     "id": "kenta-kurahashi",
@@ -4915,7 +4903,7 @@
         "url": "https://www.uzabase.com/",
         "role": "co-founder",
         "category": "SaaS",
-        "status": "delisted: taken private after a Carlyle tender offer (2023)"
+        "status": "private: taken private after a Carlyle tender offer (2023)"
       }
     ],
     "sources": [

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import StatusPill from '../components/StatusPill.astro';
 import { href, t, coName, personOf, REPO, type Lang } from '../i18n';
-import { type Member, familyById, companyId, membersOf, companyAsFamily, shortName, colorOf } from '../lib/data';
+import { type Member, companies as registry, firstYear, familyById, companyId, membersOf, companyAsFamily, shortName, colorOf } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -13,7 +13,12 @@ const { lang, m } = Astro.props;
 const ja = lang === 'ja';
 const fams = m.origins.filter((o) => familyById.has(o.id));
 const home = fams[0] ? familyById.get(fams[0].id)! : null;
-const neighbours = home ? membersOf(home.id).filter((x) => x.id !== m.id) : [];
+const related = new Set(fams.flatMap(o => membersOf(o.id)));
+related.delete(m);
+const score = (x: Member) => x.origins.filter(o => fams.some(f => f.id === o.id)).length * 2
+  + Number(x.companies.some(c => m.companies.some(k => k.category === c.category)));
+const distance = (x: Member) => Math.abs(firstYear(x) - firstYear(m));
+const neighbours = [...related].sort((a,b) => score(b)-score(a) || distance(a)-distance(b));
 const name = personOf(lang, m);
 const altName = ja ? m.person_en : m.person_ja;
 const color = home ? colorOf(home.id) : 'var(--line-strong)';
@@ -65,11 +70,15 @@ const companies = m.companies.slice().sort((a, b) => (a.founded ?? 9999) - (b.fo
         {
           companies.map((c) => {
             const next = companyAsFamily(c);
+            const peers = registry.get(companyId(c))!.founders.filter(x => x.id !== m.id);
             return (
               <li class="card">
                 <Logo id={companyId(c)} name={c.name_en} size={56} />
                 <div class="body">
                   <h3>{coName(lang, c)}</h3>
+                  {peers.length > 0 && <p class="small">{ja ? '共同創業者 ' : 'Co-founders '}
+                    {peers.map((x,i) => <>{i > 0 && ', '}<a href={href(lang, `people/${x.id}/`)}>{personOf(lang,x)}</a></>)}
+                  </p>}
                   <p class="muted small">
                     {[c.founded && (ja ? `${c.founded}年設立` : `Founded ${c.founded}`), c.role, c.category].filter(Boolean).join(ja ? '、' : ', ')}
                   </p>
@@ -125,19 +134,19 @@ const companies = m.companies.slice().sort((a, b) => (a.founded ?? 9999) - (b.fo
       home && neighbours.length > 0 && (
         <section aria-labelledby="nb-h">
           <h2 id="nb-h">
-            {ja ? `ほかの${shortName(lang, home)}出身者` : `${t(lang, 'same_family')} ${shortName(lang, home)}`}
+            {ja ? '同じ出身企業の起業家' : 'Founders with a shared employer'}
           </h2>
           <ul class="nb">
-            {neighbours.slice(0, 24).map((x) => (
+            {neighbours.slice(0, 8).map((x) => (
               <li>
                 <a href={href(lang, `people/${x.id}/`)}>{personOf(lang, x)}</a>
                 <span class="muted small"> {x.companies.map((c) => coName(lang, c)).join(ja ? '、' : ', ')}</span>
               </li>
             ))}
           </ul>
-          {neighbours.length > 24 && (
+          {neighbours.length > 8 && (
             <p class="small">
-              <a href={href(lang, `families/${home.id}/`)}>{ja ? `全${neighbours.length + 1}人を見る` : `All ${neighbours.length + 1}`}</a>
+              <a href={href(lang, `roster/?${fams.map(o => "family="+o.id).join("&")}`)}>{ja ? `全${neighbours.length + 1}人を見る` : `All ${neighbours.length + 1}`}</a>
             </p>
           )}
         </section>
@@ -171,8 +180,8 @@ const companies = m.companies.slice().sort((a, b) => (a.founded ?? 9999) - (b.fo
     align-items: center;
     gap: 10px;
     padding: 6px 14px 6px 6px;
-    border-radius: 999px;
-    border: 2px solid var(--c);
+    border-radius: 0;
+    border-left: 3px solid var(--c);
     color: var(--ink);
   }
   .step.fam a:hover {
@@ -215,14 +224,14 @@ const companies = m.companies.slice().sort((a, b) => (a.founded ?? 9999) - (b.fo
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 12px;
   }
   .card {
     display: flex;
     gap: 16px;
-    padding: 18px;
-    border: 1px solid var(--line);
+    padding: 18px 0;
+    border-top: 1px solid var(--line-strong);
     border-radius: 2px;
   }
   .card h3 {
