@@ -101,10 +101,22 @@ export const bestOutcome = (m: Member): Outcome => {
   return order.find((o) => outs.includes(o)) ?? 'private';
 };
 
+export function groupCompanies(people: Member[]) {
+  const groups = new Map<string, { c: Company; founders: Member[] }>();
+  for (const m of people) for (const c of m.companies) {
+    const id = companyId(c);
+    const group = groups.get(id);
+    if (group) group.founders.push(m);
+    else groups.set(id, { c, founders: [m] });
+  }
+  return groups;
+}
+export const companies = groupCompanies(members);
+
 export type Rank = { family: Family; founders: number; listed: number; acquired: number; crossovers: number };
 export const ranking: Rank[] = families.map((family) => {
   const ms = membersOf(family.id);
-  const comps = ms.flatMap((m) => m.companies);
+  const comps = [...groupCompanies(ms).values()].map(x => x.c);
   return {
     family,
     founders: ms.length,

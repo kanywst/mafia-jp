@@ -237,3 +237,8 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+[hidden] { display: none !important; }
+html { scroll-padding-top: 8rem; }
+main { overflow-wrap: anywhere; }
+.seg { flex-wrap: wrap; }
