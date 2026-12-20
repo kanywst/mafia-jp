@@ -11,7 +11,7 @@ import meta from '../src/data/families-meta.json' with { type: 'json' };
 const root = new URL('..', import.meta.url).pathname;
 const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
-const THIS_YEAR = 2026;
+const THIS_YEAR = new Date().getUTCFullYear();
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const URL_RE = /^https?:\/\/[^\s]+$/;
 const STATUS = /^(listed|acquired|merged|private|closed|dissolved|delisted)\b/i;

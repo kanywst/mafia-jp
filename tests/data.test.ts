@@ -31,6 +31,10 @@ test('slug drops company suffixes and accents', () => {
 test('statusDetail localises markets', () => {
   assert.equal(statusDetail('en', 'listed: TSE Prime 6098'), 'TSE Prime 6098');
   assert.equal(statusDetail('ja', 'listed: TSE Growth 4170'), '東証グロース 4170');
+  assert.equal(statusDetail('en', 'Acquired by KDDI (2017)'), 'by KDDI (2017)');
+  assert.equal(statusDetail('ja', 'Acquired by KDDI (2017)'), '買収: KDDI (2017)');
+  assert.equal(statusDetail('en', 'merged into Persol Career'), 'into Persol Career');
+  assert.equal(statusDetail('ja', 'merged into Persol Career'), '合併: Persol Career');
 });
 
 test('file numbers are unique and stable in shape', () => {

@@ -151,6 +151,10 @@ const MARKETS_JA: [RegExp, string][] = [
 ];
 /** The part of a status after its outcome word, e.g. "TSE Prime 6098". */
 export const statusDetail = (lang: 'en' | 'ja', status: string) => {
+  const acquired = status.match(/^acquired\s+by\s+(.+)$/i);
+  const merged = status.match(/^merged\s+into\s+(.+)$/i);
+  if (acquired) return lang === 'ja' ? `買収: ${acquired[1]}` : `by ${acquired[1]}`;
+  if (merged) return lang === 'ja' ? `合併: ${merged[1]}` : `into ${merged[1]}`;
   let s = status.replace(/^(listed|private|closed|dissolved|delisted)\s*[:,(-]?\s*/i, '');
   if (lang === 'ja') for (const [re, ja] of MARKETS_JA) s = s.replace(re, ja);
   return s.trim();
