@@ -242,3 +242,13 @@ input {
 html { scroll-padding-top: 8rem; }
 main { overflow-wrap: anywhere; }
 .seg { flex-wrap: wrap; }
+
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  padding: .55rem;
+  border: 1px solid var(--line-strong);
+  max-width: 100%;
+  min-height: 44px;
+}

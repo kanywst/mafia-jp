@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, type Lang } from '../i18n';
+import { ranking, shortName, membersOf, groupCompanies, companies } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ja = lang === 'ja';
+const title = ja ? '出身企業を比較' : 'Compare employers';
+const deck = ja ? '収録した起業家と創業企業を比較します。共同創業は各列で1社と数えます。' : 'Compare founders and their companies. Each company counts once per column.';
+const rows = ranking.slice().sort((a,b)=>b.founders-a.founders);
+const fields = [
+  [ja?'起業家数':'Founders', ...rows.map(r=>r.founders)],
+  [ja?'創業企業数':'Companies', ...rows.map(r=>groupCompanies(membersOf(r.family.id)).size)],
+  [ja?'上場':'Listed', ...rows.map(r=>r.listed)],
+  [ja?'買収・合併':'Acquired or merged', ...rows.map(r=>r.acquired)],
+];
+const all = [...companies.values()].map(x=>x.c);
+const decade = (y:number|null) => y ? Math.floor(y/10)*10 : 0;
+const subsets = rows.map(r=>[...groupCompanies(membersOf(r.family.id)).values()].map(x=>x.c));
+const categories = [...new Set(all.map(c=>c.category))].sort();
+const eras = [...new Set(all.map(c=>decade(c.founded)))].sort((a,b)=>b-a);
+const sections = [
+  { title:ja?'収録数':'Coverage', fields },
+  { title:ja?'業種別の社数':'Companies by industry', fields:categories.map(k=>[k,...subsets.map(cs=>cs.filter(c=>c.category===k).length)]) },
+  { title:ja?'設立年代別の社数':'Companies by decade', fields:eras.map(e=>[e?e+(ja?'年代':'s'):(ja?'年不明':'Unknown'),...subsets.map(cs=>cs.filter(c=>decade(c.founded)===e).length)]) }
+];
+---
+<Base lang={lang} path="compare/" title={title} description={deck}>
+<section class="wrap head">
+<h1>{title}</h1><p class="deck">{deck}</p>
+<div class="choices">
+{['a','b'].map((key,i)=><label>{ja?'出身企業 ':'Employer '}{key.toUpperCase()}
+<select id={key}>{rows.map(({family:f},j)=><option value={f.id} selected={j===i} data-url={href(lang,`families/${f.id}/`)}>{shortName(lang,f)}</option>)}</select>
+</label>)}
+</div>
+<table>
+<thead><tr><th scope="col">{ja?'項目':'Measure'}</th>{rows.slice(0,2).map(({family:f})=><th scope="col"><a href={href(lang,`families/${f.id}/`)}>{shortName(lang,f)}</a></th>)}</tr></thead>
+{sections.map(section=><tbody><tr><th scope="rowgroup" colspan="3">{section.title}</th></tr>
+{section.fields.map(([label,...values])=><tr data-values={values.join(',')}><th scope="row">{label}</th>
+{values.slice(0,2).map(v=><td class="num">{v}</td>)}</tr>)}</tbody>)}
+</table>
+<h2>{ja?'全件ダウンロード':'Download all records'}</h2>
+<p>{ja?'CSVは人物と創業企業の組み合わせごとに1行。JSONには出典を含みます。':'CSV contains one row per founder and company pair. JSON includes sources.'}</p>
+{['csv','json'].map(ext=><a download href={import.meta.env.BASE_URL+'founders.'+ext}>{ext.toUpperCase()}</a>)}
+</section>
+</Base>
+<script>
+const picks = [...document.querySelectorAll<HTMLSelectElement>('.choices select')];
+const headings = document.querySelectorAll<HTMLAnchorElement>('thead a');
+const url = new URL(location.href);
+for (const pick of picks) {
+  const value = url.searchParams.get(pick.id);
+  if ([...pick.options].some(o=>o.value===value)) pick.value=value!;
+  pick.addEventListener('change',render);
+}
+function render(){
+  picks.forEach((pick,i)=>{
+    const opt = pick.selectedOptions[0];
+    headings[i].textContent = opt.text;
+    headings[i].href = opt.dataset.url!;
+    url.searchParams.set(pick.id,pick.value);
+  });
+  document.querySelectorAll<HTMLTableRowElement>('tr[data-values]').forEach(row=>{
+    const values = row.dataset.values!.split(',');
+    const counts = picks.map(p=>Number(values[p.selectedIndex]));
+    counts.forEach((n,i)=>{
+      const cell=row.cells[i+1];
+      cell.textContent=String(n);
+      cell.style.setProperty('--width',100*n/Math.max(1,...counts)+'%');
+    });
+  });
+  history.replaceState(null,'',url);
+}
+render();
+</script>
+<style>
+section {max-width:900px}
+.choices {display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0}
+label {flex:1;min-width:min(15rem,100%)}
+select {display:block;width:100%;margin-top:.4rem}
+table {width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:3rem}
+thead {position:sticky;top:68px;background:var(--bg)}
+td,th {text-align:left;padding:.65rem;border-bottom:1px solid var(--line)}
+td {background:linear-gradient(var(--accent-soft),var(--accent-soft)) left bottom / var(--width) 5px no-repeat}
+th[scope=rowgroup] {background:var(--panel)}
+th[scope=row] {font-weight:400}
+a[download] {display:inline-block;padding:10px 24px;border:1px solid;margin-right:1rem}
+@media(max-width:760px){thead{top:100px}}
+</style>
