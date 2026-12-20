@@ -22,8 +22,8 @@ const d = detail ? statusDetail(lang, status) : '';
     font-size: 0.8rem;
     font-weight: 500;
     line-height: 1.3;
-    padding: 3px 10px 3px 8px;
-    border-radius: 999px;
+    padding: 4px 9px 4px 8px;
+    border-radius: 2px;
     background: var(--panel);
     color: var(--ink);
     max-width: 100%;
@@ -42,6 +42,9 @@ const d = detail ? statusDetail(lang, status) : '';
   .listed .dot {
     background: var(--listed);
   }
+  .listed { border-inline-start: 2px solid var(--listed); }
+  .acquired { border-inline-start: 2px solid var(--acquired); }
+  .private { border-inline-start: 2px solid var(--private); }
   .acquired .dot {
     background: var(--acquired);
   }
@@ -52,6 +55,7 @@ const d = detail ? statusDetail(lang, status) : '';
   .closed .dot {
     background: var(--closed);
   }
+  .closed { border-inline-start: 2px solid var(--closed); }
   .closed {
     color: var(--muted);
   }

@@ -156,6 +156,10 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     const url = new URL(location.href);
     if (q.value) url.searchParams.set('q', q.value);
     else url.searchParams.delete('q');
+    url.searchParams.delete('family');
+    fams.forEach((f) => url.searchParams.append('family', f));
+    url.searchParams.delete('outcome');
+    outs.forEach((o) => url.searchParams.append('outcome', o));
     history.replaceState(null, '', url);
   };
 
@@ -171,11 +175,26 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
     apply();
   });
-  const initial = new URLSearchParams(location.search).get('q');
-  if (initial) {
-    q.value = initial;
-    apply();
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  for (const c of chips) {
+    const selected = c.dataset.fam
+      ? params.getAll('family').includes(c.dataset.fam)
+      : c.dataset.out ? params.getAll('outcome').includes(c.dataset.out) : false;
+    c.setAttribute('aria-pressed', String(selected));
   }
+  if (q.value || params.has('family') || params.has('outcome')) apply();
+  window.addEventListener('popstate', () => {
+    const current = new URLSearchParams(location.search);
+    q.value = current.get('q') ?? '';
+    for (const c of chips) {
+      const selected = c.dataset.fam
+        ? current.getAll('family').includes(c.dataset.fam)
+        : c.dataset.out ? current.getAll('outcome').includes(c.dataset.out) : false;
+      c.setAttribute('aria-pressed', String(selected));
+    }
+    apply();
+  });
 </script>
 
 <style>
@@ -211,7 +230,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     font: inherit;
     padding: 10px 14px;
     border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: 2px;
     background: var(--bg);
     color: var(--ink);
   }

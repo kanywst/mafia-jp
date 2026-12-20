@@ -2,22 +2,24 @@
 @import '@fontsource/ibm-plex-sans-jp/500.css';
 @import '@fontsource/ibm-plex-sans-jp/700.css';
 
-/* White page, navy ink. Colour is reserved for data: each family has its own
-   brand colour, and outcomes have theirs. Nothing else is coloured. */
+/* An archival field guide: paper, ink and a single vermilion editorial mark.
+   Family and outcome colours remain reserved for the data itself. */
 :root {
-  --bg: #ffffff;
-  --panel: #f4f6f9;
-  --ink: #142033;
-  --muted: #5d6879;
-  --faint: #8a94a5;
-  --line: #e2e6ec;
-  --line-strong: #c9d0da;
-  --link: #1f4fd1;
+  --bg: #f7f5ef;
+  --panel: #eeece4;
+  --ink: #20231f;
+  --muted: #62665f;
+  --faint: #85877f;
+  --line: #dcd9d0;
+  --line-strong: #bcb9af;
+  --link: #9e3e27;
+  --accent: #bd4a2d;
+  --accent-soft: #ead7ce;
   --listed: #c62f2f;
   --acquired: #2f5bd3;
   --private: #5d6879;
   --closed: #9aa3b2;
-  --radius: 10px;
+  --radius: 3px;
   --font: 'IBM Plex Sans JP', system-ui, sans-serif;
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -26,14 +28,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1520;
-    --panel: #172131;
-    --ink: #e8edf5;
-    --muted: #a3aec0;
-    --faint: #7d889b;
-    --line: #253246;
-    --line-strong: #34445c;
-    --link: #8fb0ff;
+    --bg: #171a17;
+    --panel: #202520;
+    --ink: #eee9de;
+    --muted: #b0b0a5;
+    --faint: #85877f;
+    --line: #343a33;
+    --line-strong: #51574f;
+    --link: #e38a6e;
+    --accent: #e17a5d;
+    --accent-soft: #422b25;
     --listed: #ff7b7b;
     --acquired: #8fb0ff;
     --private: #a3aec0;
@@ -89,7 +93,7 @@ h3 {
   margin: 0;
   line-height: 1.2;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -130,6 +134,16 @@ p {
   margin-top: clamp(3rem, 7vw, 5rem);
 }
 
+::selection {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+button,
+input {
+  accent-color: var(--accent);
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -143,6 +157,16 @@ p {
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
 }
 
+:lang(en) :is(.section-head h2, .head h1, .body h1) {
+  font-family: Georgia, 'Times New Roman', var(--font);
+  letter-spacing: -.025em;
+}
+
+.section-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
 .section-head p {
   margin: 4px 0 0;
   color: var(--muted);
@@ -153,8 +177,8 @@ p {
 .seg {
   display: inline-flex;
   background: var(--panel);
-  border-radius: 999px;
-  padding: 4px;
+  border-radius: 2px;
+  padding: 3px;
   gap: 2px;
 }
 
@@ -166,8 +190,8 @@ p {
   color: var(--muted);
   background: transparent;
   border: 0;
-  border-radius: 999px;
-  padding: 8px 16px;
+  border-radius: 1px;
+  padding: 8px 14px;
   min-height: 40px;
   cursor: pointer;
 }
@@ -176,7 +200,32 @@ p {
 .seg [aria-selected='true'] {
   background: var(--bg);
   color: var(--ink);
-  box-shadow: 0 1px 2px rgb(20 32 51 / 0.12);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.head {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.head h1,
+.body h1 {
+  font-size: clamp(2.3rem, 5.8vw, 4rem);
+  line-height: 1.12;
+}
+
+.head .deck {
+  max-width: 65ch;
+  color: var(--muted);
+  margin-top: .7rem;
+}
+
+@media (max-width: 600px) {
+  .seg button,
+  .seg a {
+    padding-inline: 11px;
+    font-size: .84rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

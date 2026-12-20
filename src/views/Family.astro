@@ -145,7 +145,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
     <div id="p-orbit" role="tabpanel" aria-labelledby="tab-orbit" class="panel">
       <p class="muted small">{t(lang, 'orbit_deck')}</p>
       <div class="orbit-box">
-        <svg class="orbit" viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} role="img" aria-labelledby="orb-t" style={`--c:${color}`}>
+        <svg class="orbit" viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} aria-labelledby="orb-t" style={`--c:${color}`}>
           <title id="orb-t">{title}</title>
           {rings.map((ring) => <circle cx={C} cy={C} r={ring.r} class="ring" />)}
           {
@@ -169,7 +169,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
               return (
                 <a href={href(lang, next && next.id !== family.id ? `families/${next.id}/` : `people/${p.m.id}/`)} class="node" aria-label={label}>
                   <title>{label}</title>
-                  <circle cx={p.x} cy={p.y} r={NODE} fill="#fff" stroke={outColor[out]} stroke-width={out === 'private' ? 1.5 : 3} stroke-dasharray={out === 'closed' ? '3 3' : undefined} />
+                  <circle cx={p.x} cy={p.y} r={NODE} fill="var(--bg)" stroke={outColor[out]} stroke-width={out === 'private' ? 1.5 : 3} stroke-dasharray={out === 'closed' ? '3 3' : undefined} />
                   {next && next.id !== family.id && <circle cx={p.x} cy={p.y} r={NODE + 5} class="fam-ring" style={`stroke:${colorOf(next.id)}`} />}
                   {file ? (
                     <image href={`${base}logos/${file}`} x={p.x - 15} y={p.y - 15} width="30" height="30" preserveAspectRatio="xMidYMid meet" />
@@ -284,10 +284,22 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
     tabs.forEach((x) => {
       const on = x === tab;
       x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
       document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
     });
   };
-  tabs.forEach((x) => x.addEventListener('click', () => show(x)));
+  tabs.forEach((x, i) => {
+    x.addEventListener('click', () => show(x));
+    x.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
+      event.preventDefault();
+      const next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : (i + (key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      const target = tabs[next];
+      show(target);
+      target.focus();
+    });
+  });
   // phones get the list first: the orbit is too small to read there
   if (window.matchMedia('(max-width: 640px)').matches) show(document.getElementById('tab-list') as HTMLButtonElement);
 </script>
@@ -295,7 +307,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
 <style>
   .fhead {
     border-top: 6px solid var(--c);
-    background: linear-gradient(var(--panel), var(--bg));
+    background: var(--panel);
     padding-block: 1.25rem 2rem;
     margin-bottom: 1.5rem;
   }
@@ -365,7 +377,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
     fill: var(--muted);
   }
   .hub {
-    fill: #fff;
+    fill: var(--bg);
     stroke: var(--c);
     stroke-width: 4;
   }

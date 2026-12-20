@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanywst.github.io/mafia-jp/sitemap-index.xml

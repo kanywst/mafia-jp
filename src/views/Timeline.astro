@@ -56,7 +56,7 @@ const base = import.meta.env.BASE_URL;
 
   <section class="wrap" aria-label={t(lang, 'timeline_title')}>
     <div class="lane-scroll" tabindex="0" aria-label={lang === 'ja' ? '年表 (横にスクロール)' : 'Timeline chart (scrolls sideways)'}>
-      <svg viewBox={`0 0 ${chartW} ${chartH}`} width={chartW} height={chartH} class="lanes" role="img" aria-labelledby="tl-t">
+      <svg viewBox={`0 0 ${chartW} ${chartH}`} width={chartW} height={chartH} class="lanes" aria-labelledby="tl-t">
         <title id="tl-t">{t(lang, 'timeline_deck')}</title>
         {
           decades.map((d) => (
@@ -196,7 +196,7 @@ const base = import.meta.env.BASE_URL;
   .lane-scroll {
     overflow-x: auto;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
     margin-top: 1.5rem;
   }
   .lanes {
@@ -234,7 +234,7 @@ const base = import.meta.env.BASE_URL;
     fill: var(--muted);
   }
   .chip {
-    fill: #fff;
+    fill: var(--bg);
     stroke: var(--line-strong);
     stroke-width: 1.5;
   }

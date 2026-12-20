@@ -55,7 +55,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
   </section>
 
   <div class="sheet-scroll" tabindex="0" aria-label={lang === 'ja' ? '系譜図 (スクロールできる)' : 'Family tree (scrollable)'}>
-    <svg class="tree" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-labelledby="lin-t">
+    <svg class="tree" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-labelledby="lin-t">
       <title id="lin-t">{t(lang, 'lineage_title')}</title>
       {
         gens.map((g) => (
@@ -174,7 +174,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
     overflow: auto;
     max-height: 85vh;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
     background: var(--panel);
   }
   .tree {
@@ -196,7 +196,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
     stroke-width: 3;
   }
   .logo-bg {
-    fill: #fff;
+    fill: var(--bg);
     stroke: var(--line);
   }
   .since {
