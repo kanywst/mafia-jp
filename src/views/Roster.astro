@@ -31,6 +31,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
         <span class="visually-hidden">{t(lang, 'filter')}</span>
         <input type="search" id="q" placeholder={t(lang, 'filter')} autocomplete="off" />
       </label>
+      <button type="button" id="clear" class="clear" hidden>{t(lang, 'clear')}</button>
       <fieldset>
         <legend>{t(lang, 'filter_outcome')}</legend>
         <div class="chips">
@@ -43,8 +44,8 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
           }
         </div>
       </fieldset>
-      <fieldset>
-        <legend>{t(lang, 'filter_family')}</legend>
+      <details open id="origins">
+        <summary>{t(lang, 'filter_family')} <span id="selected"></span></summary>
         <div class="chips">
           {
             facets.map((f) => (
@@ -55,8 +56,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
             ))
           }
         </div>
-      </fieldset>
-      <button type="button" id="clear" class="clear" hidden>{t(lang, 'clear')}</button>
+      </details>
     </aside>
 
     <section aria-label={t(lang, 'people_title')}>
@@ -78,16 +78,16 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
                 data-fam={m.origins.map((o) => o.id).join(' ')}
                 data-out={[...new Set(m.companies.map((c) => outcomeOf(c.status)))].join(' ')}
                 data-text={[
-                  m.person_en,
+                  m.person_en, ...(m.aliases ?? []),
                   m.person_ja,
-                  ...m.companies.flatMap((c) => [c.name_en, c.name_ja]),
+                  ...m.companies.flatMap((c) => [c.name_en, c.name_ja, c.category, c.founded]),
                   ...m.origins.flatMap((o) => {
                     const f = familyById.get(o.id);
-                    return f ? [f.name_en, f.name_ja] : [];
+                    return f ? [f.name_en, f.name_ja, shortName('ja',f), shortName('en',f)] : [];
                   }),
                 ]
-                  .join(' ')
-                  .toLowerCase()}
+                  .join(' | ')
+                  .normalize('NFKC').replace(/\s/g, '').toLowerCase()}
               >
                 <th scope="row">
                   <a href={href(lang, `people/${m.id}/`)}>{personOf(lang, m)}</a>
@@ -137,10 +137,13 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
   const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
   const on = (attr: 'fam' | 'out') => chips.filter((c) => c.dataset[attr] && c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset[attr]!);
 
-  const apply = () => {
-    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const origins = document.querySelector<HTMLDetailsElement>('#origins')!;
+  if (matchMedia('(max-width:860px)').matches) origins.open = false;
+  const apply = (push = false) => {
+    const words = q.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
     const fams = on('fam');
     const outs = on('out');
+    document.getElementById('selected')!.textContent = fams.length ? '(' + fams.length + ')' : '';
     let shown = 0;
     for (const r of rows) {
       const hit =
@@ -160,41 +163,34 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     fams.forEach((f) => url.searchParams.append('family', f));
     url.searchParams.delete('outcome');
     outs.forEach((o) => url.searchParams.append('outcome', o));
-    history.replaceState(null, '', url);
+    if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
   };
 
   chips.forEach((c) =>
     c.addEventListener('click', () => {
       c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
-      apply();
+      apply(true);
     }),
   );
-  q.addEventListener('input', apply);
+  q.addEventListener('input', () => apply());
   clear.addEventListener('click', () => {
     q.value = '';
     chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
-    apply();
+    apply(true);
+    q.focus();
   });
-  const params = new URLSearchParams(location.search);
-  q.value = params.get('q') ?? '';
-  for (const c of chips) {
-    const selected = c.dataset.fam
-      ? params.getAll('family').includes(c.dataset.fam)
-      : c.dataset.out ? params.getAll('outcome').includes(c.dataset.out) : false;
-    c.setAttribute('aria-pressed', String(selected));
-  }
-  if (q.value || params.has('family') || params.has('outcome')) apply();
-  window.addEventListener('popstate', () => {
-    const current = new URLSearchParams(location.search);
-    q.value = current.get('q') ?? '';
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('q') ?? '';
     for (const c of chips) {
-      const selected = c.dataset.fam
-        ? current.getAll('family').includes(c.dataset.fam)
-        : c.dataset.out ? current.getAll('outcome').includes(c.dataset.out) : false;
+      const selected = c.dataset.fam ? params.getAll('family').includes(c.dataset.fam)
+        : params.getAll('outcome').includes(c.dataset.out!);
       c.setAttribute('aria-pressed', String(selected));
     }
     apply();
-  });
+  }
+  restore();
+  window.addEventListener('popstate', restore);
 </script>
 
 <style>
@@ -239,7 +235,8 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     margin: 0;
     padding: 0;
   }
-  legend {
+  summary { cursor:pointer; padding-block:10px; }
+  summary, legend {
     font-weight: 700;
     font-size: 0.9rem;
     margin-bottom: 8px;
@@ -256,8 +253,8 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     align-items: center;
     gap: 6px;
     padding: 5px 10px;
-    min-height: 32px;
-    border-radius: 999px;
+    min-height: 44px;
+    border-radius: 2px;
     border: 1px solid var(--line-strong);
     background: var(--bg);
     color: var(--ink);
@@ -331,7 +328,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
     font-size: 0.8rem;
     font-weight: 500;
     padding: 1px 10px;
-    border-radius: 999px;
+    border-radius: 2px;
     border: 1.5px solid var(--c);
     color: var(--ink);
     white-space: nowrap;

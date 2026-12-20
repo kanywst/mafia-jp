@@ -167,9 +167,9 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
               const next = companyAsFamily(p.c);
               const label = `${bare(coName(lang, p.c))}${p.c.founded ? ` (${p.c.founded})` : ''}, ${p.ms.map((x) => personOf(lang, x)).join(ja ? '、' : ', ')}`;
               return (
-                <a href={href(lang, next && next.id !== family.id ? `families/${next.id}/` : `people/${p.m.id}/`)} class="node" aria-label={label}>
+                <a href={href(lang, next && next.id !== family.id ? `families/${next.id}/` : `people/${p.m.id}/`)} class="node" aria-label={label + ', ' + t(lang,out)}>
                   <title>{label}</title>
-                  <circle cx={p.x} cy={p.y} r={NODE} fill="var(--bg)" stroke={outColor[out]} stroke-width={out === 'private' ? 1.5 : 3} stroke-dasharray={out === 'closed' ? '3 3' : undefined} />
+                  <circle cx={p.x} cy={p.y} r={NODE} fill="#fff" stroke={outColor[out]} stroke-width={out === 'private' ? 1.5 : 3} stroke-dasharray={out === 'closed' ? '3 3' : undefined} />
                   {next && next.id !== family.id && <circle cx={p.x} cy={p.y} r={NODE + 5} class="fam-ring" style={`stroke:${colorOf(next.id)}`} />}
                   {file ? (
                     <image href={`${base}logos/${file}`} x={p.x - 15} y={p.y - 15} width="30" height="30" preserveAspectRatio="xMidYMid meet" />
@@ -301,7 +301,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
     });
   });
   // phones get the list first: the orbit is too small to read there
-  if (window.matchMedia('(max-width: 640px)').matches) show(document.getElementById('tab-list') as HTMLButtonElement);
+  show(tabs[matchMedia('(max-width: 640px)').matches ? 1 : 0]);
 </script>
 
 <style>
@@ -377,7 +377,7 @@ const outColor = { listed: 'var(--listed)', acquired: 'var(--acquired)', private
     fill: var(--muted);
   }
   .hub {
-    fill: var(--bg);
+    fill: white;
     stroke: var(--c);
     stroke-width: 4;
   }

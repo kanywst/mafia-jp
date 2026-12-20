@@ -55,6 +55,15 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <section class="wrap" aria-label={t(lang, 'timeline_title')}>
+    <label>{lang === 'ja' ? '出身企業 ' : 'Employer '}
+      <select id="employer"><option value="">{lang === 'ja' ? 'すべて' : 'All'}</option>
+        {families.map(f=><option value={f.id}>{shortName(lang,f)}</option>)}
+      </select>
+    </label>
+    <nav aria-label={lang==='ja'?'年代へ移動':'Skip to decade'}>
+      {[...new Set(byYear.map(y=>Math.floor(y/10)*10))].map(d=>
+        <a data-era={d} href={'#year-'+byYear.find(y=>y>=d && y<d+10)}>{d}{lang==='ja'?'年代':'s'}</a>)}
+    </nav>
     <div class="lane-scroll" tabindex="0" aria-label={lang === 'ja' ? '年表 (横にスクロール)' : 'Timeline chart (scrolls sideways)'}>
       <svg viewBox={`0 0 ${chartW} ${chartH}`} width={chartW} height={chartH} class="lanes" aria-labelledby="tl-t">
         <title id="tl-t">{t(lang, 'timeline_deck')}</title>
@@ -75,7 +84,7 @@ const base = import.meta.env.BASE_URL;
             const born = Math.max(l.f.founded, START);
             const c = colorOf(l.f.id);
             return (
-              <g>
+              <g data-lane={l.f.id}>
                 {i % 2 === 1 && <rect x="0" y={top - 8} width={chartW} height={l.depth * (ICON + 4) + 20} class="band" />}
                 <a href={href(lang, `families/${l.f.id}/`)} class="lane-link">
                   <circle cx="8" cy={mid} r="5" fill={c} />
@@ -134,11 +143,11 @@ const base = import.meta.env.BASE_URL;
         byYear.map((yr) => {
           const born = families.filter((f) => f.founded === yr);
           return (
-            <li class="year">
+            <li class="year" id={'year-'+yr}>
               <h3 class="num">{yr}</h3>
               <ul>
                 {born.map((f) => (
-                  <li class="ev born-ev" style={`--c:${colorOf(f.id)}`}>
+                  <li data-from={f.id} class="ev born-ev" style={`--c:${colorOf(f.id)}`}>
                     <Logo id={f.id} name={f.name_en} size={36} />
                     <span class="ev-body">
                       <a class="ev-co" href={href(lang, `families/${f.id}/`)}>
@@ -151,7 +160,7 @@ const base = import.meta.env.BASE_URL;
                 {events
                   .filter((e) => e.year === yr)
                   .map((e) => (
-                    <li class="ev">
+                    <li class="ev" data-from={e.m.origins.map(o=>o.id).join(" ")}>
                       <Logo id={companyId(e.c)} name={e.c.name_en} size={36} />
                       <span class="ev-body">
                         <span class="ev-co">{coName(lang, e.c)}</span>
@@ -180,7 +189,48 @@ const base = import.meta.env.BASE_URL;
   </section>
 </Base>
 
+<script>
+  const employer=document.querySelector<HTMLSelectElement>('#employer')!;
+  const years=[...document.querySelectorAll<HTMLElement>('.year')];
+  const lanes=[...document.querySelectorAll<SVGGElement>('[data-lane]')];
+  const chart=document.querySelector<SVGSVGElement>('.lanes')!;
+  const height=chart.viewBox.baseVal.height;
+  function filter(){
+    const id=employer.value;
+    const url=new URL(location.href);
+    if(id) url.searchParams.set('family',id);
+    else url.searchParams.delete('family');
+    history.replaceState(null,'',url);
+    let size=height;
+    for(const lane of lanes){
+      lane.style.display=id && lane.dataset.lane!==id?'none':'';
+      lane.removeAttribute('transform');
+      if(id && id===lane.dataset.lane){
+        const box=lane.getBBox();
+        lane.setAttribute('transform','translate(0 '+(40-box.y)+')');
+        size=box.height+60;
+      }
+    }
+    chart.setAttribute('height',String(size));
+    chart.viewBox.baseVal.height=size;
+    for(const year of years){
+      year.querySelectorAll<HTMLElement>('.ev').forEach(e=>e.hidden=!!id && !e.dataset.from!.split(' ').includes(id));
+      year.hidden=!year.querySelector('.ev:not([hidden])');
+    }
+    document.querySelectorAll<HTMLAnchorElement>('[data-era]').forEach(a=>{
+      const year=years.find(y=>!y.hidden && Math.floor(Number(y.id.slice(5))/10)*10===Number(a.dataset.era));
+      a.hidden=!year;
+      if(year) a.href='#'+year.id;
+    });
+  }
+  employer.value=new URLSearchParams(location.search).get('family')??'';
+  if(employer.selectedIndex<0) employer.selectedIndex=0;
+  employer.onchange=filter;
+  filter();
+</script>
 <style>
+  nav {display:flex;gap:0 16px;flex-wrap:wrap;margin-top:1rem}
+  nav a {padding:8px 0;font-variant-numeric:tabular-nums}
   .head {
     padding-top: 2.5rem;
   }
@@ -194,7 +244,8 @@ const base = import.meta.env.BASE_URL;
     color: var(--muted);
   }
   .lane-scroll {
-    overflow-x: auto;
+    overflow: auto;
+    max-height: 65vh;
     border: 1px solid var(--line);
     border-radius: 2px;
     margin-top: 1.5rem;
@@ -234,7 +285,7 @@ const base = import.meta.env.BASE_URL;
     fill: var(--muted);
   }
   .chip {
-    fill: var(--bg);
+    fill: white;
     stroke: var(--line-strong);
     stroke-width: 1.5;
   }

@@ -48,9 +48,21 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
           : `${families.length} families, ${members.length} founders, ${generationCount - 1} generations. ${t(lang, 'lineage_deck')}`
       }
     </p>
+    <label>{lang === 'ja' ? '企業へ移動 ' : 'Jump to employer '}
+      <select id="jump"><option value="">—</option>
+        {families.map(f => <option value={f.id}>{shortName(lang,f)}</option>)}
+      </select>
+    </label>
+    <label>{lang === 'ja' ? '図内検索 ' : 'Find in tree '}
+      <input id="lookup" type="search" />
+    </label>
+    <button id="next">{lang === 'ja' ? '次の一致' : 'Next match'}</button>
+    <output id="matches" aria-live="polite"></output>
     <div class="seg zoom" role="group" aria-label={lang === 'ja' ? '表示サイズ' : 'Zoom'}>
-      <button type="button" data-z="fit" aria-pressed="false">{lang === 'ja' ? '全体を表示' : 'Fit to screen'}</button>
+      <button type="button" data-z="fit" aria-pressed="false">{lang === 'ja' ? '幅に合わせる' : 'Fit width'}</button>
       <button type="button" data-z="1" aria-pressed="true">{lang === 'ja' ? '原寸' : 'Actual size'}</button>
+      <button type="button" data-z="1.5" aria-pressed="false">150%</button>
+      <button type="button" data-z="2" aria-pressed="false">200%</button>
     </div>
   </section>
 
@@ -82,7 +94,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
           if (n.kind === 'family') {
             const logo = logoOf(n.family.id);
             return (
-              <a href={href(lang, `families/${n.family.id}/`)} class="node boss" style={`--c:${colorOf(n.family.id)}`}>
+              <a href={href(lang, `families/${n.family.id}/`)} class="node boss" data-id={n.family.id} data-search={n.family.name_en+" "+n.family.name_ja} style={`--c:${colorOf(n.family.id)}`}>
                 <rect x={x} y={y - 6} width={PW} height={PH + 12} rx="12" class="boss-box" />
                 <rect x={x + 10} y={y + 4} width="40" height="40" rx="9" class="logo-bg" />
                 {logo ? (
@@ -106,7 +118,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
             const logo = logoOf(companyId(n.company));
             const target = n.family ? `families/${n.family.id}/` : `people/${n.member.id}/`;
             return (
-              <a href={href(lang, target)} class:list={['node', 'co', out, n.family && 'is-family']} style={n.family ? `--c:${colorOf(n.family.id)}` : undefined}>
+              <a href={href(lang, target)} data-id={!n.ref ? n.family?.id : undefined} data-search={[n.company.name_en,n.company.name_ja,n.member.person_en,n.member.person_ja].join(' ')} class:list={['node', 'co', out, n.family && 'is-family']} style={n.family ? `--c:${colorOf(n.family.id)}` : undefined}>
                 <rect x={x} y={y} width={PW} height={PH} rx="10" class="plate" />
                 <rect x={x + 6} y={y + 6} width="36" height="36" rx="8" class="logo-bg" />
                 {logo ? (
@@ -149,14 +161,45 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
     b.addEventListener('click', () => {
       for (const x of document.querySelectorAll('.zoom button')) x.setAttribute('aria-pressed', String(x === b));
       const fit = b.dataset.z === 'fit';
-      svg.setAttribute('width', fit ? String(scroll.clientWidth) : natural);
+      svg.setAttribute('width', fit ? '100%' : String(Number(natural)*Number(b.dataset.z)));
       svg.removeAttribute('height');
       svg.style.height = 'auto';
     });
   }
+  const nodes = [...svg.querySelectorAll<SVGAElement>('a.node')];
+  const lookup = document.querySelector<HTMLInputElement>('#lookup')!;
+  const jump = document.querySelector<HTMLSelectElement>('#jump')!;
+  const matches = document.querySelector<HTMLOutputElement>('#matches')!;
+  let index = 0;
+  function reveal(node?: SVGAElement) {
+    svg.querySelector('.found')?.classList.remove('found');
+    if (!node) return;
+    node.classList.add('found');
+    node.scrollIntoView({block:'center',inline:'center'});
+  }
+  const normalize = (s:string) => s.normalize('NFKC').replace(/\s/g,'').toLowerCase();
+  function findNext(){
+    const q = normalize(lookup.value);
+    const hits = q ? nodes.filter(n=>normalize(n.dataset.search! + n.textContent).includes(q)) : [];
+    reveal(hits[index]);
+    matches.value = q ? (hits.length ? (index+1)+' / '+hits.length : '0') : '';
+    index = hits.length ? (index+1)%hits.length : 0;
+  }
+  jump.onchange = () => {
+    lookup.value = matches.value = '';
+    index=0;
+    reveal(nodes.find(n=>n.dataset.id===jump.value));
+  };
+  lookup.oninput=()=>{jump.value=''; index=0; findNext()};
+  lookup.onkeydown=e=>{if(e.key==='Enter' && !e.isComposing) findNext()};
+  document.getElementById('next')!.onclick=findNext;
 </script>
 
 <style>
+  .zoom, label { margin:4px; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; max-width:95%; }
+  input, #next { font:inherit; padding:.5rem; max-width:100%; color:var(--ink); background:var(--bg); border:1px solid var(--line-strong); }
+  #next {cursor:pointer}
+  .node.found :is(.plate,.boss-box) {stroke:var(--accent);stroke-width:4;fill:var(--accent-soft)}
   .head {
     padding-top: 2.5rem;
   }
@@ -196,7 +239,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
     stroke-width: 3;
   }
   .logo-bg {
-    fill: var(--bg);
+    fill: white;
     stroke: var(--line);
   }
   .since {
