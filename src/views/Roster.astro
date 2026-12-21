@@ -44,7 +44,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
           }
         </div>
       </fieldset>
-      <details open id="origins">
+      <details id="origins">
         <summary>{t(lang, 'filter_family')} <span id="selected"></span></summary>
         <div class="chips">
           {
@@ -138,7 +138,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
   const on = (attr: 'fam' | 'out') => chips.filter((c) => c.dataset[attr] && c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset[attr]!);
 
   const origins = document.querySelector<HTMLDetailsElement>('#origins')!;
-  if (matchMedia('(max-width:860px)').matches) origins.open = false;
+  origins.open = matchMedia('(min-width:861px)').matches;
   const apply = (push = false) => {
     const words = q.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
     const fams = on('fam');

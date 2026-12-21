@@ -197,7 +197,7 @@ const crossers = members
     padding-block: clamp(2rem, 5vw, 4rem);
     border-bottom: 1px solid var(--line-strong);
   }
-  .hero-copy { max-width: 760px; }
+  .hero-copy { min-width: 0; max-width: 760px; }
   .eyebrow {
     display: flex;
     justify-content: space-between;
@@ -266,6 +266,8 @@ const crossers = members
     line-height: 1.65;
   }
   .search {
+    min-width: 0;
+    width: 100%;
     display: flex;
     gap: 8px;
     max-width: 560px;
@@ -274,6 +276,7 @@ const crossers = members
     background: var(--bg);
   }
   .search input {
+    width: 0;
     flex: 1;
     min-width: 0;
     font: inherit;
@@ -455,11 +458,11 @@ const crossers = members
   }
   @media (max-width: 860px) {
     .fam {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 700px) {
-    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3rem; }
     .hero-ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
     .ledger-label, .ledger-note { grid-column: 1 / -1; }
     .hero-ledger > div { display: grid; gap: 0; }
