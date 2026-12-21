@@ -1,6 +1,6 @@
-@import '@fontsource/ibm-plex-sans-jp/400.css';
-@import '@fontsource/ibm-plex-sans-jp/500.css';
-@import '@fontsource/ibm-plex-sans-jp/700.css';
+@import '@fontsource/ibm-plex-sans-jp/latin-400.css';
+@import '@fontsource/ibm-plex-sans-jp/latin-500.css';
+@import '@fontsource/ibm-plex-sans-jp/latin-700.css';
 
 /* An archival field guide: paper, ink and a single vermilion editorial mark.
    Family and outcome colours remain reserved for the data itself. */
@@ -20,7 +20,7 @@
   --private: #5d6879;
   --closed: #9aa3b2;
   --radius: 3px;
-  --font: 'IBM Plex Sans JP', system-ui, sans-serif;
+  --font: 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', system-ui, sans-serif;
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   color-scheme: light;

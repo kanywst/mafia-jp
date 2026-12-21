@@ -3,6 +3,19 @@ import members from '../src/data/members.json' with {type:'json'};
 import families from '../src/data/families.json' with {type:'json'};
 
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s、。・.,]/g,'');
+// Published quotations sometimes join non-contiguous career lines.
+function matches(text,quote) {
+  if(text.includes(normalize(quote))) return 'matched';
+  const parts = quote.split(/…+|\.{3,}|[（(]中略[）)]|\s+\/\s+/).map(normalize).filter(Boolean);
+  if(parts.length<2) return 'review';
+  let offset=0;
+  for (const part of parts) {
+    const start=text.indexOf(part,offset);
+    if(start===-1 || (offset && start-offset>1500)) return 'review';
+    offset=start+part.length;
+  }
+  return 'excerpts';
+}
 const entries = [...members, ...families].flatMap(row => row.sources.map(source => ({id:row.id, ...source})));
 const urls = [...new Set(entries.map(e=>e.url))];
 const pages = new Map();
@@ -31,7 +44,7 @@ async function worker(){
 await Promise.all(Array.from({length:6},worker));
 const report = entries.map(({id,url,quote})=>{
   const {status,text} = pages.get(url);
-  const result = status!==200?'unavailable':!quote?'link-only':!text?'manual':text.includes(normalize(quote))?'matched':'review';
+  const result = status!==200?'unavailable':!quote?'link-only':!text?'manual':matches(text,quote);
   return {id,url,status,result};
 });
 mkdirSync('.cache',{recursive:true});
@@ -43,13 +56,13 @@ const review = members.map(m=>{
     id:m.id, name:m.person_ja,
     employers:m.origins.map(o=>families.find(f=>f.id===o.id)?.name_ja??o.id),
     companies:m.companies.map(c=>c.name_ja),
-    matched:sources.some(r=>r.result==='matched'),
+    matched:sources.some(r=>['matched','excerpts'].includes(r.result)),
     sources
   };
 });
 writeFileSync('.cache/careers.json',JSON.stringify(review,null,2));
-console.log('People with no exact quote match', review.filter(m=>!m.matched).length);
-const pending = report.filter(r=>!['matched','link-only'].includes(r.result));
+console.log('People with no quote match', review.filter(m=>!m.matched).length);
+const pending = report.filter(r=>!['matched','excerpts','link-only'].includes(r.result));
 for (const r of pending) console.log(r.id,r.result,r.status,r.url);
 if (process.env.GITHUB_STEP_SUMMARY) {
   const rows = pending.map(r=>[r.id,r.result,r.status,new URL(r.url).hostname].join(' | '));

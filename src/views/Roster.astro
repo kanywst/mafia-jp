@@ -367,6 +367,7 @@ const outCount = (o: Outcome) => members.filter((m) => m.companies.some((c) => o
       position: static;
       max-height: none;
     }
+    fieldset .chips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
     .chip {font-size: .8rem; padding-inline: 7px}
     thead {
       display: none;

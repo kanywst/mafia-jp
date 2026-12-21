@@ -100,7 +100,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
                 <rect x={x} y={y - 6} width={PW} height={PH + 12} rx="12" class="boss-box" />
                 <rect x={x + 10} y={y + 4} width="40" height="40" rx="9" class="logo-bg" />
                 {logo ? (
-                  <image href={`${base}logos/${logo}`} x={x + 14} y={y + 8} width="32" height="32" preserveAspectRatio="xMidYMid meet" />
+                  <image data-src={`${base}logos/${logo}`} x={x + 14} y={y + 8} width="32" height="32" preserveAspectRatio="xMidYMid meet" />
                 ) : (
                   <text x={x + 30} y={y + 30} text-anchor="middle" class="mono">
                     {[...n.family.name_en][0]}
@@ -124,7 +124,7 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
                 <rect x={x} y={y} width={PW} height={PH} rx="10" class="plate" />
                 <rect x={x + 6} y={y + 6} width="36" height="36" rx="8" class="logo-bg" />
                 {logo ? (
-                  <image href={`${base}logos/${logo}`} x={x + 9} y={y + 9} width="30" height="30" preserveAspectRatio="xMidYMid meet" />
+                  <image data-src={`${base}logos/${logo}`} x={x + 9} y={y + 9} width="30" height="30" preserveAspectRatio="xMidYMid meet" />
                 ) : (
                   <text x={x + 24} y={y + 30} text-anchor="middle" class="mono">
                     {[...n.company.name_en][0]}
@@ -156,6 +156,8 @@ const colorFrom = (n: LNode) => (n.kind === 'family' ? colorOf(n.family.id) : n.
 </Base>
 
 <script>
+  import { loadChartLogos } from '../lib/chart-logos';
+  loadChartLogos(document.querySelector('.sheet-scroll')!);
   const scroll = document.querySelector<HTMLElement>('.sheet-scroll')!;
   const svg = scroll.querySelector('svg')!;
   const natural = svg.getAttribute('width')!;
