@@ -90,3 +90,16 @@ npm run dev
 ## ライセンス
 
 コードは[MIT License](LICENSE)です。会社ロゴの権利は各社にあり、会社を識別する目的で掲載しています。
+
+## 定期調査と監査
+
+GitHub Actions の Source review は毎週月曜の日本時間 6 時 23 分に実行されます。手動でも起動できます。
+出典の取得結果と、空白や表記を正規化した引用の一致状況を調べます。取得できない URL があるとジョブが失敗します。
+取得制限やページの変更でも不一致になるため、変更は原文と照らし合わせて判断してください。
+EDINET_API_KEY が設定されている場合は直近 8 日分の有価証券報告書から追加候補を抽出し、概要欄に表示します。
+公開データへの反映は出典を確認した後に行います。
+
+- `node scripts/audit-sources.mjs` で出典別の結果を `.cache/sources.json`、人物別の結果を `.cache/careers.json` に出力します。
+- `node --import tsx scripts/audit-logos.mjs` でロゴ一覧と未登録 ID を `.cache/` に出力します。
+- プレビューを起動して `node scripts/audit-ui.mjs` を実行すると、日英の画面と計測結果を `.cache/screens/` に保存します。既定の URL は `http://localhost:4323/mafia-jp` です。必要に応じて環境変数 B で指定できます。
+- 比較ページから全件の CSV と JSON をダウンロードできます。社数は英語名から生成した会社 ID ごとに計算します。

@@ -55,7 +55,7 @@ export const orgOf = (entry) => {
 export function foundersIn(html) {
   const out = [];
   for (const tr of html.split(/<tr[\s>]/i).slice(1)) {
-    const cells = tr.split(/<td[\s>]/i).slice(1).map((c) => text(c.replace(/^[^>]*>/, '')));
+    const cells = [...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => text(m[1]));
     if (cells.length < 3) continue;
     const careerIdx = cells.reduce((best, c, i) => ((c.match(YM)?.length ?? 0) > (cells[best].match(YM)?.length ?? 0) ? i : best), 0);
     const career = careerEntries(cells[careerIdx]);

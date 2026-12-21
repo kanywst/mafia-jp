@@ -1,0 +1,31 @@
+name: Source review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * 0'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Collect new filing candidates
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: |
+          if [ -n "$EDINET_API_KEY" ]; then
+            node scripts/edinet/fetch.mjs --days 8
+            node scripts/edinet/summary.mjs
+          else
+            echo 'EDINET skipped because the API key is not configured.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Review source links and quotations
+        if: always()
+        run: node scripts/audit-sources.mjs
