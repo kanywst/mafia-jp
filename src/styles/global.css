@@ -5,8 +5,8 @@
 /* An archival field guide: paper, ink and a single vermilion editorial mark.
    Family and outcome colours remain reserved for the data itself. */
 :root {
-  --bg: #f7f5ef;
-  --panel: #eeece4;
+  --bg: #fafaf8;
+  --panel: #eeefec;
   --ink: #20231f;
   --muted: #62665f;
   --faint: #85877f;
@@ -176,9 +176,8 @@ input {
 /* segmented control: Orbit / Era / List, Founders / Listed ... */
 .seg {
   display: inline-flex;
-  background: var(--panel);
-  border-radius: 2px;
-  padding: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0;
   gap: 2px;
 }
 

@@ -54,7 +54,7 @@ const current = (p: string) => (p === '' ? path === '' || path.startsWith('famil
     <header class="masthead">
       <div class="wrap bar">
         <a class="mark" href={href(lang)}>
-          <span class="seal" aria-hidden="true">M</span>
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="30" height="30" alt="" />
           <span>mafia-jp</span>
         </a>
         <nav aria-label={lang === 'ja' ? 'サイト内' : 'Site'}>
@@ -137,18 +137,6 @@ const current = (p: string) => (p === '' ? path === '' || path.startsWith('famil
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: .015em;
-  }
-  .seal {
-    display: grid;
-    place-items: center;
-    width: 29px;
-    height: 29px;
-    color: var(--bg);
-    background: var(--accent);
-    border-radius: 50%;
-    font-family: Georgia, serif;
-    font-size: 17px;
-    font-weight: 700;
   }
   .mark:hover {
     text-decoration: none;

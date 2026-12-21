@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { href, AS_OF, t, personOf, coName, type Lang } from '../i18n';
-import { ranking, members, slug, shortName, colorOf, chains, alumniCompanies, familyById, companyId, outcomeOf, families } from '../lib/data';
+import { ranking, members, companies, shortName, colorOf, hops, alumniCompanies, familyById, companyId, outcomeOf, families } from '../lib/data';
 
 interface Props {
   lang: Lang;
@@ -14,13 +14,14 @@ const rows = ranking
   .slice()
   .sort((a, b) => b.founders - a.founders || b.listed - a.listed || a.family.founded - b.family.founded);
 const maxFounders = Math.max(...rows.map((r) => r.founders));
-const totalCompanies = new Set(members.flatMap((m) => m.companies.map((c) => slug(c.name_en)))).size;
-const totalListed = new Set(members.flatMap((m) => m.companies.filter((c) => outcomeOf(c.status) === 'listed').map((c) => slug(c.name_en)))).size;
-const STRIP = 10;
-
-// the chain: first family, then each hop's destination with the person who made the hop
-type Step = { f: (typeof families)[number]; by: (typeof members)[number] | null };
-const lines: Step[][] = chains.slice(0, 6).map((c) => [{ f: c[0].from, by: null }, ...c.map((h) => ({ f: h.to, by: h.member }))]);
+const totalListed = [...companies.values()].filter(x => outcomeOf(x.c.status) === 'listed').length;
+const STRIP = 8;
+const routes = families.map(f => ({
+  f, branches: families.flatMap(to => {
+    const people = hops.filter(h => h.from.id === f.id && h.to.id === to.id).map(h=>h.member);
+    return people.length ? [{to,people}] : [];
+  })
+})).filter(x=>x.branches.length).sort((a,b)=>b.branches.length-a.branches.length);
 
 const crossers = members
   .filter((m) => new Set(m.origins.map((o) => o.id).filter((id) => familyById.has(id))).size > 1)
@@ -29,62 +30,54 @@ const crossers = members
 ---
 
 <Base lang={lang} path="">
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow"><span>{ja ? '日本の起業家名鑑' : 'Founder directory'}</span><span>{AS_OF}</span></p>
-      <h1>{t(lang, 'home_title')}</h1>
-      <p class="deck">{t(lang, 'home_deck')}</p>
-      <form class="search" action={href(lang, 'roster/')} method="get" role="search">
-        <label class="visually-hidden" for="hero-q">{t(lang, 'search_label')}</label>
-        <input id="hero-q" name="q" type="search" placeholder={t(lang, 'search_ph')} autocomplete="off" />
-        <button type="submit"><span>{t(lang, 'search_go')}</span><span aria-hidden="true">↗</span></button>
-      </form>
+  <section class="wrap intro">
+    <div>
+      <h1>{ja ? '起業家の系譜' : 'Japan’s founder networks'}</h1>
+      <p>{ja ? `出身企業${families.length}社から、${members.length}人が創業した${companies.size}社をたどる。` :
+        `${members.length} founders, ${families.length} former employers and ${companies.size} new companies.`}</p>
     </div>
-    <aside class="hero-ledger" aria-label={ja ? '収録データ' : 'Dataset at a glance'}>
-      <p class="ledger-label">{ja ? '収録データ' : 'The record'}</p>
-      <div><strong class="num">{families.length}</strong><span>{ja ? '一家' : 'families'}</span></div>
-      <div><strong class="num">{members.length}</strong><span>{ja ? '人の創業者' : 'founders'}</span></div>
-      <div><strong class="num">{totalCompanies}</strong><span>{ja ? '社' : 'companies'}</span></div>
-      <p class="ledger-note">{ja ? `収録した企業のうち${totalListed}社が上場。` : `${totalListed} of the recorded companies are listed.`}</p>
-    </aside>
+    <form class="search" action={href(lang,'roster/')} role="search">
+      <label for="hero-q" class="visually-hidden">{t(lang,'search_label')}</label>
+      <input type="search" id="hero-q" name="q" placeholder={t(lang,'filter')} />
+      <button>{t(lang,'search_go')}</button>
+    </form>
   </section>
-
-  {
-    lines.length > 0 && (
-      <section class="chain-wrap" aria-labelledby="chain-h">
-        <div class="wrap">
-          <h2 id="chain-h">{t(lang, 'chain_title')}</h2>
-          <p class="muted">{t(lang, 'chain_deck')}</p>
-          <div class="chains">
-            {lines.map((chain) => (
-              <ol class="chain">
-                {chain.map(({ f, by }) => (
-                  <li style={`--c:${colorOf(f.id)}`}>
-                    {by && (
-                      <a class="by" href={href(lang, `people/${by.id}/`)}>
-                        {personOf(lang, by)}
-                      </a>
-                    )}
-                    <a class="node" href={href(lang, `families/${f.id}/`)}>
-                      <Logo id={f.id} name={f.name_en} size={56} />
-                      <span class="nm">{shortName(lang, f)}</span>
-                      <span class="yr num">{f.founded}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
+  <section class="wrap atlas" aria-label={t(lang,'chain_title')}>
+    <div class="map">
+      <div class="index">
+        <h2>{ja ? '出身企業' : 'Former employer'}</h2>
+        {routes.slice(0,4).map(({f},i)=><button data-root={f.id} aria-pressed={i===0}>
+          <Logo id={f.id} name={f.name_en} size={32}/>{shortName(lang,f)}
+        </button>)}
+        <label class="visually-hidden" for="root">{ja?'企業を選択':'Select employer'}</label>
+        <select id="root">{routes.map(({f})=><option value={f.id}>{shortName(lang,f)}</option>)}</select>
+      </div>
+      <div class="diagram">
+        <div class="columns"><span>{ja?'在籍した起業家':'Alumni'}</span><span>{ja?'創業先':'Founded'}</span><span>{ja?'創業先からの起業家':'Next founders'}</span></div>
+        {routes.map(({f,branches},i)=><div data-tree={f.id} hidden={i!==0} style={`--c:${colorOf(f.id)}`}>
+          <a class="origin" href={href(lang,`families/${f.id}/`)}>{shortName(lang,f)} <small>{f.founded}</small></a>
+          <ul>
+            {branches.map(({to,people})=><li>
+              <div class="founders">{people.map(m=><a href={href(lang,`people/${m.id}/`)}>{personOf(lang,m)}</a>)}</div>
+              <a class="dest" href={href(lang,`families/${to.id}/`)}>
+                <Logo id={to.id} name={to.name_en} size={42}/>
+                <span>{shortName(lang,to)}<small>{to.founded}</small></span>
+              </a>
+              <a class="next" href={href(lang,`roster/?family=${to.id}`)}>{ranking.find(r=>r.family.id===to.id)!.founders}{ja?'人':''} →</a>
+            </li>)}
+          </ul>
+        </div>)}
+      </div>
+    </div>
+    <div class="caption"><span>{ja?'創業先からも起業家が出た企業を掲載。':'Showing companies that went on to produce founders of their own.'}</span>
+      <a href={href(lang,'lineage/')}>{ja?'系譜図を開く':'Full family tree'} →</a></div>
+  </section>
 
   <section class="wrap section" aria-labelledby="fam-h">
     <div class="section-head">
       <div>
         <h2 id="fam-h">{t(lang, 'families_title')}</h2>
-        <p>{t(lang, 'families_deck')}</p>
+        <p>{ja ? `創業先のうち上場は${totalListed}社。共同創業は1社として集計。` : `${totalListed} listed companies. Co-founded companies count once per employer.`} <a class="date" href={href(lang,'about/')}>{AS_OF}</a></p>
       </div>
       <div class="seg" role="group" aria-label={ja ? '並べ替え' : 'Sort'}>
         <button type="button" data-sort="founders" aria-pressed="true">{t(lang, 'sort_founders')}</button>
@@ -173,6 +166,15 @@ const crossers = members
 </Base>
 
 <script>
+  const root = document.querySelector<HTMLSelectElement>('#root')!;
+  const choices = document.querySelectorAll<HTMLButtonElement>('[data-root]');
+  function selectRoot(id:string) {
+    root.value=id;
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.root===id)));
+    document.querySelectorAll<HTMLElement>('[data-tree]').forEach(tree=>tree.hidden=tree.dataset.tree!==id);
+  }
+  choices.forEach(b=>b.onclick=()=>selectRoot(b.dataset.root!));
+  root.onchange=()=>selectRoot(root.value);
   const list = document.getElementById('families')!;
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-sort]');
   buttons.forEach((b) =>
@@ -188,205 +190,62 @@ const crossers = members
 </script>
 
 <style>
-  .hero {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(190px, 245px);
-    align-items: end;
-    gap: clamp(2rem, 8vw, 8rem);
-    padding-block: clamp(2rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--line-strong);
+  .date {white-space:nowrap}
+  .intro,.caption {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .intro {padding-block:2.2rem 1.65rem}
+  h1 {font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em}
+  .intro p {margin:.4rem 0 0;color:var(--muted)}
+  .search {width:min(100%,360px);display:flex;border-bottom:2px solid var(--ink)}
+  input,button {font:inherit;background:none;color:inherit;border:0;min-height:44px}
+  button {cursor:pointer;font-weight:700}
+  input {flex:1;width:0;min-width:0}
+  .map {display:grid;grid-template-columns:22% minmax(0,1fr);border-block:2px solid var(--ink)}
+  .index {padding:18px 20px 20px 0;border-right:1px solid var(--line-strong)}
+  .index h2,.columns {font-size:.85rem;color:var(--muted);font-weight:500}
+  .index h2 {margin-bottom:14px}
+  .index button {display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-top:1px solid var(--line)}
+  .index button:hover {background:var(--panel)}
+  .index [aria-pressed=true] {color:var(--bg);background:var(--ink)}
+  select {margin-top:16px;width:100%;font-size:.86rem}
+  .diagram {padding:16px 0 16px 4%;background:radial-gradient(var(--line) .7px,transparent .8px) 0 0/16px 16px}
+  .columns,.diagram li {display:grid;grid-template-columns:40% 40% 20%;align-items:center}
+  .columns {padding-left:8%;margin-bottom:14px}
+  .columns span:last-child {text-align:right}
+  .origin {display:inline-block;font-weight:700;color:var(--ink);border-left:5px solid var(--c);padding-left:10px}
+  small {font-weight:400;font-size:.8rem;color:var(--muted)}
+  .diagram ul {list-style:none;margin:0;padding:0 0 0 8%;position:relative}
+  .diagram li {min-height:65px;position:relative}
+  .diagram li:before,.diagram li:after {content:'';position:absolute;left:-6%;top:0;height:100%;border-left:2px solid var(--c)}
+  .diagram li:last-child:before {height:50%}
+  .diagram li:after {top:50%;height:0;width:5%;border-top:2px solid var(--c)}
+  .founders a:not(:last-of-type):after {content:" /";color:var(--muted)}
+  .founders {display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+  .founders:after {content:'';flex:1;min-width:12px;border-top:1px solid var(--c);margin-right:10px}
+  .diagram li a {text-decoration:none;color:var(--ink)}
+  .diagram li a:hover {text-decoration:underline}
+  .dest {display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.35}
+  .dest small {display:block}
+  .next {justify-self:end;font-variant-numeric:tabular-nums;padding:10px 0}
+  .caption {color:var(--muted);font-size:.85rem;margin-top:10px;gap:6px}
+  .atlas + .section {margin-top:2.4rem}
+  @media(max-width:760px){
+    .intro {padding-block:1.3rem}
+    .map {grid-template-columns:minmax(0,1fr)}
+    .index {display:flex;align-items:center;gap:8px;border:0;padding:10px 0}
+    .index button {display:none}
+    .index h2 {margin:0}
+    select {width:0;flex:1;margin:0}
+    .diagram {padding:6px 0 12px;font-size:.84rem}
+    .columns {padding-left:0;font-size:.72rem}
+    .columns, .diagram li {grid-template-columns:36% 44% 20%}
+    .diagram ul {padding-left:5%}
+    .diagram li:before,.diagram li:after {left:-4%}
+    .diagram li:after {width:3%}
+    .dest {gap:5px}
+    .dest :global(.logo) {width:26px;height:26px;padding:2px}
+    .founders:after {display:none}
+    .search {width:100%}
   }
-  .hero-copy { min-width: 0; max-width: 760px; }
-  .eyebrow {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    max-width: 610px;
-    margin: 0 0 1.4rem;
-    color: var(--accent);
-    font-size: .76rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-  .eyebrow span:last-child { color: var(--muted); }
-  h1 {
-    font-family: Georgia, 'Times New Roman', var(--font);
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    letter-spacing: -0.055em;
-    line-height: .94;
-    max-width: 850px;
-  }
-  :lang(ja) h1 {
-    font-family: var(--font);
-    font-size: clamp(2.7rem, 6.8vw, 5.7rem);
-    letter-spacing: -.045em;
-    line-height: 1.18;
-  }
-  .deck {
-    margin-top: 1.7rem;
-    font-size: clamp(1rem, 1.35vw, 1.12rem);
-    max-width: 58ch;
-    color: var(--muted);
-    line-height: 1.85;
-  }
-  .hero-ledger {
-    border-top: 3px solid var(--ink);
-    padding-top: 12px;
-    margin-bottom: 5px;
-  }
-  .ledger-label {
-    margin: 0 0 1rem;
-    color: var(--accent);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-  .hero-ledger > div {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding: 5px 0 8px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-ledger strong {
-    min-width: 2.3ch;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 2.3rem;
-    font-weight: 400;
-    line-height: 1.2;
-  }
-  .hero-ledger > div span { color: var(--muted); font-size: .86rem; }
-  .ledger-note {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: .72rem;
-    line-height: 1.65;
-  }
-  .search {
-    min-width: 0;
-    width: 100%;
-    display: flex;
-    gap: 8px;
-    max-width: 560px;
-    margin-top: 1.8rem;
-    border: 1px solid var(--line-strong);
-    background: var(--bg);
-  }
-  .search input {
-    width: 0;
-    flex: 1;
-    min-width: 0;
-    font: inherit;
-    padding: 12px 15px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-  }
-  .search button {
-    font: inherit;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 0;
-    background: var(--accent);
-    color: var(--bg);
-    cursor: pointer;
-  }
-  .search button:hover { background: var(--ink); }
-
-  /* the chain: the one display moment on the page, drawn from the data */
-  .chain-wrap {
-    background: var(--panel);
-    padding-block: 2rem 2.25rem;
-  }
-  .chain-wrap h2 {
-    font-size: 1.15rem;
-  }
-  .chain-wrap p {
-    margin: 4px 0 0;
-  }
-  .chains {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 48px;
-    padding-top: 1.5rem;
-  }
-  .chain {
-    list-style: none;
-    display: flex;
-    padding: 0 0 4px;
-    margin: 0;
-    overflow-x: auto;
-    max-width: 100%;
-  }
-  .chain > li {
-    display: flex;
-    align-items: flex-start;
-    flex: none;
-  }
-  .node {
-    display: grid;
-    justify-items: center;
-    gap: 6px;
-    width: 116px;
-    color: var(--ink);
-    text-align: center;
-  }
-  .node:hover {
-    text-decoration: none;
-  }
-  .node:hover .nm {
-    text-decoration: underline;
-  }
-  .node :global(.logo) {
-    box-shadow: 0 0 0 3px var(--c);
-    border-color: transparent;
-  }
-  .nm {
-    font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 1.25;
-  }
-  .yr {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .by {
-    position: relative;
-    width: 128px;
-    margin-top: 18px;
-    padding-top: 16px;
-    font-size: 0.8rem;
-    line-height: 1.3;
-    text-align: center;
-    color: var(--muted);
-  }
-  .by::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 4px;
-    right: 10px;
-    height: 2px;
-    background: var(--c);
-  }
-  .by::after {
-    content: '';
-    position: absolute;
-    top: -4px;
-    right: 4px;
-    border: 5px solid transparent;
-    border-left: 8px solid var(--c);
-    border-right: 0;
-  }
-
   .families {
     list-style: none;
     margin: 0;
@@ -461,14 +320,6 @@ const crossers = members
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  @media (max-width: 700px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3rem; }
-    .hero-ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
-    .ledger-label, .ledger-note { grid-column: 1 / -1; }
-    .hero-ledger > div { display: grid; gap: 0; }
-    .hero-ledger strong { font-size: 1.9rem; }
-  }
-
   .cross {
     list-style: none;
     margin: 0;
