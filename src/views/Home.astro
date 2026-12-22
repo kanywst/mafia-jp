@@ -31,7 +31,8 @@ const crossers = members
 
 <Base lang={lang} path="">
   <section class="wrap intro">
-    <div>
+    <img class="crest" src={import.meta.env.BASE_URL + 'logo.svg'} width="112" height="112" alt="" />
+    <div class="lead">
       <h1>{ja ? '起業家の系譜' : 'Japan’s founder networks'}</h1>
       <p>{ja ? `出身企業${families.length}社から、${members.length}人が創業した${companies.size}社をたどる。` :
         `${members.length} founders, ${families.length} former employers and ${companies.size} new companies.`}</p>
@@ -194,6 +195,8 @@ const crossers = members
   .intro,.caption {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .intro {padding-block:2.2rem 1.65rem}
   h1 {font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em}
+  .crest {flex:none}
+  .lead {flex:1;min-width:0}
   .intro p {margin:.4rem 0 0;color:var(--muted)}
   .search {width:min(100%,360px);display:flex;border-bottom:2px solid var(--ink)}
   input,button {font:inherit;background:none;color:inherit;border:0;min-height:44px}
@@ -230,6 +233,7 @@ const crossers = members
   .atlas + .section {margin-top:2.4rem}
   @media(max-width:760px){
     .intro {padding-block:1.3rem}
+    .crest {width:72px;height:72px}
     .map {grid-template-columns:minmax(0,1fr)}
     .index {display:flex;align-items:center;gap:8px;border:0;padding:10px 0}
     .index button {display:none}

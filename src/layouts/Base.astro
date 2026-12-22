@@ -15,7 +15,7 @@ const fullTitle = title ? `${title} | mafia-jp` : `mafia-jp | ${t(lang, 'tagline
 const desc = description ?? t(lang, 'home_deck');
 const canonical = new URL(href(lang, path), Astro.site).href;
 const card = /^(families|people)\/([^/]+)\/$/.exec(path);
-const ogImage = card && new URL(import.meta.env.BASE_URL + 'og/' + card[1] + '-' + card[2] + '.png', Astro.site).href;
+const ogImage = new URL(import.meta.env.BASE_URL + 'og/' + (card ? card[1] + '-' + card[2] : 'site') + '.png', Astro.site).href;
 const nav = [
   ['', 'nav_families'],
   ['compare/', 'nav_compare'],
@@ -43,18 +43,20 @@ const current = (p: string) => (p === '' ? path === '' || path.startsWith('famil
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon-48.png`} type="image/png" sizes="48x48" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
   </head>
   <body>
     <a class="skip visually-hidden" href="#main">{lang === 'ja' ? '本文へ' : 'Skip to content'}</a>
     <header class="masthead">
       <div class="wrap bar">
         <a class="mark" href={href(lang)}>
-          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="30" height="30" alt="" />
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="36" height="36" alt="" />
           <span>mafia-jp</span>
         </a>
         <nav aria-label={lang === 'ja' ? 'サイト内' : 'Site'}>

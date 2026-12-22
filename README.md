@@ -1,5 +1,7 @@
 # mafia-jp
 
+<img src="public/logo.svg" width="220" alt="mafia-jp logo: a horned, grinning boss in a black fedora on a red circle">
+
 An open, bilingual field guide to the founders who left Japanese technology companies and started companies of their own. The site follows the people, the companies they founded, and the family trees that connect them.
 
 **Live site:** <https://kanywst.github.io/mafia-jp/> · **日本語:** <https://kanywst.github.io/mafia-jp/ja/>
@@ -48,6 +50,7 @@ The preview serves the generated site below `/mafia-jp/`, which is the base path
 - `src/data/families.json` — family names, founding dates, and sources.
 - `src/data/members.json` — people, prior employers, founded companies, and person-level sources.
 - `src/data/families-meta.json` — family display labels, chart codes, and colors.
+- `public/logo.svg` — site logo; `public/favicon.svg` is the simplified version for small sizes, and `public/apple-touch-icon.png` is the home-screen icon.
 - `src/data/logos.json` — logo manifest; image files live in `public/logos/`.
 - `src/lib/data.ts` — typed data helpers and derived family, timeline, and lineage structures.
 - `src/i18n.ts` — shared English and Japanese labels and routes.
