@@ -64,7 +64,7 @@ Code is available under the [MIT License](LICENSE). Company logos belong to thei
 
 ---
 
-# mafia-jp（日本語）
+## mafia-jp（日本語）
 
 日本のテック企業を出て、自分の会社を創業した人たちをたどる、オープンな日英バイリンガルのデータガイドです。人物、創業した会社、会社同士のつながりを掲載しています。
 
@@ -72,7 +72,7 @@ Code is available under the [MIT License](LICENSE). Company logos belong to thei
 
 網羅的な名簿ではありません。前職と創業の両方を根拠ページで確認できた人を掲載しています。掲載条件と根拠の基準は[出典と調べ方](https://kanywst.github.io/mafia-jp/ja/about/)を参照してください。各人物ページには出典と、前職を裏付ける箇所の引用を載せています。
 
-## 開発
+### 開発
 
 Node.js 24 と npm を使います。
 
@@ -83,15 +83,15 @@ npm run dev
 
 データやロゴを変更したら `npm run validate` を実行してください。送信前には `npm test`、`npm run validate`、`npm run check`、`npm run build`、E2E を確認します。
 
-## 変更の提案
+### 変更の提案
 
 訂正・追加は、根拠ページのリンクを添えて[issue](https://github.com/kanywst/mafia-jp/issues/new)を立てるか、プルリクエストを送ってください。人物の追加には前職と創業・共同創業の両方の根拠が必要です。公式サイトや届出書類を優先し、英語名と日本語名をそろえ、名前を直す場合も既存 ID は維持してください。
 
-## ライセンス
+### ライセンス
 
 コードは[MIT License](LICENSE)です。会社ロゴの権利は各社にあり、会社を識別する目的で掲載しています。
 
-## 定期調査と監査
+### 定期調査と監査
 
 GitHub Actions の Source review は毎週月曜の日本時間 6 時 23 分に実行されます。手動でも起動できます。
 出典の取得結果と、空白や表記を正規化した引用の一致状況を調べます。取得できない URL があるとジョブが失敗します。
