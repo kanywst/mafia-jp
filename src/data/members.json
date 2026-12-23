@@ -58,7 +58,7 @@
         "url": "https://the-shashi.com/tse/3991/executives/",
         "title": "ウォンテッドリー 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "2008年4月ゴールドマン・サックス証券株式会社入社 / 2010年9月同社設立、代表取締役就任（現任）"
+        "quote": "2008年4月ゴールドマン・サックス証券株式会社入社 / 2010年9月ウォンテッドリー設立、代表取締役就任（現任）"
       }
     ],
     "confidence": "high"
@@ -832,7 +832,7 @@
         "url": "https://the-shashi.com/tse/4490/executives/",
         "title": "ビザスク 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "2001年4月ゴールドマン・サックス証券会社（現ゴールドマン・サックス証券株式会社） 入社 / 2012年3月同社設立 代表取締役ＣＥＯ 就任（現任）"
+        "quote": "2001年4月ゴールドマン・サックス証券会社（現ゴールドマン・サックス証券株式会社） 入社 / 2012年3月ビザスク設立 代表取締役ＣＥＯ 就任（現任）"
       }
     ],
     "confidence": "high"
@@ -1117,7 +1117,7 @@
         "url": "https://the-shashi.com/tse/2170/executives/",
         "title": "リンクアンドモチベーション 役員一覧",
         "publisher": "securities report (via the-shashi.com)",
-        "quote": "1991年4月株式会社リクルート入社 / 2000年3月同社設立、取締役"
+        "quote": "1991年4月株式会社リクルート入社 / 2000年3月リンクアンドモチベーション設立、取締役"
       }
     ],
     "confidence": "high"
@@ -1246,6 +1246,12 @@
         "title": "創業紹介・対談「DONUTSの歴史」",
         "publisher": "DONUTS",
         "quote": "2004年4月 株式会社DeNAに新卒第一期生として入社。"
+      },
+      {
+        "url": "https://waffles.donuts.ne.jp/2022/10/31/aboutdonuts/",
+        "title": "最高のプロダクトを作る集団「DONUTS」　シナジーを生み出す、最新の事業内容を全紹介",
+        "publisher": "DONUTS",
+        "quote": "DONUTSは、DeNAの2004年入社同期(新卒第一期生)として交流があった代表取締役の西村と取締役の根岸、二人の創業者によって2007年2月に設立されました。"
       }
     ],
     "confidence": "high"
@@ -1415,7 +1421,7 @@
         "url": "https://the-shashi.com/tse/2410/executives/",
         "title": "キャリアデザインセンター 役員一覧",
         "publisher": "securities report (via the-shashi.com)",
-        "quote": "1977年1月㈱日本リクルートセンター（現：㈱リクルートホールディングス）入社 / 1993年7月同社設立と同時に代表取締役社長"
+        "quote": "1977年1月㈱日本リクルートセンター（現：㈱リクルートホールディングス）入社 / 1993年7月キャリアデザインセンター設立と同時に代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -1517,7 +1523,7 @@
         "url": "https://the-shashi.com/tse/3962/executives/",
         "title": "チェンジホールディングス 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "1998年4月アンダーセンコンサルティング（現アクセンチュア㈱）入社 / 2003年4月同社設立 代表取締役ＣＯＯ"
+        "quote": "1998年4月アンダーセンコンサルティング（現アクセンチュア㈱）入社 / 2003年4月チェンジホールディングス設立 代表取締役ＣＯＯ"
       }
     ],
     "confidence": "high"
@@ -2121,7 +2127,7 @@
         "url": "https://irbank.net/E36655/officer?m=伊藤一彦",
         "title": "BCC 役員の略歴",
         "publisher": "有価証券報告書「役員の状況」(IRBANK copy)",
-        "quote": "1998年4月 日本電気株式会社入社 … 2014年1月 当社設立、同代表取締役社長"
+        "quote": "1998年4月 日本電気株式会社入社 … 当社設立、同代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -2319,7 +2325,7 @@
         "url": "https://the-shashi.com/tse/4387/executives/",
         "title": "ZUU 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "2006年4月野村證券株式会社入社 / 2013年4月同社設立代表取締役就任（現任）"
+        "quote": "2006年4月野村證券株式会社入社 / 2013年4月ZUU設立代表取締役就任（現任）"
       }
     ],
     "confidence": "high"
@@ -3317,7 +3323,7 @@
         "url": "https://www.xtech-ventures.co.jp/info/541",
         "title": "#36 17年間積み上げたキャリアを手放し、テクノロジーで新たな市場を切り拓く - ナレッジワークCEO 麻野耕司氏",
         "publisher": "XTech Ventures",
-        "quote": "2003年に入社して17年間働いたんですが、辞めようと思ったことは一度もなかったんです。… 2020年4月にナレッジワークを創業し、CEOを務めております。"
+        "quote": "2020年4月にナレッジワークを創業し、CEOを務めております。…2003年に入社して17年間働いたんですが、辞めようと思ったことは一度もなかったんです。"
       }
     ],
     "confidence": "high"
@@ -3465,7 +3471,7 @@
         "url": "https://the-shashi.com/tse/4017/executives/",
         "title": "クリーマ：役員一覧（有価証券報告書をもとに作成）",
         "publisher": "the-shashi",
-        "quote": "2004年4月㈱セプテーニ 入社 / 2006年10月㈱セプテーニ・クロスゲート 転籍 / 2009年3月赤丸ホールディングス㈱（現 同社） 設立、代表取締役社長（現任）"
+        "quote": "2004年4月㈱セプテーニ 入社 / 2006年10月㈱セプテーニ・クロスゲート 転籍 / 2009年3月赤丸ホールディングス㈱（現 クリーマ） 設立、代表取締役社長（現任）"
       }
     ],
     "confidence": "medium"
@@ -3533,9 +3539,9 @@
     "sources": [
       {
         "url": "https://revent.8card.net/columns/20vd2gh6az",
-        "title": "新卒でサイバーエージェントに入社した理由を若手経営者が語る (formerly logmi Biz)",
+        "title": "新卒でサイバーエージェントを選んだのはなぜ？ 元営業MVPが語る「人×環境」の魅力 (formerly logmi Biz)",
         "publisher": "logmi Biz / Eight",
-        "quote": "私サイバーエージェントという会社に新卒で入社させていただきました。"
+        "quote": "僕はサイバーエージェントが前職でして。そこからリッチメディアという会社を立ち上げて"
       }
     ],
     "confidence": "high"
@@ -4406,7 +4412,7 @@
         "url": "https://note.com/startpass/n/ne7c7393d5f36",
         "title": "NTTドコモ出身ファウンダーが語る社内起業とファイナンスのリアル│ReCute CEO 山下 萌々夏さん",
         "publisher": "StartPass (note)",
-        "quote": "NTTドコモグループの組織の再編成により、山下さんはNTTコミュニケーションズからNTTドコモに移籍しました。…2024年 NTTドコモからスピンアウトする形で株式会社ReCuteを創業。"
+        "quote": "2024年 NTTドコモからスピンアウトする形で株式会社ReCuteを創業。…NTTドコモグループの組織の再編成により、山下さんはNTTコミュニケーションズからNTTドコモに移籍しました。"
       }
     ],
     "confidence": "medium"
@@ -4479,7 +4485,7 @@
         "url": "https://the-shashi.com/tse/4449/executives/",
         "title": "ギフティ 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "2007年8月アクセンチュア・テクノロジー・ソリューションズ株式会社(現、アクセンチュア株式会社)入社 / 2010年8月同社設立 代表取締役 CEO (現任)"
+        "quote": "2007年8月アクセンチュア・テクノロジー・ソリューションズ株式会社(現、アクセンチュア株式会社)入社 / 2010年8月ギフティ設立 代表取締役 CEO (現任)"
       }
     ],
     "confidence": "high"
@@ -4644,7 +4650,7 @@
         "url": "https://www.colopl.co.jp/company/officer/",
         "title": "役員紹介",
         "publisher": "COLOPL",
-        "quote": "2007年4月 | グリー株式会社入社"
+        "quote": "2007年4月 グリー株式会社入社 2008年10月 当社設立 代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -4746,7 +4752,7 @@
         "url": "https://capital-voice.com/article/zeta-part1",
         "title": "ZETA（6031）｜代表取締役社長CEOインタビュー【前編】「やむをえず起業した」から始まったZETAの原点",
         "publisher": "Capital Voice",
-        "quote": "2000年から2006年ぐらいまでですので、約6年になりますね。 / 2001年12月に取締役就任し、2003年までは常勤取締役。"
+        "quote": "2001年12月に取締役就任し、2003年までは常勤取締役。 / 2000年から2006年ぐらいまでですので、約6年になりますね。"
       }
     ],
     "confidence": "high"
@@ -5258,6 +5264,12 @@
         "title": "第165回 UIEvolution株式会社 中島 聡",
         "publisher": "DREAM GATE",
         "quote": "大学院修了後、NTTに入社し、武蔵野市の通信研究所に配属される。1986年、マイクロソフトの日本法人・マイクロソフト株式会社が設立されると、当時の代表取締役社長の古川享氏に直訴し、転職。…2000年8月に、米国のシアトルでUIEvolutionを創業"
+      },
+      {
+        "url": "https://tedxsapporo.com/speakers/tedxsapporo-2016/",
+        "title": "TEDxSapporo 2016",
+        "publisher": "TEDxSapporo",
+        "quote": "大学卒業後は日本電信電話株式会社に入社し武蔵野通信研究所に配属されるが、日本マイクロソフト株式会社の設立を機に転職。…2000年にマイクロソフトを退職後、ベンチャーキャピタル勤務を経てUIEvolution株式会社を設立。"
       }
     ],
     "confidence": "high"
@@ -5397,6 +5409,12 @@
         "title": "創業紹介・対談「DONUTSの歴史」",
         "publisher": "DONUTS",
         "quote": "2004年4月 株式会社DeNAに新卒第一期生として入社。"
+      },
+      {
+        "url": "https://waffles.donuts.ne.jp/2022/10/31/aboutdonuts/",
+        "title": "最高のプロダクトを作る集団「DONUTS」　シナジーを生み出す、最新の事業内容を全紹介",
+        "publisher": "DONUTS",
+        "quote": "DONUTSは、DeNAの2004年入社同期(新卒第一期生)として交流があった代表取締役の西村と取締役の根岸、二人の創業者によって2007年2月に設立されました。"
       }
     ],
     "confidence": "high"
@@ -5469,7 +5487,7 @@
         "url": "https://astavision.com/interview/3279",
         "title": "投資の世界に「エンターテイメント」を生み出す ー FOLIO CEO 甲斐真一郎",
         "publisher": "astavision",
-        "quote": "2006年にゴールドマン・サックス証券入社。 / 創業するのが2015年12月ですが"
+        "quote": "創業するのが2015年12月ですが / 2006年にゴールドマン・サックス証券入社。"
       }
     ],
     "confidence": "high"
@@ -6806,7 +6824,7 @@
         "url": "https://sogyotecho.jp/tryon-miki-interview/",
         "title": "トライズ 三木雄信｜ソフトバンク元社長室長が孫正義氏から学んだ「起業家に必要な考え方」",
         "publisher": "創業手帳",
-        "quote": "その後ソフトバンク株式会社へ移り、27歳で同社社長室長に就任する。2006年にトライオン株式会社を設立"
+        "quote": "その後ソフトバンク株式会社へ移り、27歳で同社社長室長に就任する。…2006年にトライオン株式会社を設立"
       }
     ],
     "confidence": "high"
@@ -7010,7 +7028,7 @@
         "url": "https://the-shashi.com/tse/6549/executives/",
         "title": "ディーエムソリューションズ：役員一覧（有価証券報告書をもとに作成）",
         "publisher": "the-shashi",
-        "quote": "1999年9月株式会社セプテーニ入社 / 2004年9月同社設立 代表取締役社長就任（現任）"
+        "quote": "1999年9月株式会社セプテーニ入社 / 2004年9月ディーエムソリューションズ設立 代表取締役社長就任（現任）"
       }
     ],
     "confidence": "medium"
@@ -7111,7 +7129,7 @@
         "url": "https://the-shashi.com/tse/3932/executives/",
         "title": "アカツキ 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "2009年6月アクセンチュア株式会社入社 / 2010年6月同社創業 代表取締役社長就任"
+        "quote": "2009年6月アクセンチュア株式会社入社 / 2010年6月アカツキ創業 代表取締役社長就任"
       }
     ],
     "confidence": "high"
@@ -7143,7 +7161,7 @@
         "url": "https://the-shashi.com/tse/3660/executives/",
         "title": "アイスタイル 役員一覧（有報ベース）",
         "publisher": "the-shashi.com",
-        "quote": "1996年4月アンダーセンコンサルティング（現アクセンチュア株式会社） 入社 / 1999年7月同社設立 代表取締役社長"
+        "quote": "1996年4月アンダーセンコンサルティング（現アクセンチュア株式会社） 入社 / 1999年7月アイスタイル設立 代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -7240,6 +7258,12 @@
         "title": "第159回 アート・クラフト・サイエンス株式会社 代表取締役会長 鎌田 和彦",
         "publisher": "DREAM GATE",
         "quote": "1989年に4人で株式会社インテリジェンスを設立 (bio describes Maeda as then at 株式会社リクルート)"
+      },
+      {
+        "url": "https://keisosha.co.jp/magazine/businessfactory-003/",
+        "title": "インタビュー 前田徹也（株式会社ワークスエンターテイメント）後編",
+        "publisher": "経営のための創造社",
+        "quote": "前編では大学時代や株式会社リクルート時代の経験を通して、前田氏がどのように起業に向かっていったのか"
       }
     ],
     "confidence": "medium"
@@ -7382,7 +7406,7 @@
         "url": "https://the-shashi.com/tse/6562/executives/",
         "title": "ジーニー 役員一覧",
         "publisher": "securities report (via the-shashi.com)",
-        "quote": "2006年4月㈱リクルート(現 ㈱リクルートホールディングス)入社 / 2010年4月同社設立 代表取締役社長"
+        "quote": "2006年4月㈱リクルート(現 ㈱リクルートホールディングス)入社 / 2010年4月ジーニー設立 代表取締役社長"
       }
     ],
     "confidence": "high"
@@ -7697,7 +7721,7 @@
         "url": "https://kotaku.com/yakuza-creator-confirms-hes-leaving-sega-former-series-1847824165",
         "title": "Yakuza Creator Confirms He's Leaving Sega",
         "publisher": "Kotaku",
-        "quote": "As I depart from SEGA, I'm also leaving my position as the head of Ryu Ga Gotoku Studio."
+        "quote": "As I depart from SEGA, I’m also leaving my position as the head of Ryu Ga Gotoku Studio."
       },
       {
         "url": "https://www.gematsu.com/2026/11/nagoshi-studio-shuts-down",
@@ -8176,7 +8200,7 @@
         "url": "https://the-shashi.com/tse/2170/executives/ozasa-yoshihisa/",
         "title": "小笹芳央氏の経歴",
         "publisher": "securities report (via the-shashi.com)",
-        "quote": "1986年 | リクルート | 入社"
+        "quote": "小笹芳央氏は、1986年にリクルートに入社し、2000年にリンクアンドモチベーションを設立して代表取締役社長を務めた"
       }
     ],
     "confidence": "high"
@@ -8281,6 +8305,12 @@
         "title": "ヒットタイトルを数多く生み出した、岡本吉起インタビュー",
         "publisher": "AUTOMATON",
         "quote": "2003年にカプコンを退社し、ゲームリパブリックを設立"
+      },
+      {
+        "url": "https://cedil.cesa.or.jp/cedil_sessions/view/151?event=21",
+        "title": "いま、必要とされるゲームプロデュース",
+        "publisher": "CEDiL (CESA)",
+        "quote": "コナミを経て､創業当初のカプコンに入社｡ … 2003年7月株式会社ゲームリパブリックを設立、代表取締役社長に就任。"
       }
     ],
     "confidence": "high"
@@ -9170,7 +9200,7 @@
         "url": "https://yusuketanaka.com/en/",
         "title": "YUSUKE TANAKA Profile",
         "publisher": "yusuketanaka.com (personal site)",
-        "quote": "2012: Joined Yahoo Japan Corporation"
+        "quote": "2012 Joined Yahoo Japan Corporation"
       }
     ],
     "confidence": "high"
