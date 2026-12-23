@@ -62,6 +62,9 @@ for (const m of members) {
   if (!m.origins.length) fail(w, 'no origins');
   if (!m.origins.some((o) => famIds.has(o.id))) fail(w, 'no origin is a family on file');
   if (!m.companies.length) fail(w, 'no companies');
+  // one ticker is one company, however its name is written
+  const listed = m.companies.map((c) => c.status).filter((s) => s.startsWith('listed'));
+  if (new Set(listed).size !== listed.length) fail(w, 'the same listed company appears twice');
   for (const c of m.companies) {
     const cw = `${w} / ${c.name_en}`;
     if (!c.name_en?.trim() || !c.name_ja?.trim()) fail(cw, 'missing company name');

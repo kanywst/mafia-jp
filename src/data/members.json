@@ -8235,24 +8235,6 @@
         "role": "founder & CEO",
         "category": "gaming",
         "status": "listed: TSE Prime 3632"
-      },
-      {
-        "name_en": "GREE Holdings, Inc. (founded as GREE, Inc.)",
-        "name_ja": "グリーホールディングス株式会社（設立時 グリー株式会社）",
-        "founded": 2004,
-        "url": "https://hd.gree.net/",
-        "role": "founder & CEO",
-        "category": "gaming",
-        "status": "listed: TSE Prime 3632"
-      },
-      {
-        "name_en": "GREE, Inc.",
-        "name_ja": "グリー株式会社",
-        "founded": 2004,
-        "url": "https://corp.gree.net/",
-        "role": "founder & CEO",
-        "category": "gaming",
-        "status": "listed: TSE Prime 3632"
       }
     ],
     "sources": [
@@ -8375,15 +8357,6 @@
         "founded": 1999,
         "url": "https://www.sbigroup.co.jp/",
         "role": "founder & CEO",
-        "category": "fintech",
-        "status": "listed: TSE Prime 8473"
-      },
-      {
-        "name_en": "SBI Holdings, Inc. (founded as SoftBank Investment)",
-        "name_ja": "SBIホールディングス株式会社（旧ソフトバンク・インベストメント）",
-        "founded": 1999,
-        "url": "https://www.sbigroup.co.jp/",
-        "role": "founding president",
         "category": "fintech",
         "status": "listed: TSE Prime 8473"
       }
