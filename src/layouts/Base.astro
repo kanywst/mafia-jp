@@ -50,6 +50,16 @@ const current = (p: string) => (p === '' ? path === '' || path.startsWith('famil
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon-48.png`} type="image/png" sizes="48x48" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
+    <!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+    <script is:inline>
+      window.goatcounter = { path: (p) => location.host + p };
+    </script>
+    <script
+      is:inline
+      async
+      data-goatcounter="https://kanywst.goatcounter.com/count"
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body>
     <a class="skip visually-hidden" href="#main">{lang === 'ja' ? '本文へ' : 'Skip to content'}</a>
