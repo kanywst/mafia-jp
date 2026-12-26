@@ -1,9 +1,9 @@
 // End-to-end checks against a built site.
 //   npm run build && npx astro preview --port 4323 &   then   npm run e2e
-// Point it at another copy with B=https://kanywst.github.io/mafia-jp
+// Point it at another copy with B=https://kanywst.github.io/paypals-of-japan
 import { chromium } from 'playwright';
 
-const B = process.env.B ?? 'http://localhost:4323/mafia-jp';
+const B = process.env.B ?? 'http://localhost:4323/paypals-of-japan';
 const ok = (c, m) => {
   console.log(`${c ? '✓' : '✗'} ${m}`);
   if (!c) process.exitCode = 1;
@@ -39,7 +39,7 @@ ok(await page.locator('#empty').isVisible(), 'hero search filters the people pag
 // family page: orbit and list views, language switch keeps the page
 await page.goto(`${B}/`);
 const fam = await page.locator('#families .fam-id').first().getAttribute('href');
-await page.goto(`${B.replace(/\/mafia-jp$/, '')}${fam}`);
+await page.goto(`${B.replace(/\/paypals-of-japan$/, '')}${fam}`);
 ok((await page.locator('svg.orbit .node').count()) >= 1, `family orbit has nodes (${fam})`);
 await page.click('#tab-list');
 ok((await page.locator('#p-list').isVisible()) && !(await page.locator('#p-orbit').isVisible()), 'list tab swaps the panel');
@@ -113,7 +113,7 @@ ok(broken === 0, `internal links: ${seen.size} checked, ${broken} broken`);
 
 // phone: nothing but the scrolling charts may overflow
 const phone = await browser.newPage({ viewport: { width: 375, height: 800 } });
-for (const p of ['/', '/ja/', '/roster/', '/timeline/', '/lineage/', fam.replace(/^\/mafia-jp/, '')]) {
+for (const p of ['/', '/ja/', '/roster/', '/timeline/', '/lineage/', fam.replace(/^\/paypals-of-japan/, '')]) {
   await phone.goto(`${B}${p}`);
   const over = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   ok(over <= 1, `phone ${p}: no page-level horizontal overflow (${over}px)`);

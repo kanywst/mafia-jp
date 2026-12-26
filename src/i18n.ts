@@ -6,7 +6,7 @@ const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 export const href = (lang: Lang, path = '') => `${BASE}/${lang === 'ja' ? 'ja/' : ''}${path}`;
 
 const dict = {
-  site: { en: 'mafia-jp', ja: 'mafia-jp' },
+  site: { en: 'paypals-of-japan', ja: 'paypals-of-japan' },
   tagline: {
     en: 'Who left Japan’s tech companies and founded their own',
     ja: '日本のIT企業を出て、会社を作った人たち',
@@ -119,4 +119,4 @@ export const coName = (lang: Lang, x: { name_en: string; name_ja: string }) =>
 export const personOf = (lang: Lang, x: { person_en: string; person_ja: string }) => (lang === 'ja' ? x.person_ja : x.person_en);
 
 export const AS_OF = '2026-12-19';
-export const REPO = 'https://github.com/kanywst/mafia-jp';
+export const REPO = 'https://github.com/kanywst/paypals-of-japan';

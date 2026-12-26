@@ -3,7 +3,7 @@ import { mkdirSync,writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const base=process.env.B??'http://localhost:4323/mafia-jp';
+const base=process.env.B??'http://localhost:4323/paypals-of-japan';
 const browser=await chromium.launch();
 const report=[];
 const dir='.cache/screens';

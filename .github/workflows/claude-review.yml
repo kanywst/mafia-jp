@@ -53,7 +53,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ github.event.pull_request.number }}
 
-            mafia-jp is a bilingual (English default, Japanese under /ja/) static site that
+            paypals-of-japan is a bilingual (English default, Japanese under /ja/) static site that
             maps which Japanese internet companies ("families") produced which founders.
             Data lives in src/data/families.json and src/data/members.json; logos in
             public/logos/ with src/data/logos.json as the manifest. The pages under src/

@@ -31,5 +31,5 @@ jobs:
       - name: End-to-end checks
         run: |
           npx astro preview --port 4323 &
-          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4323/mafia-jp/ && break; sleep 1; done
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4323/paypals-of-japan/ && break; sleep 1; done
           npm run e2e

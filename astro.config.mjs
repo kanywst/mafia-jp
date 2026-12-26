@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://kanywst.github.io',
-  base: '/mafia-jp',
+  base: '/paypals-of-japan',
   trailingSlash: 'always',
   i18n: {
     locales: ['en', 'ja'],

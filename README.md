@@ -1,12 +1,12 @@
-# mafia-jp
+# paypals-of-japan
 
-<img src="public/logo.svg" width="220" alt="mafia-jp logo: a horned, grinning boss in a black fedora on a red circle">
+<img src="public/logo.svg" width="220" alt="paypals-of-japan logo: a horned, grinning boss in a black fedora on a red circle">
 
 An open, bilingual field guide to the founders who left Japanese technology companies and started companies of their own. The site follows the people, the companies they founded, and the family trees that connect them.
 
-**Live site:** <https://kanywst.github.io/mafia-jp/> · **日本語:** <https://kanywst.github.io/mafia-jp/ja/>
+**Live site:** <https://kanywst.github.io/paypals-of-japan/> · **日本語:** <https://kanywst.github.io/paypals-of-japan/ja/>
 
-The project is an independent dataset, not a complete census. Entries are included when a source supports both the person's prior employment and their role in founding a company. See [Sources and method](https://kanywst.github.io/mafia-jp/about/) for the inclusion rules and evidence standards.
+The project is an independent dataset, not a complete census. Entries are included when a source supports both the person's prior employment and their role in founding a company. See [Sources and method](https://kanywst.github.io/paypals-of-japan/about/) for the inclusion rules and evidence standards.
 
 ## Browse
 
@@ -43,7 +43,7 @@ npm run preview -- --port 4323
 npm run e2e
 ```
 
-The preview serves the generated site below `/mafia-jp/`, which is the base path used by the E2E script.
+The preview serves the generated site below `/paypals-of-japan/`, which is the base path used by the E2E script.
 
 ## Data and assets
 
@@ -59,7 +59,7 @@ Run `npm run validate` after changing data or logos. It checks required fields, 
 
 ## Contributing
 
-Corrections and additions are welcome. Open an [issue](https://github.com/kanywst/mafia-jp/issues/new) with the relevant source link, or submit a pull request. For a new person, include evidence for both prior employment and founding or co-founding; official company pages and filings are preferred. Keep the English and Japanese names in sync, preserve existing IDs when correcting names, and add or update tests when changing data helpers or interactions.
+Corrections and additions are welcome. Open an [issue](https://github.com/kanywst/paypals-of-japan/issues/new) with the relevant source link, or submit a pull request. For a new person, include evidence for both prior employment and founding or co-founding; official company pages and filings are preferred. Keep the English and Japanese names in sync, preserve existing IDs when correcting names, and add or update tests when changing data helpers or interactions.
 
 ## License
 
@@ -67,13 +67,13 @@ Code is available under the [MIT License](LICENSE). Company logos belong to thei
 
 ---
 
-## mafia-jp（日本語）
+## paypals-of-japan（日本語）
 
 日本のテック企業を出て、自分の会社を創業した人たちをたどる、オープンな日英バイリンガルのデータガイドです。人物、創業した会社、会社同士のつながりを掲載しています。
 
-**サイト:** <https://kanywst.github.io/mafia-jp/ja/> · **English:** <https://kanywst.github.io/mafia-jp/>
+**サイト:** <https://kanywst.github.io/paypals-of-japan/ja/> · **English:** <https://kanywst.github.io/paypals-of-japan/>
 
-網羅的な名簿ではありません。前職と創業の両方を根拠ページで確認できた人を掲載しています。掲載条件と根拠の基準は[出典と調べ方](https://kanywst.github.io/mafia-jp/ja/about/)を参照してください。各人物ページには出典と、前職を裏付ける箇所の引用を載せています。
+網羅的な名簿ではありません。前職と創業の両方を根拠ページで確認できた人を掲載しています。掲載条件と根拠の基準は[出典と調べ方](https://kanywst.github.io/paypals-of-japan/ja/about/)を参照してください。各人物ページには出典と、前職を裏付ける箇所の引用を載せています。
 
 ### 開発
 
@@ -88,7 +88,7 @@ npm run dev
 
 ### 変更の提案
 
-訂正・追加は、根拠ページのリンクを添えて[issue](https://github.com/kanywst/mafia-jp/issues/new)を立てるか、プルリクエストを送ってください。人物の追加には前職と創業・共同創業の両方の根拠が必要です。公式サイトや届出書類を優先し、英語名と日本語名をそろえ、名前を直す場合も既存 ID は維持してください。
+訂正・追加は、根拠ページのリンクを添えて[issue](https://github.com/kanywst/paypals-of-japan/issues/new)を立てるか、プルリクエストを送ってください。人物の追加には前職と創業・共同創業の両方の根拠が必要です。公式サイトや届出書類を優先し、英語名と日本語名をそろえ、名前を直す場合も既存 ID は維持してください。
 
 ### ライセンス
 
@@ -104,5 +104,5 @@ EDINET_API_KEY が設定されている場合は直近 8 日分の有価証券�
 
 - `node scripts/audit-sources.mjs` で出典別の結果を `.cache/sources.json`、人物別の結果を `.cache/careers.json` に出力します。
 - `node --import tsx scripts/audit-logos.mjs` でロゴ一覧と未登録 ID を `.cache/` に出力します。
-- プレビューを起動して `node scripts/audit-ui.mjs` を実行すると、日英の画面と計測結果を `.cache/screens/` に保存します。既定の URL は `http://localhost:4323/mafia-jp` です。必要に応じて環境変数 B で指定できます。
+- プレビューを起動して `node scripts/audit-ui.mjs` を実行すると、日英の画面と計測結果を `.cache/screens/` に保存します。既定の URL は `http://localhost:4323/paypals-of-japan` です。必要に応じて環境変数 B で指定できます。
 - 比較ページから全件の CSV と JSON をダウンロードできます。社数は英語名から生成した会社 ID ごとに計算します。
